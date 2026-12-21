@@ -56,13 +56,13 @@ function Traces() {
   );
 }
 
-const phoneSize = "min(calc(78.96vw - 16px), 339px)";
-const desktopSize = "min(calc(83.66vw - 16px), 1075px)";
+export const phoneSize = "min(calc(78.96vw - 16px), 339px)";
+export const desktopSize = "min(calc(83.66vw - 16px), 1075px)";
 const insetSize = "min(calc(21.36vw - 16px), 263px)";
 
-function screenshotSet(device: "phone" | "desktop", theme: "light" | "dark") {
+export function screenshotSet(device: "phone" | "desktop", theme: "light" | "dark") {
   const path = `/images/${device}-${theme}`;
-  const widths = device === "phone" ? [390, 780] : [960, 1440, 1920];
+  const widths = device === "phone" ? [390, 585, 780] : [960, 1440, 1920];
   const original = device === "phone" ? 1170 : 2880;
   return [...widths.map((w) => `${path}-${w}.webp ${w}w`), `${path}.webp ${original}w`].join(", ");
 }

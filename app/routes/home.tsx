@@ -1,12 +1,31 @@
 import { Link } from "react-router";
 import { Header } from "~/components/header";
-import { Hero } from "~/components/hero";
+import { desktopSize, Hero, phoneSize, screenshotSet } from "~/components/hero";
 import { Pipeline } from "~/components/pipeline";
 import { Isolation, Servers, Trust } from "~/components/diagrams";
 import { Site, Transcript } from "~/components/examples";
 import { useSectionMotion, Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
 import { organization, pageMeta, repo, roadmap, site } from "~/seo";
 import "./home.css";
+
+// Start the hero screenshot download with the HTML instead of after the CSS.
+export function links() {
+  const sets = [
+    ["phone", "dark", "(max-width: 700px) and (prefers-color-scheme: dark)", phoneSize],
+    ["phone", "light", "(max-width: 700px) and (prefers-color-scheme: light)", phoneSize],
+    ["desktop", "dark", "(min-width: 701px) and (prefers-color-scheme: dark)", desktopSize],
+    ["desktop", "light", "(min-width: 701px) and (prefers-color-scheme: light)", desktopSize],
+  ] as const;
+  return sets.map(([device, theme, media, sizes]) => ({
+    rel: "preload",
+    as: "image",
+    type: "image/webp",
+    imageSrcSet: screenshotSet(device, theme),
+    imageSizes: sizes,
+    media,
+    fetchPriority: "high",
+  }));
+}
 
 export function meta() {
   return pageMeta(
