@@ -234,21 +234,6 @@
   color: var(--accent);
   border-color: currentColor;
 }
-.network,
-.trust {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr 1fr;
-  align-items: center;
-  text-align: center;
-}
-.network > div,
-.trust div {
-  min-width: 0;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  font-weight: 550;
-}
 .network svg {
   height: auto;
   max-width: 100%;
@@ -258,13 +243,6 @@
   margin-top: -40px;
   color: var(--accent);
   font-size: 14px;
-}
-.wire span,
-.trust div:not(:last-child)::after {
-  height: 1px;
-  width: 100%;
-  background: var(--brand);
-  position: relative;
 }
 .wire span::before,
 .wire span::after {
@@ -493,36 +471,6 @@
 .diary span {
   margin-left: auto;
   color: var(--muted);
-}
-.trust div {
-  position: relative;
-}
-.trust svg {
-  height: 76px;
-  width: 76px;
-  padding: 19px;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-}
-.trust div:nth-child(2) svg {
-  color: var(--accent);
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 8%, var(--panel));
-}
-.trust div:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  width: calc(110% - 76px);
-  left: calc(50% + 38px);
-  top: 38px;
-}
-.trust div:nth-child(2) {
-  color: var(--accent);
-}
-.trust div:nth-child(2)::after {
-  width: calc(91.6667% - 76px);
 }
 .home h3 {
   font-weight: 580;
@@ -780,12 +728,6 @@
     font-size: 14px;
     flex-wrap: wrap;
     padding-top: 16px;
-  }
-  .trust {
-    font-size: 14px;
-  }
-  .trust svg {
-    padding: 21px;
   }
   .record {
     grid-template-columns: 1fr auto;
@@ -1501,4 +1443,22 @@
 }
 .step-visual .pill {
   margin-left: 0;
+}
+
+/* Security: the list sits beside the copy on wide screens and follows it on phones. */
+#security {
+  align-items: start;
+}
+#security .guards {
+  grid-column: auto;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  padding-top: 0;
+  border-top: 0;
+}
+@media (max-width: 900px) {
+  #security .guards {
+    padding-top: 28px;
+    border-top: 1px solid var(--edge);
+  }
 }

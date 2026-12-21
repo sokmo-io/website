@@ -109,25 +109,3 @@ export function Isolation() {
     </section>
   );
 }
-
-export function Trust() {
-  return (
-    <figure
-      className="trust"
-      aria-label="After setup the panel can request privileged actions only through the signed agent."
-    >
-      <div>
-        <Icon name="panel" size={32} />
-        Panel
-      </div>
-      <div>
-        <Icon name="shield" size={36} />
-        Signed agent
-      </div>
-      <div>
-        <Icon name="server" size={32} />
-        Server
-      </div>
-    </figure>
-  );
-}
