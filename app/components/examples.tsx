@@ -47,6 +47,16 @@ const panels = [
 export function Site() {
   const [selected, select] = useState(0);
   const tabs = useRef<HTMLDivElement>(null);
+  function activate(index: number) {
+    select(index);
+    const list = tabs.current!;
+    const button = list.querySelectorAll("button")[index];
+    button.focus({ preventScroll: true });
+    // Scroll just this strip. Changing a tab must not move the page vertically.
+    const strip = list.parentElement!;
+    strip.scrollTo({ left: button.offsetLeft + (button.offsetWidth - strip.clientWidth) / 2 });
+  }
+
   function move(event: KeyboardEvent) {
     const positions: Record<string, number> = {
       ArrowLeft: (selected + panels.length - 1) % panels.length,
@@ -56,50 +66,52 @@ export function Site() {
     };
     if (!Object.hasOwn(positions, event.key)) return;
     event.preventDefault();
-    const index = positions[event.key];
-    select(index);
-    tabs.current?.querySelectorAll("button")[index]?.focus();
+    activate(positions[event.key]);
   }
   return (
     <div className="frame site">
       <div className="window-head">
         <Icon name="panel" /> Sites <span>/</span> shop <small>Example</small>
       </div>
-      <div role="tablist" aria-label="Site tools" ref={tabs} onKeyDown={move}>
-        {panels.map(({ title }, i) => (
-          <button
+      <div className="tab-strip">
+        <div role="tablist" aria-label="Site tools" ref={tabs} onKeyDown={move}>
+          {panels.map(({ title }, i) => (
+            <button
+              key={title}
+              type="button"
+              role="tab"
+              id={"tab-" + i}
+              aria-controls={"panel-" + i}
+              aria-selected={selected === i}
+              tabIndex={selected === i ? 0 : -1}
+              onClick={() => activate(i)}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="tab-panels">
+        {panels.map(({ title, description, rows }, i) => (
+          <div
+            role="tabpanel"
             key={title}
-            type="button"
-            role="tab"
-            id={"tab-" + i}
-            aria-controls={"panel-" + i}
-            aria-selected={selected === i}
             tabIndex={selected === i ? 0 : -1}
-            onClick={() => select(i)}
+            inert={selected !== i}
+            id={"panel-" + i}
+            aria-labelledby={"tab-" + i}
           >
-            {title}
-          </button>
+            {rows.map(([key, kind, value], index) => (
+              <div className="record" key={index}>
+                <span>{key}</span>
+                <span>{kind}</span>
+                <span>{value}</span>
+              </div>
+            ))}
+            <p>{description}</p>
+          </div>
         ))}
       </div>
-      {panels.map(({ title, description, rows }, i) => (
-        <div
-          role="tabpanel"
-          key={title}
-          tabIndex={0}
-          hidden={selected !== i}
-          id={"panel-" + i}
-          aria-labelledby={"tab-" + i}
-        >
-          {rows.map(([key, kind, value], index) => (
-            <div className="record" key={index}>
-              <span>{key}</span>
-              <span>{kind}</span>
-              <span>{value}</span>
-            </div>
-          ))}
-          <p>{description}</p>
-        </div>
-      ))}
     </div>
   );
 }

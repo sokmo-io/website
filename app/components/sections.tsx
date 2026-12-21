@@ -11,7 +11,10 @@ export function Announcement() {
         <strong>Sokmo v0.1</strong> is in development.<span className="announce-more"> The first public release is v0.2.</span>
       </span>
       <span className="announce-link">
-        Follow the roadmap <Icon name="arrow" size={15} />
+        <span>
+          <span className="announce-more">Follow the </span>roadmap
+        </span>
+        <Icon name="arrow" size={15} />
       </span>
     </a>
   );
@@ -119,7 +122,7 @@ function Spark() {
   const points = [14, 18, 16, 22, 19, 25, 21, 30, 26, 24, 33, 28, 36, 31, 29, 38, 34, 41];
   const d = points.map((y, i) => `${i ? "L" : "M"}${i * 12} ${48 - y}`).join(" ");
   return (
-    <svg className="spark" viewBox="0 0 204 48" aria-hidden="true">
+    <svg className="spark" width="204" height="48" viewBox="0 0 204 48" aria-hidden="true">
       <path d={d} fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
       <path d={`${d} L204 48 L0 48 Z`} fill="var(--accent)" opacity="0.08" />
     </svg>
@@ -395,23 +398,17 @@ export function Footer() {
 
 export function useSectionMotion() {
   useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches || !window.IntersectionObserver) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
     const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          entry.target.classList.remove("pending");
-          entry.target.classList.add("enter");
-          observer.unobserve(entry.target);
-        }
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("enter");
+        observer.unobserve(target);
+      }
     });
     document.querySelectorAll(".split, .isolation .wrap, .deploy, .reveal").forEach((section) => {
-      if (section.getBoundingClientRect().top >= innerHeight) {
-        if (section.classList.contains("reveal")) section.classList.add("pending");
-        observer.observe(section);
-      }
+      if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
     });
     return () => observer.disconnect();
   }, []);
 }
-

@@ -5,6 +5,20 @@ export function Code({ children }: { children?: ReactNode }) {
   const pre = useRef<HTMLPreElement>(null);
   const [status, setStatus] = useState("");
   useEffect(() => {
+    const block = pre.current!;
+    function update() {
+      block.classList.toggle("more", block.scrollLeft + block.clientWidth < block.scrollWidth - 1);
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(block);
+    block.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      block.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!status) return;
     const timeout = window.setTimeout(() => setStatus(""), 2200);
     return () => clearTimeout(timeout);

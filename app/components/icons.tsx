@@ -3,7 +3,7 @@ import { Link } from "react-router";
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="Sokmo home">
-      <svg viewBox="0 0 185.37 48" aria-hidden="true" fill="currentColor">
+      <svg width="185" height="48" viewBox="0 0 185.37 48" aria-hidden="true" fill="currentColor">
         <g fill="var(--brand)">
           <path d="M11 21A18 18 0 0 1 47 21Z" />
           <path d="M1 27H37A18 18 0 0 1 1 27Z" />

@@ -5,7 +5,7 @@ import { Pipeline } from "~/components/pipeline";
 import { Isolation, Servers, Trust } from "~/components/diagrams";
 import { Site, Transcript } from "~/components/examples";
 import { useSectionMotion, Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
-import { pageMeta, repo, roadmap } from "~/seo";
+import { organization, pageMeta, repo, roadmap, site } from "~/seo";
 import "./home.css";
 
 export function meta() {
@@ -13,6 +13,34 @@ export function meta() {
     "/",
     "Sokmo · Open-source server panel for Laravel apps",
     "Deploy Laravel for Rust and Go apps on your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
+    [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          organization,
+          {
+            "@type": "WebSite",
+            "@id": site + "/#website",
+            url: site + "/",
+            name: "Sokmo",
+            publisher: { "@id": site + "/#organization" },
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "Sokmo",
+            url: site + "/",
+            description: "Deploy Laravel for Rust and Go apps on your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Ubuntu 24.04, Ubuntu 26.04",
+            license: "https://opensource.org/license/mit",
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            codeRepository: repo,
+            publisher: { "@id": site + "/#organization" },
+          },
+        ],
+      },
+    ],
   );
 }
 

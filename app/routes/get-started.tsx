@@ -5,14 +5,19 @@ import RunPanel from "~/snippets/run-panel.mdx";
 import Push from "~/snippets/push.mdx";
 import { Icon } from "~/components/icons";
 import { Footer, useSectionMotion } from "~/components/sections";
-import { pageMeta, repo } from "~/seo";
+import { breadcrumbs, pageMeta, repo } from "~/seo";
 import "./home.css";
 
 const description =
   "Self-host Sokmo: run the panel, connect an Ubuntu server, link a GitHub repository and ship your first Laravel release.";
 
 export function meta() {
-  return pageMeta("/get-started", "Get started · Sokmo", description);
+  return pageMeta("/get-started", "Get started · Sokmo", description, [
+    breadcrumbs([
+      ["Sokmo", "/"],
+      ["Get started", "/get-started"],
+    ]),
+  ]);
 }
 
 export default function GetStarted() {

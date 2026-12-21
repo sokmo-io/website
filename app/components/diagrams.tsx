@@ -5,6 +5,7 @@ function Machine({ database = false }: { database?: boolean }) {
     <svg
       viewBox="0 0 132 130"
       width="132"
+      height="130"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"

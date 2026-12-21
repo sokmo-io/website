@@ -17,6 +17,8 @@
   --warn: #eebb70;
   --shadow: 0 16px 40px #0003;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --bar-height: 76px;
+  --anchor-offset: calc(var(--bar-height) + 16px);
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   background: var(--bg);
@@ -45,6 +47,19 @@
 body {
   font-size: 16px;
   letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+:where(main, section, h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: var(--anchor-offset);
+}
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(:target) {
+    scroll-behavior: smooth;
+  }
 }
 code,
 pre {
@@ -53,19 +68,41 @@ pre {
 code {
   font-size: 0.91em;
 }
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
 svg {
   flex: none;
 }
 button,
-a {
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-button {
+button,
+summary {
   cursor: pointer;
+}
+:is(button, .button, .files a, .next-links a, .pager a, .guides a) {
+  transition:
+    transform 160ms var(--ease),
+    opacity 160ms var(--ease);
+}
+:is(a, button, summary):active {
+  opacity: 0.74;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, .button, .files a, .next-links a, .pager a, .guides a):active {
+    transform: scale(0.97);
+  }
 }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+main :focus-visible {
+  scroll-margin-top: var(--anchor-offset);
 }
 ::selection {
   background: #028779;
@@ -88,10 +125,27 @@ button {
   margin-inline: auto;
 }
 .top {
-  border-bottom: 1px solid var(--edge);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .top {
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+.top.scrolled {
+  border-color: var(--edge);
+}
+.top nav [aria-current] {
+  color: var(--accent);
 }
 .top .wrap {
-  height: 76px;
+  height: var(--bar-height);
   gap: 18px;
 }
 .brand {
@@ -102,9 +156,9 @@ button {
 }
 .brand svg {
   width: 100%;
+  height: auto;
 }
 nav,
-footer,
 .actions,
 .button,
 .repo-link,
@@ -125,10 +179,6 @@ nav a,
   align-items: center;
   min-height: 44px;
 }
-nav a:hover,
-.repo-link:hover {
-  color: var(--ink);
-}
 .actions {
   gap: 14px;
 }
@@ -145,38 +195,40 @@ nav a:hover,
   box-shadow:
     inset 0 1px #ffffff08,
     0 2px 4px #00000009;
-  transition:
-    transform 0.2s var(--ease),
-    opacity 0.2s var(--ease);
 }
 .button.primary {
   background: var(--action);
   color: var(--on-action);
   border-color: transparent;
 }
-.button.local {
-  min-height: 44px;
-  font-size: 14px;
-  padding: 0 16px;
-  background: var(--panel);
-  gap: 8px;
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover,
+  .repo-link:hover {
+    color: var(--ink);
+  }
+  .code button:hover {
+    color: var(--accent);
+  }
+  .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .button:not(.primary):hover {
+    border-color: var(--quiet);
+  }
+  .button.primary:hover:not(:active) {
+    opacity: 0.9;
+  }
 }
-.button:hover {
-  transform: translateY(-2px);
-  border-color: var(--quiet);
-}
-.button.primary:hover {
-  border-color: transparent;
-  opacity: 0.9;
-}
-.button:active {
-  transform: scale(0.98);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:active) {
+    transform: translateY(-2px);
+  }
 }
 .text-link {
   color: var(--accent);
   font-weight: 550;
 }
-.text-link:hover,
 .home p a {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -192,34 +244,95 @@ dialog button,
 .sheet-trigger {
   display: none;
 }
+html {
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+/* Keep the sticky bar anchored to the viewport while the dialog is open. */
+body:has(dialog[open]) {
+  overflow: clip;
+}
 dialog {
   background: var(--bg);
   color: var(--ink);
   width: min(90%, 375px);
   max-height: none;
   height: 100%;
+  height: 100dvh;
   margin-left: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition:
+    transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
 }
 dialog::backdrop {
   background: #0008;
+  opacity: 0;
+  transition:
+    opacity 260ms var(--ease),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
 }
-html {
-  /* Keep the scrollbar space when the menu locks scrolling, so the page does not slide sideways. */
-  scrollbar-gutter: stable;
+dialog[open] {
+  transform: none;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
+dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog[open] {
+    transform: translateX(100%);
+  }
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 .sheet-body {
-  min-height: 100%;
-  padding: 12px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 340px;
+  padding: 10px 22px max(22px, env(safe-area-inset-bottom));
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
 .sheet-body nav {
+  position: relative;
   display: grid;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   font-size: 17px;
-  gap: 6px;
+  gap: 0;
+}
+.sheet-actions {
+  flex: none;
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.top .sheet-body :is(nav a, .button) {
+  min-height: 52px;
+}
+.sheet-body nav a:focus-visible {
+  outline-offset: -2px;
+}
+.sheet-actions [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .code {
+  min-width: 0;
   position: relative;
   border: 1px solid var(--edge);
   background: var(--panel);
@@ -231,6 +344,21 @@ body:has(dialog[open]) {
   padding: 18px 0 18px 20px;
   margin-right: 48px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  overflow-wrap: normal;
+}
+.code::after {
+  content: "";
+  position: absolute;
+  inset: 1px 48px 1px auto;
+  width: 28px;
+  background: linear-gradient(to right, transparent, var(--panel));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+.code:has(pre.more)::after {
+  opacity: 1;
 }
 .code code {
   font-size: inherit;
@@ -240,9 +368,6 @@ body:has(dialog[open]) {
   right: 3px;
   top: 6px;
   color: var(--quiet);
-}
-.code button:hover {
-  color: var(--accent);
 }
 .code [role="status"]:not(:empty) {
   position: absolute;
@@ -255,17 +380,8 @@ body:has(dialog[open]) {
   font-size: 14px;
   border-radius: 6px;
 }
-footer {
-  gap: 32px;
-  padding-block: 38px;
-  border-top: 1px solid var(--edge);
-  color: var(--muted);
-}
-footer .brand {
+.footer-brand .brand {
   color: var(--ink);
-}
-footer p {
-  margin-right: auto;
 }
 @keyframes enter {
   from {
@@ -274,13 +390,15 @@ footer p {
   }
 }
 .enter,
-.site [role="tabpanel"],
+.site [role="tabpanel"]:not([inert]),
 .result span {
   animation: enter 0.28s var(--ease);
 }
 @media (max-width: 900px) {
+  :root {
+    --bar-height: 66px;
+  }
   .top .wrap {
-    height: 66px;
     gap: 12px;
   }
   .brand {
@@ -293,18 +411,10 @@ footer p {
     display: grid;
     margin-right: -10px;
   }
-  .local {
-    margin-left: auto;
-  }
-  footer {
-    flex-direction: column;
-    align-items: start;
-    gap: 12px;
-  }
 }
 @media (max-width: 540px) {
   .button {
-    font-size: 14px;
+    font-size: 16px;
     gap: 7px;
     padding-inline: 13px;
     min-height: 48px;
@@ -325,9 +435,20 @@ footer p {
     animation: none !important;
     transition: none !important;
   }
-  .button:hover,
-  .button:active {
-    transform: none;
+  dialog::backdrop {
+    transition: none;
+  }
+}
+@media (width < 420px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .header-gh {
+    display: none;
+  }
+  .top .wrap > .button {
+    margin-left: auto;
   }
 }
 
@@ -337,7 +458,7 @@ footer p {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 16px;
   font-size: 14px;
   color: var(--muted);
@@ -366,13 +487,13 @@ footer p {
 .announce-link svg {
   transition: transform 0.2s var(--ease);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .announce:hover .announce-link svg {
     transform: translateX(3px);
   }
 }
 .button.small {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   font-size: 14px;
 }
@@ -387,7 +508,6 @@ footer p {
 
 /* Footer */
 .site-footer {
-  display: block;
   border-top: 1px solid var(--edge);
   padding-block: 64px 32px;
   color: var(--muted);
@@ -420,9 +540,6 @@ footer p {
 .site-footer nav a {
   min-height: 34px;
 }
-.site-footer nav a:hover {
-  color: var(--ink);
-}
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -446,8 +563,8 @@ footer p {
 }
 @media (max-width: 900px) {
   .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
   }
   .footer-brand {
     grid-column: 1 / -1;
@@ -457,41 +574,24 @@ footer p {
   }
 }
 @media (max-width: 540px) {
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .site-footer nav a {
+    min-height: 44px;
+  }
   .announce {
     font-size: 13px;
-    gap: 8px;
+    gap: 2px 8px;
     flex-wrap: wrap;
+  }
+  .announce-link > span::first-letter {
+    text-transform: uppercase;
   }
   .announce-more {
     display: none;
-  }
-}
-
-/* Menu sheet: slides in from the edge it is attached to (iOS drawer curve) */
-dialog {
-  transition:
-    transform 0.26s cubic-bezier(0.32, 0.72, 0, 1),
-    overlay 0.26s allow-discrete,
-    display 0.26s allow-discrete;
-}
-dialog[open] {
-  transform: translateX(0);
-}
-@starting-style {
-  dialog[open] {
-    transform: translateX(100%);
-  }
-}
-dialog::backdrop {
-  transition:
-    opacity 0.2s ease,
-    overlay 0.2s allow-discrete,
-    display 0.2s allow-discrete;
-  opacity: 1;
-}
-@starting-style {
-  dialog[open]::backdrop {
-    opacity: 0;
   }
 }
 

@@ -26,9 +26,9 @@
 }
 .docs-layout > :is(aside, .toc) {
   position: sticky;
-  top: 32px;
+  top: var(--anchor-offset);
   align-self: start;
-  max-height: calc(100vh - 56px);
+  max-height: calc(100dvh - var(--anchor-offset) - 24px);
   overflow-y: auto;
 }
 .docs-layout nav:not(.pager),
@@ -72,7 +72,11 @@
 .toc .h3 {
   margin-left: 12px;
 }
+.mobile-toc {
+  display: none;
+}
 .docs-layout main {
+  min-width: 0;
   font-size: 17px;
   line-height: 1.75;
   overflow-wrap: anywhere;
@@ -89,7 +93,6 @@
   letter-spacing: -0.035em;
   margin: 2em 0 0.65em;
   font-size: 28px;
-  scroll-margin-top: 32px;
 }
 .docs-layout h3 {
   font-size: 21px;
@@ -137,6 +140,21 @@
   color: var(--ink);
   font-size: 0.87em;
 }
+.table-scroll {
+  margin-block: 1.1em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.table-scroll table {
+  width: 100%;
+  text-align: left;
+}
+.table-scroll :is(th, td) {
+  min-width: 12ch;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+}
 .callout {
   margin-block: 26px;
   background: var(--panel);
@@ -177,9 +195,11 @@
   margin-top: 2px;
   font-size: 16px;
 }
-.pager a:hover strong,
-.guides a:hover strong {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .pager a:hover strong,
+  .guides a:hover strong {
+    color: var(--accent);
+  }
 }
 .guides a {
   display: block;
@@ -197,15 +217,32 @@
   .docs-layout {
     grid-template-columns: 218px minmax(0, 1fr);
   }
-  .docs-layout nav.toc {
+  .docs-layout > nav.toc {
     display: none;
+  }
+  .mobile-toc {
+    display: block;
+    border-bottom: 1px solid var(--edge);
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+  .mobile-toc summary {
+    padding-block: 10px;
+    min-height: 48px;
+    font-weight: 550;
+  }
+  .mobile-toc summary::marker {
+    color: var(--accent);
+  }
+  .mobile-toc nav {
+    padding-bottom: 12px;
   }
 }
 @media (max-width: 900px) {
   .docs-layout {
     display: block;
     width: min(89%, 690px);
-    padding-top: 40px;
+    padding-block: 8px 56px;
   }
   .docs-top .wrap {
     width: 89%;
@@ -214,7 +251,6 @@
   .repo-link span {
     display: none;
   }
-  .docs-top nav a,
   .repo-link,
   .docs-name {
     min-height: 44px;
@@ -229,6 +265,22 @@
     padding: 0;
     display: grid;
     align-items: center;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 0;
+    border-top: none;
+  }
+  .pager a {
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+  }
+  .docs-layout .pager strong {
+    margin-bottom: 0;
   }
   .docs-layout main {
     font-size: 16px;

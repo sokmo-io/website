@@ -1,11 +1,16 @@
 import { Link } from "react-router";
 import { groups } from "~/docs/library";
-import { pageMeta } from "~/seo";
+import { breadcrumbs, pageMeta } from "~/seo";
 
 const description =
   "Start with a local panel, connect an Ubuntu server and follow a Laravel release from GitHub to its first health check.";
 export function meta() {
-  return pageMeta("/docs", "Documentation · Sokmo", description);
+  return pageMeta("/docs", "Documentation · Sokmo", description, [
+    breadcrumbs([
+      ["Sokmo", "/"],
+      ["Documentation", "/docs"],
+    ]),
+  ]);
 }
 
 export default function Guides() {
