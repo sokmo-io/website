@@ -3,6 +3,19 @@ import { Link, NavLink, useLocation } from "react-router";
 import { Brand, Github, Icon } from "./icons";
 import { repo, roadmap } from "~/seo";
 
+// Two bars that turn into an X. The header shows it closed; the menu's own copy starts closed
+// and turns, so the button seems to morph in place.
+function MenuIcon() {
+  return (
+    <span className="menu-icon" aria-hidden="true">
+      <i />
+      <i />
+    </span>
+  );
+}
+
+const CLOSE_MS = 220;
+
 function Sheet({ label, children }: { label: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const location = useLocation();
@@ -15,6 +28,21 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
     return () => desktop.removeEventListener("change", close);
   }, [location]);
 
+  // The panel folds back up before the dialog closes.
+  function closeAnimated() {
+    const dialog = ref.current!;
+    if (!dialog.open || dialog.dataset.closing !== undefined) return;
+    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dialog.dataset.closing = "";
+    window.setTimeout(
+      () => {
+        delete dialog.dataset.closing;
+        dialog.close();
+      },
+      instant ? 0 : CLOSE_MS,
+    );
+  }
+
   return (
     <>
       <button
@@ -26,40 +54,52 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
           // Safari doesn't focus a tapped button. Give showModal a focus return target.
           event.currentTarget.focus({ preventScroll: true });
           const dialog = ref.current!;
+          // Open under the bar's current position, so the bar (and the announcement above it at
+          // the top of the page) stays where it is.
+          const bar = event.currentTarget.closest("header")!.getBoundingClientRect();
+          dialog.style.setProperty("--menu-top", Math.max(0, bar.top) + "px");
           dialog.showModal();
           const nav = dialog.querySelector("nav");
           const active = nav?.querySelector<HTMLElement>("a[aria-current]");
           if (nav && active) nav.scrollTop = active.offsetTop - (nav.clientHeight - active.offsetHeight) / 2;
         }}
       >
-        <Icon name="menu" size={22} />
+        <MenuIcon />
       </button>
       <dialog
         ref={ref}
         aria-label={label}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeAnimated();
+        }}
         onClick={(event) => {
-          if (event.target === event.currentTarget || (event.target as Element).closest("a"))
-            event.currentTarget.close();
+          if ((event.target as Element).closest("a")) event.currentTarget.close();
+          else if (event.target === event.currentTarget) closeAnimated();
         }}
       >
         <div className="sheet-body" tabIndex={-1} autoFocus>
-          <div className="sheet-head sheet-pad">
-            <Brand />
-            <button type="button" className="sheet-close" aria-label="Close menu" onClick={() => ref.current?.close()}>
-              <Icon name="close" size={22} />
-            </button>
+          <div className="sheet-head">
+            <div className="sheet-pad">
+              <Brand />
+              <button type="button" className="sheet-close" aria-label="Close menu" onClick={closeAnimated}>
+                <MenuIcon />
+              </button>
+            </div>
           </div>
-          <div className="sheet-content sheet-pad">{children}</div>
-          <div className="sheet-actions sheet-pad">
-            <NavLink className="button primary" to="/get-started">
-              Get started
-            </NavLink>
-            <a className="button" href={repo}>
-              <Github /> GitHub
-            </a>
-            <p className="sheet-status">
-              <span aria-hidden="true" /> v0.1 in development
-            </p>
+          <div className="sheet-panel">
+            <div className="sheet-content sheet-pad">{children}</div>
+            <div className="sheet-actions sheet-pad">
+              <NavLink className="button primary" to="/get-started">
+                Get started
+              </NavLink>
+              <a className="button" href={repo}>
+                <Github /> GitHub
+              </a>
+              <p className="sheet-status">
+                <span aria-hidden="true" /> v0.1 in development
+              </p>
+            </div>
           </div>
         </div>
       </dialog>
