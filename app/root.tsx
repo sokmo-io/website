@@ -2,6 +2,7 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { useSectionLinks } from "./components/anchors";
 
 export const meta: Route.MetaFunction = () => [{ title: "Sokmo" }];
 
@@ -31,6 +32,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useSectionLinks();
   return (
     <>
       <a className="skip" href="#main">
