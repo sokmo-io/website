@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { desktopSize, Hero, phoneSize, screenshotSet } from "~/components/hero";
 import { Pipeline } from "~/components/pipeline";
-import { Isolation, Servers, Trust } from "~/components/diagrams";
+import { Isolation, Servers } from "~/components/diagrams";
 import { Site, Transcript } from "~/components/examples";
 import { useSectionMotion, Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
 import { organization, pageMeta, repo, roadmap, site } from "~/seo";
@@ -139,7 +139,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Trust />
           <Guards />
         </section>
         <section id="roadmap" className="wrap split">
