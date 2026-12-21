@@ -1,20 +1,22 @@
 <p align="center">
   <a href="https://sokmo.io">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="public/images/banner-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="public/images/banner-light.png">
-      <img src="public/images/banner-light.png" alt="Sokmo: the fleet overview on a desktop and a site page on a phone" width="900">
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.webp">
+      <img src=".github/assets/banner-light.webp" alt="sokmo.io on a desktop browser and a phone: Deploy Laravel apps to your own servers." width="900">
     </picture>
   </a>
 </p>
 
+<h3 align="center">sokmo.io</h3>
+
 <p align="center">
-  The website and documentation for <a href="https://github.com/sokmo-io/sokmo">Sokmo</a>, the open-source server panel for Laravel apps.
+  The website and documentation for <a href="https://github.com/sokmo-io/sokmo">Sokmo</a>, the open-source, self-hosted server panel for Laravel apps.
 </p>
 
 <p align="center">
   <a href="https://github.com/sokmo-io/website/actions/workflows/ci.yml"><img src="https://github.com/sokmo-io/website/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://sokmo.io"><img src="https://img.shields.io/badge/live-sokmo.io-028779.svg" alt="Live at sokmo.io"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-028779.svg" alt="MIT licence"></a>
 </p>
 
 <p align="center">
@@ -23,6 +25,14 @@
   <a href="https://sokmo.io/docs/">Documentation</a> ·
   <a href="https://github.com/sokmo-io/sokmo">Sokmo on GitHub</a>
 </p>
+
+## What the site does
+
+- **Home page** with an interactive deploy pipeline, the server roles and site isolation diagrams, and an example of the site tabs.
+- **Get started** at `/get-started/`: run the panel, connect a server, link a repository and push.
+- **Documentation** at `/docs/`, written in MDX with a grouped sidebar, "On this page", copy buttons and build-time syntax highlighting.
+- **Static and fast:** every page is prerendered HTML on Cloudflare Pages, with no analytics or third-party scripts, a strict Content Security Policy, Open Graph and JSON-LD on every page, and zero layout shift.
+- **Phone first:** tested at 360 to 1440 pixels wide, in light and dark, with reduced motion respected.
 
 ## What is here
 
@@ -37,6 +47,7 @@
 | `app/seo.ts` | Titles, descriptions, canonical URLs, Open Graph, Twitter cards and JSON-LD |
 | `app/app.css`, `app/routes/*.css` | Styles, on top of Tailwind CSS 4 |
 | `public/` | Images, icons, `robots.txt`, the web manifest and Cloudflare `_headers` |
+| `.github/assets/` | The README banner (not deployed) |
 | `scripts/static.mjs` | Runs after the build: writes `sitemap.xml` and the Content Security Policy hashes |
 
 Built with React 19, React Router 8 (framework mode, every page prerendered to static HTML), Vite 8, Tailwind CSS 4, MDX and Shiki. The deployed site is static files only.
