@@ -811,7 +811,7 @@
     width: 100%;
   }
 }
-/* Shared section rhythm (Linear-style two-tone headings) */
+/* Shared section rhythm: two-tone headings */
 .home section.how,
 .home section.features,
 .home section.faq {
@@ -960,7 +960,7 @@
   }
 }
 
-/* Feature cells (hairline grid, Laravel Cloud and Linear style) */
+/* Feature cells: a hairline grid */
 .cells {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
