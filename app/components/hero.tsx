@@ -5,7 +5,7 @@ import { Github, Icon } from "./icons";
 // Routes terminate on the product frame. Each side uses the same pitch and via sizes.
 function Traces() {
   return (
-    <svg className="traces" viewBox="0 0 1440 550" aria-hidden="true">
+    <svg className="traces" width="1440" height="550" viewBox="0 0 1440 550" aria-hidden="true">
       <defs>
         <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
           <circle cx="10" cy="10" r=".9" fill="currentColor" />
@@ -56,29 +56,68 @@ function Traces() {
   );
 }
 
-function Screen({ phone = false }: { phone?: boolean }) {
-  const device = phone ? "phone" : "desktop";
+export const phoneSize = "min(calc(78.96vw - 16px), 339px)";
+export const desktopSize = "min(calc(83.66vw - 16px), 1075px)";
+const insetSize = "min(calc(21.36vw - 16px), 263px)";
+
+export function screenshotSet(device: "phone" | "desktop", theme: "light" | "dark") {
+  const path = `/images/${device}-${theme}`;
+  const widths = device === "phone" ? [390, 585, 780] : [960, 1440, 1920];
+  const original = device === "phone" ? 1170 : 2880;
+  return [...widths.map((w) => `${path}-${w}.webp ${w}w`), `${path}.webp ${original}w`].join(", ");
+}
+
+function Screens() {
   return (
-    <picture className={device}>
-      {!phone && (
+    <>
+      <picture className="primary-screen">
+        <source
+          media="(max-width: 700px) and (prefers-color-scheme: light)"
+          srcSet={screenshotSet("phone", "light")}
+          sizes={phoneSize}
+          width="1170"
+          height="2532"
+        />
         <source
           media="(max-width: 700px)"
-          srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+          srcSet={screenshotSet("phone", "dark")}
+          sizes={phoneSize}
+          width="1170"
+          height="2532"
         />
-      )}
-      <source media="(prefers-color-scheme: light)" srcSet={`/images/${device}-light.webp`} />
-      <img
-        width={phone ? 1170 : 2880}
-        height={phone ? 2532 : 1800}
-        src={`/images/${device}-dark.webp`}
-        fetchPriority="high"
-        alt={
-          phone
-            ? "The shop site after rollback, with a history of its health checks."
-            : "Sokmo fleet overview showing three healthy sites after an automatic rollback."
-        }
-      />
-    </picture>
+        <source
+          media="(prefers-color-scheme: light)"
+          srcSet={screenshotSet("desktop", "light")}
+          sizes={desktopSize}
+        />
+        <img
+          width="2880"
+          height="1800"
+          src="/images/desktop-dark.webp"
+          srcSet={screenshotSet("desktop", "dark")}
+          sizes={desktopSize}
+          fetchPriority="high"
+          alt="Sokmo showing the status of a site after an automatic rollback."
+        />
+      </picture>
+      <picture className="phone-inset">
+        <source
+          media="(prefers-color-scheme: light)"
+          srcSet={screenshotSet("phone", "light")}
+          sizes={insetSize}
+        />
+        <img
+          width="1170"
+          height="2532"
+          src="/images/phone-dark.webp"
+          srcSet={screenshotSet("phone", "dark")}
+          sizes={insetSize}
+          loading="lazy"
+          decoding="async"
+          alt="The shop site after rollback, with a history of its health checks."
+        />
+      </picture>
+    </>
   );
 }
 
@@ -96,17 +135,17 @@ export function Hero() {
           automatically.
         </p>
         <div className="actions justify-center">
-          <a className="button primary" href={repo}>
+          <Link className="button primary" to="/get-started">
+            Get started
+            <Icon name="arrow" size={17} />
+          </Link>
+          <a className="button" href={repo}>
             <Github />
             View on GitHub
           </a>
-          <Link className="button" to="/docs">
-            <Icon name="book" />
-            Read the docs
-          </Link>
         </div>
         <div className="screens">
-          <svg className="mobile-traces" viewBox="0 0 390 96" aria-hidden="true">
+          <svg className="mobile-traces" width="390" height="96" viewBox="0 0 390 96" aria-hidden="true">
             <g fill="none" stroke="currentColor" strokeLinejoin="round">
               <path d="M0 12h47l54 54v30M0 32h37l54 54M0 52h27l44 44M390 12h-47l-54 54v30M390 32h-37l-54 54M390 52h-27l-44 44" />
               <path stroke="var(--brand)" d="M64 29l37 37M326 29l-37 37" />
@@ -114,8 +153,7 @@ export function Hero() {
               <circle cx="326" cy="29" r="3" fill="var(--bg)" stroke="var(--brand)" />
             </g>
           </svg>
-          <Screen />
-          <Screen phone />
+          <Screens />
         </div>
       </div>
     </section>

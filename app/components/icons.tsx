@@ -3,7 +3,7 @@ import { Link } from "react-router";
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="Sokmo home">
-      <svg viewBox="0 0 185.37 48" aria-hidden="true" fill="currentColor">
+      <svg width="185" height="48" viewBox="0 0 185.37 48" aria-hidden="true" fill="currentColor">
         <g fill="var(--brand)">
           <path d="M11 21A18 18 0 0 1 47 21Z" />
           <path d="M1 27H37A18 18 0 0 1 1 27Z" />
@@ -47,6 +47,8 @@ const paths = {
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v5M12 7v.5",
   warning: "M12 3 1 21h22zM12 10v4m0 3v.5",
   rollback: "M4 10h11a5 5 0 1 1 0 10H9M10 4l-6 6 6 6",
+  arrow: "M5 12h14m-6-6 6 6-6 6",
+  plus: "M12 5v14M5 12h14",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
 };
 

@@ -3,13 +3,29 @@ import { Link } from "react-router";
 import { pages } from "~/docs/library";
 import { Code } from "~/components/code";
 import { Icon } from "~/components/icons";
-import { pageMeta } from "~/seo";
+import { breadcrumbs, canonical, organization, pageMeta } from "~/seo";
 import type { Route } from "./+types/article";
 
 export function meta({ params }: Route.MetaArgs) {
   const page = pages.find((p) => p.slug === params.slug);
   return page
-    ? pageMeta(page.path, page.title + " · Sokmo docs", page.description)
+    ? pageMeta(page.path, page.title + " · Sokmo docs", page.description, [
+        {
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          headline: page.title,
+          description: page.description,
+          url: canonical(page.path),
+          inLanguage: "en",
+          isPartOf: { "@type": "WebSite", name: "Sokmo", url: canonical("/") },
+          publisher: organization,
+        },
+        breadcrumbs([
+          ["Sokmo", "/"],
+          ["Documentation", "/docs"],
+          [page.title, page.path],
+        ]),
+      ])
     : [{ title: "Page not found · Sokmo" }, { name: "robots", content: "noindex" }];
 }
 
@@ -22,6 +38,14 @@ function Callout({ type = "note", children }: { type?: "note" | "warning"; child
         {warning ? "Warning" : "Note"}
       </strong>
       {children}
+    </div>
+  );
+}
+
+function Table(props: ComponentProps<"table">) {
+  return (
+    <div className="table-scroll" tabIndex={0}>
+      <table {...props} />
     </div>
   );
 }
@@ -57,7 +81,7 @@ export default function Article({ params }: Route.ComponentProps) {
       <article key={slug}>
         <h1>{title}</h1>
         <p className="lede">{description}</p>
-        <Content components={{ pre: Code, Callout, a: Anchor }} />
+        <Content components={{ pre: Code, Callout, a: Anchor, table: Table }} />
       </article>
       <a
         className="text-link mt-10"

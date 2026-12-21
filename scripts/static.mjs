@@ -11,12 +11,14 @@ const scripts = new Set();
 for (const file of globSync("**/*.html", { cwd: root }).sort()) {
   const html = readFileSync(join(root, file), "utf8");
   if (file.endsWith("index.html")) {
-    const path = "/" + file.replace(/\/?index\.html$/, "");
+    const dir = file.replace(/\/?index\.html$/, "");
+    const path = dir ? "/" + dir + "/" : "/";
     urls.push("https://sokmo.io" + path);
   }
   // Authorize only the exact inline scripts emitted during static rendering.
-  for (const [, source] of html.matchAll(/<script\b[^>]*>(.*?)<\/script>/gs)) {
-    if (source) scripts.add("'sha256-" + createHash("sha256").update(source).digest("base64") + "'");
+  // JSON-LD is data, never executed, so it needs no script-src hash.
+  for (const [, attrs, source] of html.matchAll(/<script\b([^>]*)>(.*?)<\/script>/gs)) {
+    if (source && !attrs.includes("application/ld+json")) scripts.add("'sha256-" + createHash("sha256").update(source).digest("base64") + "'");
   }
 }
 if (!urls.includes("https://sokmo.io/") || !scripts.size) throw new Error("Missing prerendered site");

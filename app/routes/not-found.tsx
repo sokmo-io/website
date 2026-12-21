@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Header } from "~/components/header";
+import { Footer } from "~/components/sections";
 import "./home.css";
 
 export function meta() {
@@ -25,6 +26,7 @@ export default function NotFound() {
           </Link>
         </div>
       </main>
+      <Footer />
     </>
   );
 }
