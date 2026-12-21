@@ -1,9 +1,11 @@
 # sokmo.io
 
-The one-page marketing site for Sokmo. Plain HTML, CSS and JavaScript: no build step, no framework, no third-party requests and no web fonts (it uses Inter when installed, otherwise the system font, like the panel).
+The website for [Sokmo](https://github.com/sokmo-io/sokmo), the open-source, self-hosted server panel for Laravel apps. User documentation will live here too, under `/docs` (see [sokmo-io/sokmo#82](https://github.com/sokmo-io/sokmo/issues/82)).
+
+The marketing page is Plain HTML, CSS and JavaScript: no build step, no framework, no third-party requests and no web fonts (it uses Inter when installed, otherwise the system font, like the panel).
 
 ```
-site/
+.
 ├── index.html        the page
 ├── css/style.css     all styles
 ├── js/main.js        the deploy simulator
@@ -14,12 +16,12 @@ site/
 
 ## Preview
 
-Serve the folder with any static server and open the page. From the repository root:
+Serve the repository with any static server and open the page:
 
 ```bash
-python3 -m http.server 4173 --directory site
+python3 -m http.server 4173
 # or
-npx http-server site -p 4173
+npx http-server . -p 4173
 ```
 
 Then open <http://localhost:4173/>. Use a server rather than opening `index.html` from disk: browsers can refuse the manifest over `file://`.
@@ -78,3 +80,11 @@ The logo comes from `design/logo/` (see its README for the rules). On this page:
 - the header, footer and panel picture draw it from the `#logo-mark` and `#logo-word` symbols at the end of `index.html`, styled by `.logo` in `css/style.css` (wordmark near-black in light, white in dark);
 - `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `images/icon-192.png` and `images/icon-512.png` are copies of the files `design/logo/build.py` writes;
 - `images/og.png` has the lockup 44 px tall at x 72, y 94. If the logo changes, redraw it there and change `og:image:alt` / `twitter:image:alt` if the picture changes.
+
+## Contributing
+
+Changes go through pull requests. Read the [contributing guide](https://github.com/sokmo-io/.github/blob/main/CONTRIBUTING.md); report security problems privately as the [security policy](https://github.com/sokmo-io/sokmo/security/policy) explains.
+
+## License
+
+MIT, like Sokmo. See [LICENSE](LICENSE).
