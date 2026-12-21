@@ -490,3 +490,13 @@ dialog::backdrop {
     opacity: 0;
   }
 }
+
+/* Syntax colours from Shiki (build time, dual theme through CSS variables) */
+.code pre span[style] {
+  color: var(--shiki-dark);
+}
+@media (prefers-color-scheme: light) {
+  .code pre span[style] {
+    color: var(--shiki-light);
+  }
+}

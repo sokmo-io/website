@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { Code } from "~/components/code";
+import RunPanel from "~/snippets/run-panel.mdx";
+import Push from "~/snippets/push.mdx";
 import { Icon } from "~/components/icons";
 import { Footer, useSectionMotion } from "~/components/sections";
 import { pageMeta, repo } from "~/seo";
@@ -70,15 +72,7 @@ export default function GetStarted() {
                 Run Sokmo locally <Icon name="arrow" size={16} />
               </Link>
             </div>
-            <Code>
-              <code>{`git clone https://github.com/sokmo-io/sokmo.git
-cd sokmo
-cp .env.example .env
-npm install
-cargo run -- key:generate
-cargo run -- migrate
-npm run dev`}</code>
-            </Code>
+            <RunPanel components={{ pre: Code }} />
           </li>
 
           <li className="reveal">
@@ -147,9 +141,7 @@ npm run dev`}</code>
                 Rollbacks and health checks <Icon name="arrow" size={16} />
               </Link>
             </div>
-            <Code>
-              <code>{`git push origin main`}</code>
-            </Code>
+            <Push components={{ pre: Code }} />
           </li>
         </ol>
 

@@ -1,0 +1,9 @@
+```shell
+git clone https://github.com/sokmo-io/sokmo.git
+cd sokmo
+cp .env.example .env   # set DATABASE_URL first
+npm install
+cargo run -- key:generate
+cargo run -- migrate
+npm run dev            # server, queue worker and Vite
+```

@@ -1,5 +1,6 @@
 import type { Root } from "hast";
 import mdx from "@mdx-js/rollup";
+import rehypeShiki from "@shikijs/rehype";
 import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { valueToEstree } from "estree-util-value-to-estree";
@@ -16,6 +17,14 @@ export default defineConfig({
     mdx({
       remarkPlugins: [frontmatter, mdxFrontmatter, gfm],
       rehypePlugins: [
+        // Highlight at build time; colours come from CSS variables, so no highlighter ships to the browser.
+        [
+          rehypeShiki,
+          {
+            themes: { light: "github-light-default", dark: "github-dark-default" },
+            defaultColor: false,
+          },
+        ],
         rehypeSlug,
         // Export the exact IDs assigned by rehype so the TOC works before hydration.
         () => (tree: Root, file) => {
