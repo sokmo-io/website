@@ -210,14 +210,28 @@ export function Features() {
         <article className="cell wide reveal">
           <h3>
             <strong>Built for a phone as much as a desktop.</strong> Deploy, roll back or restart from
-            anywhere, in light, dark, dim or black.
+            anywhere. Light, dark, dim and black themes.
           </h3>
-          <ul className="swatches" aria-label="Themes">
-            <li className="sw-light">Light</li>
-            <li className="sw-dim">Dim</li>
-            <li className="sw-dark">Dark</li>
-            <li className="sw-black">Black</li>
-          </ul>
+          <div className="phone-actions" aria-hidden="true">
+            <span className="pa-site">
+              <span className="pill live">
+                <span aria-hidden="true" /> Up
+              </span>
+              <span className="mono">shop-api</span>
+              <span className="mono quiet">4f1c2ab</span>
+            </span>
+            <span className="pa-buttons">
+              <span className="pa-btn">
+                <Icon name="rollback" size={16} /> Roll back
+              </span>
+              <span className="pa-btn">
+                <Icon name="switch" size={16} /> Restart
+              </span>
+              <span className="pa-btn primary">
+                <Icon name="pulse" size={16} /> Deploy now
+              </span>
+            </span>
+          </div>
         </article>
       </div>
     </section>

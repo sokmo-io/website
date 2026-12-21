@@ -1,4 +1,4 @@
-import { useState, useRef, type KeyboardEvent } from "react";
+import { useLayoutEffect, useState, useRef, type KeyboardEvent } from "react";
 import { Icon } from "./icons";
 
 const panels = [
@@ -47,6 +47,21 @@ const panels = [
 export function Site() {
   const [selected, select] = useState(0);
   const tabs = useRef<HTMLDivElement>(null);
+  // Tabs size to their labels, so the indicator follows the selected tab's measured box
+  // (transform only). Before hydration, CSS places it under the first tab.
+  useLayoutEffect(() => {
+    const list = tabs.current!;
+    const place = () => {
+      const button = list.querySelectorAll("button")[selected];
+      list.style.setProperty("--tab-x", button.offsetLeft + "px");
+      list.style.setProperty("--tab-w", String(button.offsetWidth));
+      list.dataset.measured = "";
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [selected]);
   function activate(index: number) {
     select(index);
     const list = tabs.current!;
