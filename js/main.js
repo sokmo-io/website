@@ -24,6 +24,7 @@
 
   var log = document.getElementById('log');
   var simStatus = document.getElementById('sim-status');
+  document.querySelector('.sim-controls').hidden = false;
   var runButtons = document.querySelectorAll('[data-run]');
   var deployNo = document.getElementById('deploy-no');
   var runSha = document.getElementById('run-sha');
@@ -79,6 +80,7 @@
     li.appendChild(document.createTextNode(' ' + text));
     if (!reducedMotion()) { li.className = 'is-new'; }
     log.appendChild(li);
+    updateScrollBoxes();
     log.scrollTop = log.scrollHeight;
   }
 
@@ -136,21 +138,19 @@
       ['download', 1.2, function () {
         addLog('info', 'info', 'deploy ' + label + ' started · release ' + next + ' from GitHub Actions');
       }, function () {
-        addLog('ok', 'ok', 'downloaded artifact → releases/' + next + '/');
+        addLog('ok', 'ok', 'verified artifact digest for ' + next);
       }],
-      ['link', 0.1, null, function () { addLog('ok', 'ok', 'linked shared/.env and shared/storage'); }],
-      ['migrate', 0.8, null, function () { addLog('ok', 'ok', 'migrate --force'); }],
+      ['migrate', 0.8, null, function () { addLog('ok', 'ok', 'ran migrations'); }],
       ['switch', 0.0, null, function () { addLog('ok', 'ok', 'current → releases/' + next); }],
-      ['restart', 2.1, null, function () { addLog('ok', 'ok', 'restarted web, worker'); }],
-      ['interrupt', 0.3, null, function () { addLog('ok', 'ok', 'schedule:interrupt'); }]
+      ['restart', 2.1, null, function () { addLog('ok', 'ok', 'restarted web, worker'); }]
     ];
 
     if (bad) {
       plan.push(['check', 30.0, function () {
-        addLog('wait', 'warn', 'GET /up → 500, retrying for 30 s');
+        addLog('wait', 'warn', 'GET /up → 500, retrying');
         setTruth(truthProd, truthProdText, 'bad', 'At risk · release ' + next);
       }, function () {
-        addLog('fail', 'bad', '/up did not answer 200 within 30 s');
+        addLog('fail', 'bad', 'health check failed for ' + next);
         setBadge('bad', 'Failing');
         setTruth(truthDeploy, truthDeployText, 'bad', 'Failing ' + next);
         simStatus.textContent = 'The health check failed. Rolling back to ' + previous + '.';
@@ -168,7 +168,7 @@
     } else {
       plan.push(['check', 0.2, null, function () {
         addLog('ok', 'ok', 'GET /up → 200');
-        addLog('ok', 'ok', 'deploy ' + label + ' is live · keeping the last 5 releases');
+        addLog('ok', 'ok', 'deploy ' + label + ' is live');
         setBadge('ok', 'Live');
         setTruth(truthDeploy, truthDeployText, 'ok', 'Live');
         setTruth(truthProd, truthProdText, 'ok', 'Up · release ' + next);
