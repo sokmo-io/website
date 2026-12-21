@@ -7,8 +7,8 @@
   <meta name="description" content="Deploy Laravel for Rust and Go apps to your own servers with Sokmo, a self-hosted panel with health checks, automatic rollbacks and MCP for coding agents.">
   <link rel="canonical" href="https://sokmo.io/">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#e6e8ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15181e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090b0d" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="Asyraf Hussin">
 
@@ -34,7 +34,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="preload" as="image" href="images/desktop-dark.webp" media="(width > 700px) and (prefers-color-scheme: dark)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/desktop-light.webp" media="(width > 700px) and (prefers-color-scheme: light)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/phone-dark.webp" media="(width <= 700px) and (prefers-color-scheme: dark)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/phone-light.webp" media="(width <= 700px) and (prefers-color-scheme: light)" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -80,184 +84,230 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Sokmo">
-        <svg class="logo" viewBox="0 0 185.37 48" aria-hidden="true"><use href="#logo-mark" width="48" height="48"/><use href="#logo-word" width="185.37" height="48"/></svg>
-      </a>
-      <nav class="main-nav" aria-label="Main">
-        <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#deploy">Deploys</a></li>
-          <li><a href="#self-host">Plans</a></li>
-          <li><a href="https://github.com/orgs/sokmo-io/projects/2">Roadmap <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></li>
-        </ul>
-      </nav>
-      <a class="btn btn-sm" href="https://github.com/sokmo-io/sokmo">
-        <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
-        GitHub
-      </a>
-    </div>
+  <header class="wrap header">
+    <a class="brand" href="#top" aria-label="Sokmo">
+      <svg class="logo" viewBox="0 0 185.37 48" aria-hidden="true"><use href="#logo-mark" width="48" height="48"/><use href="#logo-word" width="185.37" height="48"/></svg>
+    </a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#deploy">Deploys</a>
+      <a href="#servers">Servers</a>
+      <a href="#agents">Agents</a>
+      <a href="#security">Security</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="button local" href="#self-host">
+      <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+      Run locally
+    </a>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <a class="release" href="#self-host">
-            <span class="led"></span>v0.1 in development
-            <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+      <div class="intro wrap">
+        <h1 id="hero-title">Deploy Laravel apps<br> to <em>your own</em> servers.</h1>
+        <p>Sokmo is an open-source server panel for Rust and Go with automatic rollback if a health check fails.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/sokmo-io/sokmo">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+            View on GitHub
           </a>
-          <h1 id="hero-title">Deploy Laravel apps to your own servers.</h1>
-          <p>Sokmo is an open-source, self-hosted server panel with health-checked deploys and automatic rollbacks.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/sokmo-io/sokmo">
-              <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
-            <!-- TODO: Point this link at /docs/ when the docs ship (sokmo-io/sokmo#82). -->
-            <a class="btn" href="https://github.com/sokmo-io/sokmo#readme">
-              Read the docs
-              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </div>
+          <a class="button" href="https://github.com/sokmo-io/sokmo#readme">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+            Read the guide
+          </a>
         </div>
-        <picture class="hero-panel">
-          <source media="(prefers-color-scheme: light)" type="image/webp" srcset="images/banner-light.webp">
-          <source media="(prefers-color-scheme: light)" srcset="images/banner-light.png">
-          <source type="image/webp" srcset="images/banner-dark.webp">
-          <img src="images/banner-dark.png" width="2400" height="1200" fetchpriority="high"
-               alt="Sokmo fleet overview on desktop and a site’s health checks and rollback on a phone">
+      </div>
+      <div class="preview">
+        <picture class="screen">
+          <source media="(width <= 700px) and (prefers-color-scheme: light)" srcset="images/phone-light.webp" width="1170" height="2532">
+          <source media="(width <= 700px)" srcset="images/phone-dark.webp" width="1170" height="2532">
+          <source media="(prefers-color-scheme: light)" srcset="images/desktop-light.webp">
+          <img src="images/desktop-dark.webp" width="2880" height="1800" fetchpriority="high"
+               alt="Sokmo reports a failed health check and confirms the last good release is back online.">
         </picture>
       </div>
     </section>
 
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="wrap">
-        <h2 class="sr-only" id="features-title">Features</h2>
-        <div class="features">
-          <div>
-            <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
-            <h3>Made for Laravel</h3>
-            <p>Laravel for Rust and Laravel for Go today, Laravel PHP next. Sokmo runs your app, queue workers and scheduler under systemd.</p>
-          </div>
-          <div>
-            <svg class="i" aria-hidden="true"><use href="#i-server"/></svg>
-            <h3>Server roles</h3>
-            <p>Connect an Ubuntu server with one command. Run your app and PostgreSQL together or use separate app and database servers on a private network.</p>
-          </div>
-          <div id="agents">
-            <svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>
-            <h3>MCP for coding agents</h3>
-            <p>Connect Claude Code or Codex over <a href="https://github.com/sokmo-io/sokmo/blob/main/docs/mcp.md">MCP</a> with OAuth or an access token. Agents can read logs, check queues, deploy and roll back.</p>
-          </div>
-          <div>
-            <svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>
-            <h3>Site controls</h3>
-            <p>Each site runs as its own Unix user. Follow live logs, edit environment values, inspect database tables and retry failed jobs.</p>
-          </div>
-          <div>
-            <svg class="i" aria-hidden="true"><use href="#i-key"/></svg>
-            <h3>Passkeys and team access</h3>
-            <p>Sign in with a passkey or use an authenticator code as a second factor. Give team members SSH access to individual sites.</p>
-          </div>
-          <div>
-            <svg class="i" aria-hidden="true"><use href="#i-history"/></svg>
-            <h3>The Diary</h3>
-            <p>Search a plain-language record of every change made by a person, a coding agent or Sokmo itself.</p>
-          </div>
+    <section class="wrap split" id="deploy" aria-labelledby="deploy-title">
+      <div class="copy">
+        <h2 id="deploy-title">What happens<br> when you push?</h2>
+        <p>GitHub Actions builds your release. Sokmo verifies the download, runs migrations and switches to the new release. It then restarts your services and checks <code>/up</code>.</p>
+        <p>Try both releases in the simulator. If the new one fails its check, Sokmo restores the last good release.</p>
+      </div>
+      <div class="panel simulator">
+        <div class="panel-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+          Deploy simulator
+        </div>
+        <ol id="steps">
+          <li>Build in GitHub Actions <span>Built</span></li>
+          <li>Verify download <span>Verified</span></li>
+          <li>Run migrations <span>Done</span></li>
+          <li>Switch release <span>Switched</span></li>
+          <li>Restart services <span>Restarted</span></li>
+          <li>Check <code>/up</code> <span>Failed</span></li>
+          <li>Roll back <span>Restored</span></li>
+        </ol>
+        <p role="status" id="result" aria-atomic="true">Rolled back. The last good release is live.</p>
+        <div class="triggers">
+          <button class="button" type="button" data-run="good" aria-pressed="false">Push a good release</button>
+          <button class="button" type="button" data-run="broken" aria-pressed="true">Push a broken release</button>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="deploy" aria-labelledby="deploy-title">
+    <section class="wrap" id="servers" aria-labelledby="servers-title">
+      <h2 id="servers-title">Where should PostgreSQL run?</h2>
+      <p>Run PostgreSQL alongside your app or on a separate server over a private network. Use x86-64 servers with Ubuntu 24.04 or 26.04 LTS.</p>
+      <figure class="topology" aria-label="One combined server or two servers linked by a private network">
+        <svg class="symbols" width="0" height="0" aria-hidden="true">
+          <symbol id="unit" viewBox="0 0 160 110">
+            <path d="M6 45 80 8l74 37v20l-74 37L6 65Z" fill="var(--edge)"/>
+            <path d="m6 45 74 37 74-37-74-37Z" fill="var(--face)"/>
+            <path d="M80 82v20m10-15 5-2.5m5-2.5 5-2.5m5-2.5 5-2.5"/>
+            <path d="m17 60 6 3m5 2.5 6 3" stroke-width="3"/>
+          </symbol>
+          <symbol id="app" viewBox="0 0 160 152">
+            <use href="#unit" y="42" width="160" height="110"/>
+            <use href="#unit" y="16" width="160" height="110"/>
+            <path d="m70 50-16 1 3 8m34 12 16-1-3-8M74 73l13-25" stroke-width="3"/>
+          </symbol>
+          <symbol id="db" viewBox="0 0 160 152">
+            <use href="#unit" y="42" width="160" height="110"/>
+            <path d="M38 24v56a42 18 0 0 0 84 0V24" fill="var(--edge)"/>
+            <ellipse cx="80" cy="24" rx="42" ry="18" fill="var(--face)"/>
+            <path d="M38 43a42 18 0 0 0 84 0M38 62a42 18 0 0 0 84 0"/>
+          </symbol>
+        </svg>
+        <div>
+          <svg viewBox="0 0 240 152" aria-hidden="true">
+            <use href="#db" x="4" width="160" height="152"/>
+            <use href="#app" x="76" width="160" height="152"/>
+          </svg>
+          App + database
+        </div>
+        <span>or</span>
+        <div class="network">
+          <svg viewBox="0 0 160 152" aria-hidden="true"><use href="#app"/></svg>
+          App only
+        </div>
+        <div>
+          <svg viewBox="0 0 160 152" aria-hidden="true"><use href="#db"/></svg>
+          Database only
+        </div>
+      </figure>
+    </section>
+
+    <section class="isolation" aria-labelledby="isolation-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Deploy simulator</p>
-          <h2 id="deploy-title">How a deploy works</h2>
-          <p>GitHub Actions builds the release. Sokmo verifies it, runs migrations and switches releases. If the new app fails its <code>/up</code> check, Sokmo restores the last good release.</p>
-        </div>
-
-        <div class="sim-controls" hidden role="group" aria-label="Deploy simulator">
-          <button class="btn" type="button" data-run="good">
-            <svg class="i i-ok" aria-hidden="true"><use href="#i-check-circle"/></svg>
-            Ship a good release
-          </button>
-          <button class="btn" type="button" data-run="bad">
-            <svg class="i i-bad" aria-hidden="true"><use href="#i-x-circle"/></svg>
-            Ship a broken release
-          </button>
-          <p class="sim-note">Runs in your browser. Times are simulated.</p>
-        </div>
-
-        <div class="run" id="run">
-          <div class="run-head">
-            <div class="run-title">
-              <span class="badge badge-warn" id="run-badge"><svg class="i" aria-hidden="true"><use href="#i-rotate"/></svg><span id="run-badge-text">Rolled back</span></span>
-              <h3><span id="deploy-no">Deploy #42</span> <span class="muted">·</span> <code id="run-sha">e19c3f4</code> <span class="run-msg" id="run-msg">Cache the cart in Redis</span></h3>
-              <p class="run-meta">shop.example.com · main · from GitHub Actions</p>
-            </div>
-            <dl class="truths">
-              <div>
-                <dt>This deploy</dt>
-                <dd id="truth-deploy" data-tone="warn"><i class="led"></i><span id="truth-deploy-text">Rolled back</span></dd>
-              </div>
-              <div>
-                <dt>Production</dt>
-                <dd id="truth-prod" data-tone="ok"><i class="led"></i><span id="truth-prod-text">Up · release b7e21d0</span></dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="run-body">
-            <ol class="steps" id="steps" aria-label="Deploy steps">
-              <li class="step" data-step="download" data-state="ok"><span class="step-icon"></span><span class="step-name">Download and verify</span><span class="step-time">1.2 s</span></li>
-              <li class="step" data-step="migrate" data-state="ok"><span class="step-icon"></span><span class="step-name">Run migrations</span><span class="step-time">0.8 s</span></li>
-              <li class="step" data-step="switch" data-state="ok"><span class="step-icon"></span><span class="step-name">Switch releases</span><span class="step-time">0.0 s</span></li>
-              <li class="step" data-step="restart" data-state="ok"><span class="step-icon"></span><span class="step-name">Restart services</span><span class="step-time">2.1 s</span></li>
-              <li class="step" data-step="check" data-state="fail"><span class="step-icon"></span><span class="step-name">Check <code>/up</code></span><span class="step-time">30.0 s</span></li>
-              <li class="step step-extra" data-step="rollback" data-state="rolled"><span class="step-icon"></span><span class="step-name">Roll back to <code class="rel-old">b7e21d0</code></span><span class="step-time">2.4 s</span></li>
-            </ol>
-
-            <div class="log-wrap">
-              <p class="log-title" id="log-title">Log</p>
-              <ol class="log" id="log" data-scroll-box aria-labelledby="log-title">
-                <li><time>00:00</time><span class="t info">info</span> deploy #42 started · release e19c3f4 from GitHub Actions</li>
-                <li><time>00:01</time><span class="t ok">ok</span> verified artifact digest for e19c3f4</li>
-                <li><time>00:02</time><span class="t ok">ok</span> ran migrations</li>
-                <li><time>00:02</time><span class="t ok">ok</span> current → releases/e19c3f4</li>
-                <li><time>00:04</time><span class="t ok">ok</span> restarted web, worker</li>
-                <li><time>00:04</time><span class="t warn">wait</span> GET /up → 500, retrying</li>
-                <li><time>00:34</time><span class="t bad">fail</span> health check failed for e19c3f4</li>
-                <li><time>00:34</time><span class="t info">back</span> current → releases/b7e21d0</li>
-                <li><time>00:36</time><span class="t ok">ok</span> restarted web, worker · GET /up → 200</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-        <p class="sr-only" role="status" aria-live="polite" id="sim-status"></p>
+        <h2 id="isolation-title">Each site gets its own <em>Unix user.</em></h2>
+        <p>Sokmo limits memory and tasks per site. It blocks direct loopback TCP connections to other site accounts and the panel. Site accounts and developer SSH sessions can’t reach cloud metadata.</p>
       </div>
     </section>
 
-    <section class="section" id="self-host" aria-labelledby="plans-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Plans</p>
-          <h2 id="plans-title">Same code, either way</h2>
-          <p>Sokmo is in active development and <strong>not ready for production</strong>. The first public release is v0.2.</p>
+    <section class="wrap split" id="features" aria-labelledby="features-title">
+      <div>
+        <h2 id="features-title">Inside a site</h2>
+        <dl class="facts">
+          <dt>Logs</dt>
+          <dd>Follow live output from the web server, workers and scheduler.</dd>
+          <dt>Environment</dt>
+          <dd>Reveal config values while secrets stay hidden.</dd>
+          <dt>Database</dt>
+          <dd>Check the size, browse tables or open an SSH tunnel.</dd>
+          <dt>Queue</dt>
+          <dd>See pending and running jobs. Retry failed jobs.</dd>
+        </dl>
+      </div>
+      <picture class="screen site-view">
+        <source media="(prefers-color-scheme: light)" srcset="images/phone-light.webp">
+        <img src="images/phone-dark.webp" width="1170" height="2532" loading="lazy" decoding="async"
+             alt="The shop site’s Overview tab shows recent health checks below the site tabs.">
+      </picture>
+    </section>
+
+    <section class="wrap split" id="agents" aria-labelledby="agents-title">
+      <div class="copy">
+        <h2 id="agents-title">Deploy with a coding agent</h2>
+        <p>Connect Claude Code or Codex to Sokmo’s MCP server with a browser sign-in. Choose Read, Deploy or Admin access. The Diary records every call.</p>
+        <a class="text-link" href="https://github.com/sokmo-io/sokmo/blob/main/docs/mcp.md">Read the MCP guide</a>
+      </div>
+      <figure class="panel transcript">
+        <figcaption>Example MCP conversation</figcaption>
+        <dl>
+          <dt>You</dt>
+          <dd>Roll back shop-api to the last good release.</dd>
+          <dt>Codex</dt>
+          <dd>I rolled back shop-api.</dd>
+          <dt>Diary</dt>
+          <dd>Codex rolled back shop-api.</dd>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="wrap split" id="security" aria-labelledby="security-title">
+      <div>
+        <h2 id="security-title">Security you can read</h2>
+        <div class="links">
+          <a class="text-link" href="https://github.com/sokmo-io/sokmo/blob/main/SECURITY.md">Read security policy</a>
+          <a class="text-link" href="https://github.com/sokmo-io/sokmo/tree/main/crates/sokmo-agent">Inspect agent code</a>
         </div>
-        <div class="plans">
-          <div>
-            <h3>Self-hosted <span class="label label-accent">Now</span></h3>
-            <p>Run Sokmo from source on your own machine. The code is public under the MIT licence. The installer is planned for v0.2.</p>
-            <a href="https://github.com/sokmo-io/sokmo#run-it-locally">Run it locally <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div>
-            <h3>Sokmo Cloud <span class="label">Later</span></h3>
-            <p>We’ll host the same open-source panel for you. Your apps will still run on your own servers.</p>
-            <a href="https://github.com/orgs/sokmo-io/projects/2">View the roadmap <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
-          </div>
+      </div>
+      <dl class="facts">
+        <dt>Root access</dt>
+        <dd>The panel can act as root only through a small, signed agent on each server.</dd>
+        <dt>Sign-in</dt>
+        <dd>Owners and admins use a passkey or two-factor authentication.</dd>
+        <dt>The Diary</dt>
+        <dd>Search your team’s history to see what people, agents and Sokmo itself changed.</dd>
+      </dl>
+    </section>
+
+    <section class="wrap split" id="roadmap" aria-labelledby="roadmap-title">
+      <div>
+        <h2 id="roadmap-title">Open source,<br> open roadmap</h2>
+        <p>Sokmo is available under the MIT licence. Every planned feature has a public issue.</p>
+        <div class="links">
+          <a class="text-link" href="https://github.com/orgs/sokmo-io/projects/2">View the roadmap</a>
+          <a class="text-link" href="https://github.com/sokmo-io/sokmo/blob/main/CHANGELOG.md">Read the changelog</a>
+        </div>
+      </div>
+      <dl class="releases">
+        <dt>v0.1 <span>In development</span></dt>
+        <dd>Try Laravel for Rust and Laravel for Go, server setup, automatic rollbacks and MCP.</dd>
+        <dt>v0.2 <span>First public release</span></dt>
+        <dd>Plans include Laravel PHP, backups with restore, a one-line installer and one-click updates.</dd>
+      </dl>
+    </section>
+
+    <section id="self-host" aria-labelledby="local-title">
+      <div class="wrap split">
+        <div class="copy">
+          <h2 id="local-title">Try Sokmo locally</h2>
+          <p>Run from source with Rust 1.99 or later, Node.js with npm, and PostgreSQL. <strong>Sokmo isn’t ready for production.</strong></p>
+          <p>Once it starts, open <code>http://localhost:8000</code>.</p>
+          <a class="button primary" href="https://github.com/sokmo-io/sokmo#run-it-locally">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+            View setup guide
+          </a>
+        </div>
+        <div class="panel commands">
+          <h3>Clone the repository</h3>
+          <pre><code>git clone https://github.com/sokmo-io/sokmo.git
+cd sokmo
+cp .env.example .env</code></pre>
+          <h3>Prepare the database</h3>
+          <p>Set <code>DATABASE_URL</code> in <code>.env</code> to your local PostgreSQL database before running these commands.</p>
+          <pre><code>npm install
+cargo run -- key:generate
+cargo run -- migrate</code></pre>
+          <h3>Start the panel</h3>
+          <p>Skip the first line to leave out demo data.</p>
+          <pre><code>cargo run -- db:seed
+npm run dev</code></pre>
         </div>
       </div>
     </section>
@@ -267,7 +317,7 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="Sokmo"><svg class="logo" viewBox="0 0 185.37 48" aria-hidden="true"><use href="#logo-mark" width="48" height="48"/><use href="#logo-word" width="185.37" height="48"/></svg></a>
-        <p class="muted"><span lang="ms">Sokmo</span> means <i>always</i> in Kelantanese Malay.</p>
+        <p><span lang="ms">Sokmo</span> means <i>always</i> in Kelantanese Malay.</p>
       </div>
       <nav aria-label="Footer">
         <ul>
@@ -278,28 +328,18 @@
           <li><a href="https://github.com/sokmo-io/sokmo/blob/main/LICENSE">MIT licence</a></li>
         </ul>
       </nav>
-      <p class="fine">© 2026 Asyraf Hussin. Sokmo is an independent project and is not affiliated with Laravel.</p>
     </div>
   </footer>
 
-  <svg class="sprite" width="0" height="0" aria-hidden="true">
+  <svg width="0" height="0" aria-hidden="true" class="symbols">
     <symbol id="logo-mark" viewBox="0 0 48 48"><path d="M11 21A18 18 0 0 1 47 21Z"/><path d="M1 27H37A18 18 0 0 1 1 27Z"/></symbol>
     <symbol id="logo-word" viewBox="0 0 185.37 48"><path d="M70.17 35.35C67.54 35.35 65.37 34.79 63.66 33.67C61.95 32.55 60.90 30.97 60.52 28.94L65.97 28C66.53 30.04 67.99 31.05 70.35 31.05C71.47 31.05 72.35 30.84 72.99 30.42C73.64 29.99 73.96 29.46 73.96 28.80C73.96 27.70 73.02 26.95 71.15 26.56L67.38 25.78C63.19 24.92 61.09 22.85 61.09 19.59C61.09 17.49 61.93 15.84 63.61 14.62C65.29 13.41 67.51 12.81 70.27 12.81C72.86 12.81 74.92 13.34 76.46 14.39C78 15.45 78.97 16.86 79.37 18.63L74.18 19.55C73.94 18.80 73.51 18.20 72.89 17.72C72.26 17.25 71.42 17.01 70.35 17.01C69.38 17.01 68.58 17.21 67.93 17.62C67.27 18.03 66.95 18.56 66.95 19.21C66.95 19.76 67.16 20.23 67.58 20.61C68.01 21 68.73 21.29 69.76 21.50L73.69 22.28C77.85 23.13 79.94 25.09 79.94 28.18C79.94 29.61 79.52 30.87 78.69 31.94C77.85 33.01 76.70 33.85 75.23 34.45C73.76 35.05 72.07 35.35 70.17 35.35ZM70.17 35.35M92.47 35.35C90.28 35.35 88.39 34.88 86.78 33.93C85.18 32.99 83.95 31.67 83.08 29.99C82.22 28.30 81.78 26.34 81.78 24.10C81.78 21.85 82.22 19.87 83.08 18.18C83.95 16.49 85.18 15.17 86.78 14.22C88.39 13.28 90.28 12.81 92.47 12.81C94.66 12.81 96.55 13.28 98.15 14.22C99.75 15.17 100.99 16.49 101.85 18.18C102.72 19.87 103.15 21.85 103.15 24.10C103.15 26.34 102.72 28.30 101.85 29.99C100.99 31.67 99.75 32.99 98.15 33.93C96.55 34.88 94.66 35.35 92.47 35.35ZM92.47 30.74C94.03 30.74 95.21 30.11 96 28.84C96.80 27.58 97.19 25.99 97.19 24.08C97.19 22.15 96.80 20.56 96 19.30C95.21 18.05 94.03 17.42 92.47 17.42C90.91 17.42 89.73 18.05 88.94 19.30C88.15 20.56 87.76 22.15 87.76 24.08C87.76 25.99 88.15 27.58 88.94 28.84C89.73 30.11 90.91 30.74 92.47 30.74ZM92.47 30.74M106.03 34.92L106.03 5.82L111.89 5.82L111.89 21.48L112.22 21.48L119.37 13.08L126.15 13.08L117.99 22.55L126.56 34.92L119.67 34.92L113.57 26.01L111.89 27.91L111.89 34.92ZM106.03 34.92M128.04 34.92L128.04 13.08L133.47 13.08L133.70 17.32C134.29 15.73 135.15 14.57 136.28 13.84C137.41 13.11 138.63 12.75 139.93 12.75C142.69 12.75 144.57 14.38 145.56 17.65C146.17 15.97 147.12 14.74 148.40 13.94C149.68 13.15 151.07 12.75 152.57 12.75C154.57 12.75 156.24 13.40 157.56 14.69C158.88 15.99 159.54 17.82 159.54 20.19L159.54 34.92L153.68 34.92L153.68 21.30C153.68 20.08 153.35 19.17 152.68 18.56C152 17.96 151.18 17.65 150.20 17.65C149.10 17.65 148.22 18 147.58 18.71C146.93 19.41 146.61 20.33 146.61 21.48L146.61 34.92L140.95 34.92L140.95 21.15C140.95 20.08 140.63 19.23 140 18.60C139.37 17.97 138.55 17.65 137.55 17.65C136.52 17.65 135.65 18 134.95 18.70C134.25 19.39 133.90 20.40 133.90 21.71L133.90 34.92ZM128.04 34.92M173.11 35.35C170.92 35.35 169.02 34.88 167.42 33.93C165.82 32.99 164.59 31.67 163.72 29.99C162.86 28.30 162.42 26.34 162.42 24.10C162.42 21.85 162.86 19.87 163.72 18.18C164.59 16.49 165.82 15.17 167.42 14.22C169.02 13.28 170.92 12.81 173.11 12.81C175.29 12.81 177.19 13.28 178.79 14.22C180.39 15.17 181.63 16.49 182.49 18.18C183.36 19.87 183.79 21.85 183.79 24.10C183.79 26.34 183.36 28.30 182.49 29.99C181.63 31.67 180.39 32.99 178.79 33.93C177.19 34.88 175.29 35.35 173.11 35.35ZM173.11 30.74C174.67 30.74 175.85 30.11 176.64 28.84C177.44 27.58 177.83 25.99 177.83 24.08C177.83 22.15 177.44 20.56 176.64 19.30C175.85 18.05 174.67 17.42 173.11 17.42C171.54 17.42 170.37 18.05 169.58 19.30C168.79 20.56 168.40 22.15 168.40 24.08C168.40 25.99 168.79 27.58 169.58 28.84C170.37 30.11 171.54 30.74 173.11 30.74ZM173.11 30.74"/></symbol>
     <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></symbol>
-    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
-    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
-    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
-    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
   </svg>
-
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>
