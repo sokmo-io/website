@@ -152,36 +152,30 @@ export function Features() {
             <strong>Metrics on every server.</strong> CPU, memory and disk, with an alert before a disk
             fills up.
           </h3>
-          <Spark />
-        </article>
-        <article className="cell reveal">
-          <h3>
-            <strong>One view for each site.</strong> Live logs, environment values and secrets, database
-            size and an SSH tunnel, and queue jobs with retry.
-          </h3>
-          <ul className="chips">
-            <li>Logs</li>
-            <li>Environment</li>
-            <li>Database</li>
-            <li>Queue</li>
-          </ul>
+          <figure className="cell-visual">
+            <figcaption>Example · CPU, last 24 hours</figcaption>
+            <Spark />
+          </figure>
         </article>
         <article className="cell reveal">
           <h3>
             <strong>The Diary.</strong> A plain-language record of every change, made by a person, an
             agent or Sokmo itself.
           </h3>
-          <ul className="diary-lines">
-            <li>
-              <span className="mono quiet">14:02</span> Sokmo rolled back shop-api
-            </li>
-            <li>
-              <span className="mono quiet">14:05</span> Codex read the worker logs
-            </li>
-            <li>
-              <span className="mono quiet">14:09</span> Aina deployed 4f1c2ab
-            </li>
-          </ul>
+          <figure className="cell-visual">
+            <figcaption>Example · Diary</figcaption>
+            <ul className="diary-lines">
+              <li>
+                <span className="mono quiet">14:02</span> Sokmo rolled back shop-api
+              </li>
+              <li>
+                <span className="mono quiet">14:05</span> Codex read the worker logs
+              </li>
+              <li>
+                <span className="mono quiet">14:09</span> Aina deployed 4f1c2ab
+              </li>
+            </ul>
+          </figure>
         </article>
         <article className="cell reveal">
           <h3>
@@ -198,40 +192,32 @@ export function Features() {
         </article>
         <article className="cell reveal">
           <h3>
-            <strong>Coding agents over MCP.</strong> Claude Code, Codex and others connect with a
-            browser sign-in, at the access level you choose.
+            <strong>Built for a phone too.</strong> Deploy, roll back or restart from anywhere, in light,
+            dark, dim or black.
           </h3>
-          <ul className="chips">
-            <li>Read</li>
-            <li>Deploy</li>
-            <li>Admin</li>
-          </ul>
-        </article>
-        <article className="cell wide reveal">
-          <h3>
-            <strong>Built for a phone as much as a desktop.</strong> Deploy, roll back or restart from
-            anywhere. Light, dark, dim and black themes.
-          </h3>
-          <div className="phone-actions" aria-hidden="true">
-            <span className="pa-site">
-              <span className="pill live">
-                <span aria-hidden="true" /> Up
+          <figure className="cell-visual">
+            <figcaption>Example · a site on a phone</figcaption>
+            <div className="phone-actions" aria-hidden="true">
+              <span className="pa-site">
+                <span className="pill live">
+                  <span aria-hidden="true" /> Up
+                </span>
+                <span className="mono">shop-api</span>
+                <span className="mono quiet">4f1c2ab</span>
               </span>
-              <span className="mono">shop-api</span>
-              <span className="mono quiet">4f1c2ab</span>
-            </span>
-            <span className="pa-buttons">
-              <span className="pa-btn">
-                <Icon name="rollback" size={16} /> Roll back
+              <span className="pa-buttons">
+                <span className="pa-btn">
+                  <Icon name="rollback" size={16} /> Roll back
+                </span>
+                <span className="pa-btn">
+                  <Icon name="switch" size={16} /> Restart
+                </span>
+                <span className="pa-btn primary">
+                  <Icon name="pulse" size={16} /> Deploy now
+                </span>
               </span>
-              <span className="pa-btn">
-                <Icon name="switch" size={16} /> Restart
-              </span>
-              <span className="pa-btn primary">
-                <Icon name="pulse" size={16} /> Deploy now
-              </span>
-            </span>
-          </div>
+            </div>
+          </figure>
         </article>
       </div>
     </section>
@@ -239,7 +225,7 @@ export function Features() {
 }
 
 const guards = [
-  ["A Unix user for each site", "Memory and task limits, and no loopback access to other sites."],
+  ["A closed firewall", "Only SSH, HTTP and HTTPS are open, and fail2ban blocks repeated failed logins."],
   ["One small, signed agent", "The panel's only root access. It accepts a fixed list of actions."],
   ["Keys only, checked first", "Sokmo confirms your key works before it turns password login off."],
   ["Passkeys and second factors", "Owners and admins sign in with a passkey or an authenticator code."],

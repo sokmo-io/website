@@ -1477,3 +1477,28 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Content review: wrap cell text naturally (balance left short, uneven lines on phones). */
+.home .cell h3,
+.home .steps p,
+.guards span {
+  text-wrap: pretty;
+}
+.cell-visual {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.cell-visual figcaption {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.pa-buttons {
+  grid-template-columns: 1fr 1fr;
+}
+.pa-btn.primary {
+  grid-column: 1 / -1;
+}
+.step-visual .pill {
+  margin-left: 0;
+}

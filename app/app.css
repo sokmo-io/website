@@ -677,3 +677,10 @@ dialog[open] .sheet-content > nav > * {
     color: var(--shiki-light);
   }
 }
+
+/* Phones wide enough for three link columns keep Project beside the others. */
+@media (min-width: 380px) and (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
