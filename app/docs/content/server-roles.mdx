@@ -1,0 +1,38 @@
+---
+title: Server roles and database servers
+description: Choose where to run Caddy and PostgreSQL before you start server setup.
+section: Infrastructure
+order: 4
+---
+
+## Choose a role
+
+- **App + database** is the default. Caddy and PostgreSQL share a machine. A site can use a local database.
+- **App** runs Caddy and skips the PostgreSQL installation. Choose a separate database server for sites that need one.
+- **Database** runs PostgreSQL and skips Caddy. It doesn’t host web apps.
+
+App hosts allow incoming SSH, HTTP and HTTPS. Database hosts allow only SSH during provisioning. App-only and database-only roles require `sokmo-agent` 0.7.5 or later.
+
+## Select a PostgreSQL version
+
+Sokmo supports PostgreSQL 17, 18 and 19. Version 18 is the default. Unattended upgrades install minor releases. For a combined host, the app and database communicate locally.
+
+## Separate the database
+
+Connect one server as **Database only** and one or more as **App only**. When you create a site on an app server, choose **A database server** for its database. Sokmo then:
+
+- creates the site's database and role on the database server through the agent, with a random password;
+- allows PostgreSQL on port `5432` only from that app server's address, in the firewall and in a Sokmo block of `pg_hba.conf` with `scram-sha-256`;
+- uses the private network when the app server can reach it, and otherwise the public address with TLS that checks the database server's certificate (`sslmode=verify-full`);
+- writes `DATABASE_URL` to the site's environment as a Secret;
+- removes that access when you delete the site.
+
+The connect report looks for a private IPv4 address on an active interface without a default route, so servers in the same private network (for example a DigitalOcean VPC) are found automatically.
+
+<Callout type="note">
+
+The first time a database server is reached over the internet, PostgreSQL has to restart to listen on its public address. Site setup tells you, and offers **Restart PostgreSQL and retry**; other sites on that database server lose their connection for a few seconds.
+
+</Callout>
+
+With [MCP](/docs/agents-and-mcp), the `create_site` tool takes `database` set to `local`, `server` or `none`. The `server` option requires the `database_server_id` of a ready database server. Use `site_status` to check the database server name and whether the connection is local, private or public.

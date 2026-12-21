@@ -1,0 +1,48 @@
+---
+title: Agents and MCP
+description: Connect Claude Code, Codex or another MCP client to the panel and choose what it can do.
+section: Access
+order: 7
+---
+
+## Connect a client
+
+Sokmo serves MCP over HTTP at `https://<your panel>/mcp`. Replace `<your panel>` with your panel’s hostname before running a command.
+
+### Claude Code
+
+```shell
+claude mcp add --transport http sokmo https://<your panel>/mcp
+```
+
+Run `/mcp` and choose **Authenticate**.
+
+### Codex
+
+```shell
+codex mcp add sokmo --url https://<your panel>/mcp && codex mcp login sokmo
+```
+
+For Claude or ChatGPT, add a custom connector with the same URL. Sign in to Sokmo in the browser with a passkey or second factor. Select the workspace and access level.
+
+## Choose access
+
+Each level includes the preceding one. Every call goes into the Diary.
+
+- **Read** inspects servers, sites, deployments, logs, queues and DNS. For example, `site_status` returns the current release and `/up` result.
+- **Deploy** can deploy a recorded release by its full SHA, roll back, restart a web service or worker, and retry a failed job.
+- **Admin** can create sites, request a one-time server connection command and manage environment keys. Environment admin tools also check the token owner’s team role.
+
+<Callout>
+
+`list_env` returns key names and types only. `get_env` can reveal a Config value. Secrets stay hidden. Sokmo records each reveal in the Diary.
+
+</Callout>
+
+See the [MCP tool list](https://github.com/sokmo-io/sokmo/blob/main/docs/mcp.md#tools) for parameters and version availability.
+
+## Manage tokens
+
+OAuth access tokens last one hour. Refresh tokens rotate on every use. Reusing an old one disconnects the app.
+
+For CI or scripts without a browser, create an access token on **Agents**. It’s shown once. Send it in the `Authorization: Bearer <token>` header. Use the Agents page to revoke access or disconnect a client.

@@ -13,7 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Validate HTML
-        run: npx --yes html-validate@11.29.0 "**/*.html"
-      - name: Check internal links
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Validate prerendered HTML
+        run: npx --yes html-validate@11.29.0 "build/client/**/*.html"
+      - name: Check internal links and fragments
         run: python3 .github/check_links.py

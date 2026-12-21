@@ -1,0 +1,36 @@
+---
+title: Security model
+description: Understand who can sign in, how the panel requests privileged actions and what separates sites on a shared host.
+section: Access
+order: 8
+---
+
+## Sign-in and audit history
+
+Owners and admins use a passkey or a second factor. Team members can use authenticator codes with recovery codes. The Diary records changes by people, coding agents and Sokmo itself. [MCP connections](/docs/agents-and-mcp) have a workspace and a defined access level.
+
+## From setup to steady operation
+
+During [setup](/docs/connect-server), the panel pins the SSH host key and uses root for steps one through seven. Step eight installs the signed `sokmo-agent` package. The machine checks the repository key fingerprint and limits trust in that repository to the agent package.
+
+The panel reconnects as `sokmo` using a per-server key. It checks the protocol and applies the sites before committing the new login. Enrollment retires the panel’s bootstrap key.
+
+## Limits on root access
+
+After enrollment, the panel uses the restricted agent for privileged operations. It can request a service restart, read journal lines, apply a site or update the agent package. It cannot run arbitrary root scripts, upgrade unrelated packages or change the firewall through this interface.
+
+## Boundaries between sites
+
+Each site normally has its own Unix account. Memory and task limits constrain its services. Loopback TCP rules allow the account’s registered ports, DNS on port 53 and PostgreSQL on port 5432. Caddy can reach all sites.
+
+<Callout type="warning">
+
+Sites that share a Unix account share access to its registered ports. Keep separate accounts when sites need isolation.
+
+</Callout>
+
+The agent blocks site accounts, including SSH sessions and background jobs, from reaching cloud metadata at `169.254.169.254`, `100.100.100.200` and `fd00:ec2::254`. System accounts retain access.
+
+## Report a problem
+
+Use [private security reporting](https://github.com/sokmo-io/sokmo/security/advisories/new). Keep security reports out of public issues.
