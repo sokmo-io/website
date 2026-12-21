@@ -42,21 +42,24 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
             event.currentTarget.close();
         }}
       >
-        <div className="sheet-body">
-          <div className="sheet-head">
+        <div className="sheet-body" tabIndex={-1} autoFocus>
+          <div className="sheet-head sheet-pad">
             <Brand />
-            <button type="button" aria-label="Close menu" onClick={() => ref.current?.close()}>
-              <Icon name="close" />
+            <button type="button" className="sheet-close" aria-label="Close menu" onClick={() => ref.current?.close()}>
+              <Icon name="close" size={22} />
             </button>
           </div>
-          {children}
-          <div className="sheet-actions">
+          <div className="sheet-content sheet-pad">{children}</div>
+          <div className="sheet-actions sheet-pad">
             <NavLink className="button primary" to="/get-started">
               Get started
             </NavLink>
             <a className="button" href={repo}>
               <Github /> GitHub
             </a>
+            <p className="sheet-status">
+              <span aria-hidden="true" /> v0.1 in development
+            </p>
           </div>
         </div>
       </dialog>
@@ -70,6 +73,48 @@ const sections = [
   ["security", "Security"],
   ["faq", "FAQ"],
 ];
+
+function MenuGroups({ current }: { current: string }) {
+  const groups: [string, [string, string][]][] = [
+    ["Product", sections.map(([id, title]) => ["/#" + id, title])],
+    [
+      "Resources",
+      [
+        ["/get-started", "Get started"],
+        ["/docs", "Documentation"],
+        [roadmap, "Roadmap"],
+        [repo + "/blob/main/CHANGELOG.md", "Changelog"],
+      ],
+    ],
+  ];
+  return (
+    <nav aria-label="Main menu" className="menu-groups">
+      {groups.map(([title, items]) => (
+        <div key={title} className="menu-group">
+          <h2>{title}</h2>
+          {items.map(([href, label]) =>
+            href.startsWith("/") && !href.includes("#") ? (
+              <NavLink key={href} to={href} className="menu-row">
+                {label}
+                <Icon name="chevron" size={18} />
+              </NavLink>
+            ) : (
+              <a
+                key={href}
+                href={href}
+                className="menu-row"
+                aria-current={href === "/#" + current ? "location" : undefined}
+              >
+                {label}
+                <Icon name={href.startsWith("http") ? "external" : "chevron"} size={18} />
+              </a>
+            ),
+          )}
+        </div>
+      ))}
+    </nav>
+  );
+}
 
 export function Header({ sidebar }: { sidebar?: ReactNode }) {
   const header = useRef<HTMLElement>(null);
@@ -148,7 +193,7 @@ export function Header({ sidebar }: { sidebar?: ReactNode }) {
             </NavLink>
           </>
         )}
-        <Sheet label={sidebar ? "Documentation menu" : "Main menu"}>{sidebar ?? links("Main menu")}</Sheet>
+        <Sheet label={sidebar ? "Documentation menu" : "Main menu"}>{sidebar ?? <MenuGroups current={current} />}</Sheet>
       </div>
     </header>
   );

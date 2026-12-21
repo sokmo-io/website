@@ -391,9 +391,13 @@
 }
 .site [role="tablist"] {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  min-width: 28em;
+  display: flex;
+  justify-content: space-between;
+}
+.site [role="tablist"] button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  padding-inline: 12px;
 }
 .site button {
   scroll-snap-align: center;
@@ -407,19 +411,16 @@
   content: "";
   position: absolute;
   inset: auto auto 0 0;
-  width: 25%;
+  width: 1px;
   height: 2px;
   background: var(--brand);
+  transform-origin: left;
+  transform: translateX(var(--tab-x, 0)) scaleX(var(--tab-w, 1));
+  opacity: 0;
+}
+.site [role="tablist"][data-measured]::after {
+  opacity: 1;
   transition: transform 220ms var(--ease);
-}
-.site [role="tablist"]:has(:nth-child(2)[aria-selected="true"])::after {
-  transform: translateX(100%);
-}
-.site [role="tablist"]:has(:nth-child(3)[aria-selected="true"])::after {
-  transform: translateX(200%);
-}
-.site [role="tablist"]:has(:nth-child(4)[aria-selected="true"])::after {
-  transform: translateX(300%);
 }
 .site :focus-visible,
 .next-links a:focus-visible {
@@ -1412,15 +1413,92 @@
   background: currentColor;
 }
 
-/* Fit all four example tabs on a phone so Queue is not hidden off the edge.
-   Columns stay equal, so the indicator's 25% steps still line up. */
+/* Phones: tighter tabs; labels never wrap, and the strip scrolls if a wide font needs it. */
 @media (max-width: 440px) {
-  .site [role="tablist"] {
-    min-width: 0;
-  }
   .site [role="tablist"] button {
-    padding-inline: 2px;
-    font-size: 13.5px;
-    letter-spacing: -0.01em;
+    padding-inline: 8px;
+    font-size: 14px;
   }
+}
+
+/* Phone actions cell: the three buttons a site page offers on a phone. */
+.phone-actions {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.pa-site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.pa-site .quiet {
+  margin-left: auto;
+}
+.pa-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  font-size: 13.5px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.pa-btn svg {
+  color: var(--quiet);
+}
+.pa-btn.primary {
+  background: var(--action);
+  border-color: transparent;
+  color: var(--on-action);
+}
+.pa-btn.primary svg {
+  color: currentColor;
+}
+@media (max-width: 400px) {
+  .pa-buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pa-btn.primary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Content review: wrap cell text naturally (balance left short, uneven lines on phones). */
+.home .cell h3,
+.home .steps p,
+.guards span {
+  text-wrap: pretty;
+}
+.cell-visual {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.cell-visual figcaption {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.pa-buttons {
+  grid-template-columns: 1fr 1fr;
+}
+.pa-btn.primary {
+  grid-column: 1 / -1;
+}
+.step-visual .pill {
+  margin-left: 0;
 }
