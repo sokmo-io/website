@@ -45,11 +45,11 @@ export function Sheet({ label, children }: { label: string; children: ReactNode 
 
 const links = (
   <nav aria-label="Main">
-    <a href="#deploy">Deploys</a>
-    <a href="#servers">Servers</a>
-    <a href="#agents">Agents</a>
-    <a href="#security">Security</a>
-    <a href="#roadmap">Roadmap</a>
+    <a href="/#deploy">Deploys</a>
+    <a href="/#servers">Servers</a>
+    <a href="/#agents">Agents</a>
+    <a href="/#security">Security</a>
+    <a href="/#roadmap">Roadmap</a>
     <Link to="/docs">Docs</Link>
   </nav>
 );
@@ -72,7 +72,7 @@ export function Header({ sidebar }: { sidebar?: ReactNode }) {
         ) : (
           <>
             {links}
-            <a className="button local" href="#self-host">
+            <a className="button local" href="/#self-host">
               <Icon name="terminal" size={17} /> Run locally
             </a>
           </>
