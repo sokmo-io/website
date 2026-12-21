@@ -203,6 +203,10 @@ dialog {
 dialog::backdrop {
   background: #0008;
 }
+html {
+  /* Keep the scrollbar space when the menu locks scrolling, so the page does not slide sideways. */
+  scrollbar-gutter: stable;
+}
 body:has(dialog[open]) {
   overflow: hidden;
 }
