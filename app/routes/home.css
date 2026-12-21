@@ -234,6 +234,27 @@
   color: var(--accent);
   border-color: currentColor;
 }
+/* Server roles diagram: app server, private network, database server. */
+.network {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  text-align: center;
+}
+.network > div {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  font-weight: 550;
+}
+/* The line itself anchors its end dots, so they never attach to a moving ancestor. */
+.wire span {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: var(--brand);
+}
 .network svg {
   height: auto;
   max-width: 100%;

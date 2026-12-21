@@ -56,10 +56,9 @@ body {
 :where(h1, h2, h3) {
   text-wrap: balance;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:has(:target) {
-    scroll-behavior: smooth;
-  }
+/* Sections focused by an in-page link get no focus ring; the scroll shows where you are. */
+:where(main, section)[tabindex="-1"]:focus {
+  outline: none;
 }
 code,
 pre {

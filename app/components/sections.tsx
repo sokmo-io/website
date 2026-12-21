@@ -172,7 +172,7 @@ export function Features() {
                 <span className="mono quiet">14:05</span> Codex read the worker logs
               </li>
               <li>
-                <span className="mono quiet">14:09</span> Aina deployed 4f1c2ab
+                <span className="mono quiet">14:09</span> Alex deployed 4f1c2ab
               </li>
             </ul>
           </figure>
