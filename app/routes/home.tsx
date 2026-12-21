@@ -124,11 +124,12 @@ export default function Home() {
         </section>
         <section id="security" className="wrap split">
           <div>
-            <h2>Who gets root access?</h2>
+            <h2 className="duo">
+              Secure by default. <span>Your servers stay yours.</span>
+            </h2>
             <p>
-              After setup, the panel can request specific actions through a signed agent on each server.
-              The agent can restart services and read logs. It can’t run arbitrary root scripts or change
-              the firewall for the panel.
+              Setup locks each server down before your first deploy, and the panel only acts through a
+              small, signed agent.
             </p>
             <div className="flex gap-6 flex-wrap">
               <Link className="text-link" to="/docs/security">
