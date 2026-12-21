@@ -42,7 +42,7 @@ Also check by hand:
 
 ## Deploy
 
-Upload the contents of `site/` to any static host, with `index.html` at the root of `https://sokmo.io/`. Nothing needs building.
+Upload the contents of this repository to any static host, with `index.html` at the root of `https://sokmo.io/`. Nothing needs building.
 
 - **Cloudflare Pages or Netlify:** build command empty, output directory `site`. Both read `_headers`.
 - **GitHub Pages, S3 + CloudFront, Caddy, nginx, anything else:** copy the files, then set the headers from `_headers` in that host's config (a Content-Security-Policy, `nosniff`, and a long cache lifetime for `images/`). Enable gzip or Brotli for HTML, CSS and JS.
