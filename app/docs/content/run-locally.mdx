@@ -1,0 +1,50 @@
+---
+title: Run Sokmo locally
+description: Start the panel from source and explore a demo team with servers, sites and deploys.
+section: Getting started
+order: 2
+---
+
+## Requirements
+
+Install Rust 1.99 or later, Node.js with npm and PostgreSQL. The panel installer is coming in v0.2.
+
+## Prepare the project
+
+```shell
+git clone https://github.com/sokmo-io/sokmo.git
+cd sokmo
+cp .env.example .env
+```
+
+Set `DATABASE_URL` in `.env` to your local PostgreSQL database. The comments beside the `SOKMO_*` keys in `.env.example` explain the panel settings.
+
+Install the frontend dependencies, generate the application key and run the database migrations.
+
+```shell
+npm install
+cargo run -- key:generate
+cargo run -- migrate
+```
+
+## Add demo data
+
+This step is optional. Run the seeder to add a team with sample servers, sites and deploys.
+
+```shell
+cargo run -- db:seed
+```
+
+## Start the panel
+
+```shell
+npm run dev
+```
+
+This starts the web server, queue worker and Vite together. Open [localhost:8000](http://localhost:8000).
+
+<Callout>
+
+If you seeded the local database, sign in with `asyraf@example.com` and the password `password`.
+
+</Callout>

@@ -1,0 +1,46 @@
+---
+title: Your first site and deploy
+description: Connect a GitHub repository to a site and build a release with GitHub Actions.
+section: Deployments
+order: 5
+---
+
+## Create the site
+
+Start with a [ready server](/docs/connect-server) using the App + database role. Choose the repository and branch from GitHub. The supplied build workflows run on pushes to `main`, so use that branch for this guide.
+
+Name the site, for example `shop-api`. That name also identifies its folder and services. Use a separate managed Unix account and a local database. Point the site’s domain at the server.
+
+## Trust the proxy
+
+Caddy terminates HTTPS and forwards requests to the app on loopback. Configure your app to trust the proxy so it sees the original protocol and visitor address.
+
+### Laravel for Rust
+
+In `src/app.rs`, configure the middleware.
+
+```rust
+.with_middleware(|middleware| {
+    middleware.trust_proxies(["127.0.0.1", "::1"]);
+})
+```
+
+### Laravel for Go
+
+In `bootstrap/app.go`, set the proxies on the middleware.
+
+```go
+Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+    m.Proxies = []string{"127.0.0.1", "::1"}
+},
+```
+
+## Add the build workflow
+
+Copy [deploy-rust.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-rust.yml) or [deploy-go.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-go.yml) into your app repository as `.github/workflows/sokmo.yml`. Set `BINARY_NAME` to your app’s binary name.
+
+Push to `main` or start the workflow manually. GitHub Actions builds the frontend and binary, checks that the binary and Vite manifest exist, and packages the release as `release.tar.gz`. The uploaded artifact is named `sokmo-<sha>` for that commit.
+
+## Check the deploy
+
+Sokmo downloads the artifact through the GitHub App and checks its digest. Follow the live deploy timeline through migration, release switch and service restart. Check that `/up` returns HTTP 200. If it fails, [follow the rollback](/docs/rollbacks).

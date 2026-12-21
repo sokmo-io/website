@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "build" / "client"
 SITE = "https://sokmo.io/"
 
 
@@ -23,7 +23,7 @@ class Page(HTMLParser):
         for key in ("href", "src"):
             if attrs.get(key):
                 self.links.append(attrs[key])
-        if attrs.get("srcset"):
+        if attrs.get("srcset") and not attrs["srcset"].startswith("data:"):
             for candidate in attrs["srcset"].split(","):
                 self.links.append(candidate.strip().split()[0])
         if tag == "meta" and (attrs.get("property") == "og:image"
@@ -32,6 +32,8 @@ class Page(HTMLParser):
 
 
 pages = {path: Page(path) for path in ROOT.rglob("*.html")}
+if not pages:
+    raise SystemExit("No HTML files in build/client. Run npm run build first.")
 errors = []
 for path, page in pages.items():
     relative = path.relative_to(ROOT)

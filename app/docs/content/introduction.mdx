@@ -1,0 +1,31 @@
+---
+title: Introduction
+description: Sokmo is a self-hosted, open-source server panel for deploying Laravel apps on your own Ubuntu machines.
+section: Getting started
+order: 1
+---
+
+<Callout type="warning">
+
+Sokmo v0.1 is in active development and isn’t ready for production. The first public release and the panel installer are coming in v0.2.
+
+</Callout>
+
+## What you can deploy
+
+Sokmo supports **Laravel for Rust** and **Laravel for Go**. Laravel PHP is coming in v0.2. Your apps run as systemd services behind Caddy, which handles HTTPS. You don’t need Docker.
+
+Use an x86-64 machine running Ubuntu 24.04 or 26.04 LTS. You can bring a server from DigitalOcean, Hetzner or AWS, or use your own hardware.
+
+## How the pieces fit together
+
+- The **panel** manages teams, servers and sites. The Diary records changes made by team members, coding agents and Sokmo itself.
+- A **server** runs your apps, PostgreSQL or both. After setup, a signed agent handles the panel’s privileged operations on that machine.
+- A **site** ties a GitHub repository and branch to a server. It has its own web service, queue workers and scheduler.
+- A **release** is a build of one commit. Sokmo checks `/up` after switching releases and restores the last good one if the check fails.
+
+## Where to start
+
+To explore the panel without provisioning a machine, [run Sokmo locally](/docs/run-locally) with the optional demo team. To try a real deployment, [connect a server](/docs/connect-server) and [set up your first site](/docs/first-deploy).
+
+The [public roadmap](https://github.com/orgs/sokmo-io/projects/2) tracks planned features. Sokmo is available under the [MIT licence](https://github.com/sokmo-io/sokmo/blob/main/LICENSE).

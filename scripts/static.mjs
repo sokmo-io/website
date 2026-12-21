@@ -1,0 +1,37 @@
+import { createHash } from "node:crypto";
+import { globSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = "build/client";
+const urls = [];
+const scripts = new Set();
+for (const file of globSync("**/*.html", { cwd: root }).sort()) {
+  const html = readFileSync(join(root, file), "utf8");
+  if (file.endsWith("index.html")) {
+    const path = "/" + file.replace(/\/?index\.html$/, "");
+    urls.push("https://sokmo.io" + path);
+  }
+  // Authorize only the exact inline scripts emitted during static rendering.
+  for (const [, source] of html.matchAll(/<script\b[^>]*>(.*?)<\/script>/gs)) {
+    if (source) scripts.add("'sha256-" + createHash("sha256").update(source).digest("base64") + "'");
+  }
+}
+if (!urls.includes("https://sokmo.io/") || !scripts.size) throw new Error("Missing prerendered site");
+const headers = readFileSync("public/_headers", "utf8").replace(
+  "script-src 'self'",
+  "script-src 'self' " + [...scripts].join(" "),
+);
+if (headers.split("\n").some((line) => line.length > 2000))
+  throw new Error("Cloudflare header too long");
+writeFileSync(join(root, "_headers"), headers);
+writeFileSync(
+  join(root, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => "  <url><loc>" + url + "</loc></url>").join("\n")}
+</urlset>
+`,
+);
+console.log(
+  `Sitemap includes ${urls.length} routes. Added ${scripts.size} inline script hashes to CSP.`,
+);

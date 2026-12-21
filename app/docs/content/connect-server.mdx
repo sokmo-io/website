@@ -1,0 +1,44 @@
+---
+title: Connect a server
+description: Register an Ubuntu machine, follow setup and confirm that your SSH key still works.
+section: Infrastructure
+order: 3
+---
+
+## Check the machine
+
+Use a disposable x86-64 server running Ubuntu 24.04 or 26.04 LTS with systemd, at least 1 GB RAM and 2 GB free disk space. Use an SSH key that you also register in the panel.
+
+<Callout type="warning">
+
+Setup switches SSH to key-only login. Keep a root shell and the provider console open until you have tested a second connection with your own key.
+
+</Callout>
+
+## Register the server
+
+1. Open **Servers** and choose **Add a server**.
+2. Choose a [server role](/docs/server-roles) before setup. For a first site, use **App + database** and leave PostgreSQL at version 18.
+3. Run the one-time command from Sokmo on the server. The connect report provides the Ed25519 host key that the panel pins before its first SSH login.
+
+Treat that command as a secret. It expires after one hour or the first report. Keep it out of logs and chat transcripts.
+
+### If you add by IP
+
+Run this command in your provider’s console.
+
+```shell
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+A team owner pastes the `SHA256:…` fingerprint on the server page. Sokmo checks the fingerprint against the scanned key before saving it. Resetting the pin blocks login until the key is verified again.
+
+## Follow setup
+
+Sokmo checks the host and package mirrors, installs packages, creates the `sokmo` account and verifies key access before disabling password login. It then configures PostgreSQL, the firewall with fail2ban, Caddy and the signed agent. The role determines which steps it skips.
+
+If a step fails, inspect its output. Correct any missing prerequisite before retrying. Setup resumes at the failed step.
+
+## Verify access
+
+Look for **Ready** and the SSH user `sokmo` on the server page. Open a second SSH session with your original key. Confirm it still works before closing your first session. The panel retires its temporary bootstrap key during agent enrollment.

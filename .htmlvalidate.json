@@ -1,0 +1,10 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "attr-case": "off",
+    "attribute-boolean-style": ["error", { "style": "empty" }],
+    "attribute-empty-style": "off",
+    "void-style": ["error", { "style": "selfclose" }],
+    "valid-id": ["error", { "relaxed": true }]
+  }
+}
