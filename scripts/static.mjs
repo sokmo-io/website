@@ -1,8 +1,11 @@
 import { createHash } from "node:crypto";
-import { globSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, globSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "build/client";
+// Cloudflare Pages serves 404.html with a 404 status for unknown paths.
+copyFileSync(join(root, "404/index.html"), join(root, "404.html"));
+rmSync(join(root, "404"), { recursive: true });
 const urls = [];
 const scripts = new Set();
 for (const file of globSync("**/*.html", { cwd: root }).sort()) {

@@ -6,6 +6,6 @@ export default {
   ssr: false,
   async prerender({ getStaticPaths }) {
     const { docSlugs } = await import("./app/docs/slugs");
-    return [...getStaticPaths(), ...docSlugs().map((slug) => `/docs/${slug}`)];
+    return [...getStaticPaths(), "/404", ...docSlugs().map((slug) => `/docs/${slug}`)];
   },
 } satisfies Config;

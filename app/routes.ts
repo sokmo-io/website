@@ -6,4 +6,5 @@ export default [
     index("routes/docs-index.tsx"),
     route(":slug", "routes/article.tsx"),
   ]),
+  route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
