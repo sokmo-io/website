@@ -1,0 +1,417 @@
+import { useEffect } from "react";
+import { Link } from "react-router";
+import { Brand, Github, Icon } from "./icons";
+import { repo, roadmap } from "~/seo";
+
+export function Announcement() {
+  return (
+    <a className="announce" href={roadmap}>
+      <span className="announce-dot" aria-hidden="true" />
+      <span>
+        <strong>Sokmo v0.1</strong> is in development.<span className="announce-more"> The first public release is v0.2.</span>
+      </span>
+      <span className="announce-link">
+        Follow the roadmap <Icon name="arrow" size={15} />
+      </span>
+    </a>
+  );
+}
+
+export function Platforms() {
+  return (
+    <section className="platforms wrap" aria-label="Where Sokmo runs">
+      <div>
+        <h2>Runs on any Ubuntu 24.04 or 26.04 server</h2>
+        <ul>
+          <li>DigitalOcean</li>
+          <li>Hetzner</li>
+          <li>AWS</li>
+          <li>Your own hardware</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Built for Laravel</h2>
+        <ul>
+          <li>Laravel for Rust</li>
+          <li>Laravel for Go</li>
+          <li>
+            Laravel PHP <small>v0.2</small>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const steps = [
+  {
+    title: "Connect a server",
+    text: "Run one command on a fresh Ubuntu server. Sokmo checks it, switches SSH to keys only and installs PostgreSQL, Caddy and its signed agent.",
+    visual: (
+      <div className="step-visual">
+        <Icon name="server" size={17} />
+        <span className="mono">sg-prod-1</span>
+        <span className="pill live">
+          <span aria-hidden="true" /> Ready
+        </span>
+      </div>
+    ),
+  },
+  {
+    title: "Link a repository",
+    text: "Pick a repository and branch through the Sokmo GitHub App, and add the build workflow for Laravel for Rust or Go.",
+    visual: (
+      <div className="step-visual">
+        <Github />
+        <span className="mono">acme/shop-api</span>
+        <span className="chip mono">main</span>
+      </div>
+    ),
+  },
+  {
+    title: "Push to deploy",
+    text: "GitHub Actions builds the release. Sokmo verifies it, migrates, switches traffic and checks /up, or puts the last good release back.",
+    visual: (
+      <div className="step-visual">
+        <span className="pill live">
+          <span aria-hidden="true" /> Live
+        </span>
+        <span className="mono quiet">/up 200 · 59 ms</span>
+      </div>
+    ),
+  },
+];
+
+export function Steps() {
+  return (
+    <section id="how" className="wrap how">
+      <h2 className="duo">
+        From a fresh server to a live release. <span>Three steps, all in the panel.</span>
+      </h2>
+      <ol className="steps">
+        {steps.map((step, i) => (
+          <li key={step.title} className="reveal">
+            <span className="step-number mono">0{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            {step.visual}
+          </li>
+        ))}
+      </ol>
+      <Link className="text-link" to="/get-started">
+        Read the full guide <Icon name="arrow" size={16} />
+      </Link>
+    </section>
+  );
+}
+
+const setupSteps = [
+  "Packages",
+  "Login account",
+  "Key-only SSH",
+  "PostgreSQL 17–19",
+  "Firewall and fail2ban",
+  "Caddy with HTTPS",
+  "Signed agent",
+];
+
+function Spark() {
+  const points = [14, 18, 16, 22, 19, 25, 21, 30, 26, 24, 33, 28, 36, 31, 29, 38, 34, 41];
+  const d = points.map((y, i) => `${i ? "L" : "M"}${i * 12} ${48 - y}`).join(" ");
+  return (
+    <svg className="spark" viewBox="0 0 204 48" aria-hidden="true">
+      <path d={d} fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d={`${d} L204 48 L0 48 Z`} fill="var(--accent)" opacity="0.08" />
+    </svg>
+  );
+}
+
+export function Features() {
+  return (
+    <section id="features" className="wrap features">
+      <h2 className="duo">
+        Everything a Laravel app needs in production. <span>Without a single Dockerfile.</span>
+      </h2>
+      <div className="cells">
+        <article className="cell wide reveal">
+          <h3>
+            <strong>Servers set up the same way every time.</strong> Repeatable steps you can read in
+            the repository and retry from the one that failed.
+          </h3>
+          <ul className="chips">
+            {setupSteps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>Metrics on every server.</strong> CPU, memory and disk, with an alert before a disk
+            fills up.
+          </h3>
+          <Spark />
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>One view for each site.</strong> Live logs, environment values and secrets, database
+            size and an SSH tunnel, and queue jobs with retry.
+          </h3>
+          <ul className="chips">
+            <li>Logs</li>
+            <li>Environment</li>
+            <li>Database</li>
+            <li>Queue</li>
+          </ul>
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>The Diary.</strong> A plain-language record of every change, made by a person, an
+            agent or Sokmo itself.
+          </h3>
+          <ul className="diary-lines">
+            <li>
+              <span className="mono quiet">14:02</span> Sokmo rolled back shop-api
+            </li>
+            <li>
+              <span className="mono quiet">14:05</span> Codex read the worker logs
+            </li>
+            <li>
+              <span className="mono quiet">14:09</span> Aina deployed 4f1c2ab
+            </li>
+          </ul>
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>Alerts where your team already is.</strong> Deploys, rollbacks and full disks, sent
+            to the channels you choose.
+          </h3>
+          <ul className="chips">
+            <li>Email</li>
+            <li>Slack</li>
+            <li>Discord</li>
+            <li>Telegram</li>
+            <li>Webhooks</li>
+          </ul>
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>Coding agents over MCP.</strong> Claude Code, Codex and others connect with a
+            browser sign-in, at the access level you choose.
+          </h3>
+          <ul className="chips">
+            <li>Read</li>
+            <li>Deploy</li>
+            <li>Admin</li>
+          </ul>
+        </article>
+        <article className="cell wide reveal">
+          <h3>
+            <strong>Built for a phone as much as a desktop.</strong> Deploy, roll back or restart from
+            anywhere, in light, dark, dim or black.
+          </h3>
+          <ul className="swatches" aria-label="Themes">
+            <li className="sw-light">Light</li>
+            <li className="sw-dim">Dim</li>
+            <li className="sw-dark">Dark</li>
+            <li className="sw-black">Black</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+const guards = [
+  ["A Unix user for each site", "Memory and task limits, and no loopback access to other sites."],
+  ["One small, signed agent", "The panel's only root access. It accepts a fixed list of actions."],
+  ["Keys only, checked first", "Sokmo confirms your key works before it turns password login off."],
+  ["Passkeys and second factors", "Owners and admins sign in with a passkey or an authenticator code."],
+  ["Encrypted database links", "Remote PostgreSQL over a private network or TLS with verify-full."],
+  ["Every action recorded", "People, agents and Sokmo itself, in the Diary."],
+] as const;
+
+export function Guards() {
+  return (
+    <ul className="guards">
+      {guards.map(([title, text]) => (
+        <li key={title} className="reveal">
+          <Icon name="check" size={17} />
+          <div>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const faqs = [
+  [
+    "Is Sokmo ready for production?",
+    "Not yet. Sokmo is in active development, and v0.2 will be the first public release. Every feature is tested end to end on real servers before it ships.",
+  ],
+  [
+    "Which apps can I deploy?",
+    "Laravel for Rust and Laravel for Go apps today. Laravel PHP is planned for v0.2.",
+  ],
+  [
+    "Which servers can I use?",
+    "Any x86-64 server running Ubuntu 24.04 or 26.04 LTS with at least 1 GB of memory, from DigitalOcean, Hetzner, AWS or your own hardware.",
+  ],
+  [
+    "Do I need Docker?",
+    "No. Apps run as systemd services behind Caddy, which issues HTTPS certificates automatically.",
+  ],
+  [
+    "What does it cost?",
+    "Sokmo is free and open source under the MIT licence. You pay only your server provider. Sokmo Cloud, a hosted panel, is coming later.",
+  ],
+  [
+    "What happens if the panel goes offline?",
+    "Your sites keep running: they are services on your own servers. Deploys and monitoring resume when the panel is back.",
+  ],
+  [
+    "Is it safe to let a coding agent deploy?",
+    "You choose Read, Deploy or Admin access for each agent, and can limit and revoke it at any time. Every call is recorded in the Diary.",
+  ],
+] as const;
+
+export function Faq() {
+  return (
+    <section id="faq" className="wrap faq">
+      <h2 className="duo">
+        Questions, answered. <span>Anything else, ask on GitHub.</span>
+      </h2>
+      <div className="faq-list">
+        {faqs.map(([q, a]) => (
+          <details key={q}>
+            <summary>
+              {q}
+              <Icon name="plus" size={18} />
+            </summary>
+            <div className="faq-answer">
+              <p>{a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+      <a className="text-link" href={repo + "/discussions"}>
+        Ask in GitHub Discussions <Icon name="arrow" size={16} />
+      </a>
+    </section>
+  );
+}
+
+export function CtaBand() {
+  return (
+    <section className="cta-band">
+      <div className="wrap">
+        <h2>
+          Your servers. Your apps.
+          <br />
+          <span>Deploys that check themselves.</span>
+        </h2>
+        <div className="actions justify-center">
+          <Link className="button primary" to="/get-started">
+            Get started
+          </Link>
+          <a className="button" href={repo}>
+            <Github />
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      ["Features", "/#features"],
+      ["Deploys", "/#deploy"],
+      ["Security", "/#security"],
+      ["Sokmo Cloud", "/#cloud"],
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      ["Get started", "/get-started"],
+      ["Documentation", "/docs"],
+      ["Agents and MCP", "/docs/agents-and-mcp"],
+      ["Changelog", repo + "/blob/main/CHANGELOG.md"],
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      ["GitHub", repo],
+      ["Roadmap", roadmap],
+      ["Discussions", repo + "/discussions"],
+      ["Security policy", repo + "/blob/main/SECURITY.md"],
+    ],
+  },
+] as const;
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <Brand />
+            <p>The open-source server panel for Laravel apps.</p>
+          </div>
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2>{col.title}</h2>
+              {col.links.map(([label, href]) =>
+                href.startsWith("/") && !href.includes("#") ? (
+                  <Link key={label} to={href}>
+                    {label}
+                  </Link>
+                ) : (
+                  <a key={label} href={href}>
+                    {label}
+                  </a>
+                ),
+              )}
+            </nav>
+          ))}
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Sokmo. MIT licence.</span>
+          <span className="status">
+            <span aria-hidden="true" /> v0.1 in development
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function useSectionMotion() {
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("pending");
+          entry.target.classList.add("enter");
+          observer.unobserve(entry.target);
+        }
+    });
+    document.querySelectorAll(".split, .isolation .wrap, .deploy, .reveal").forEach((section) => {
+      if (section.getBoundingClientRect().top >= innerHeight) {
+        if (section.classList.contains("reveal")) section.classList.add("pending");
+        observer.observe(section);
+      }
+    });
+    return () => observer.disconnect();
+  }, []);
+}
+

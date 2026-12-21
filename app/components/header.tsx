@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Brand, Github, Icon } from "./icons";
-import { repo } from "~/seo";
+import { repo, roadmap } from "~/seo";
 
 export function Sheet({ label, children }: { label: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -45,12 +45,12 @@ export function Sheet({ label, children }: { label: string; children: ReactNode 
 
 const links = (
   <nav aria-label="Main">
+    <a href="/#features">Features</a>
     <a href="/#deploy">Deploys</a>
-    <a href="/#servers">Servers</a>
-    <a href="/#agents">Agents</a>
     <a href="/#security">Security</a>
-    <a href="/#roadmap">Roadmap</a>
+    <a href="/#faq">FAQ</a>
     <Link to="/docs">Docs</Link>
+    <a href={roadmap}>Roadmap</a>
   </nav>
 );
 
@@ -72,9 +72,12 @@ export function Header({ sidebar }: { sidebar?: ReactNode }) {
         ) : (
           <>
             {links}
-            <a className="button local" href="/#self-host">
-              <Icon name="terminal" size={17} /> Run locally
+            <a href={repo} className="repo-link header-gh" aria-label="Sokmo on GitHub">
+              <Github />
             </a>
+            <Link className="button primary small" to="/get-started">
+              Get started
+            </Link>
           </>
         )}
         <Sheet label={sidebar ? "Documentation menu" : "Main menu"}>{sidebar ?? links}</Sheet>

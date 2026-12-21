@@ -47,6 +47,8 @@ const paths = {
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v5M12 7v.5",
   warning: "M12 3 1 21h22zM12 10v4m0 3v.5",
   rollback: "M4 10h11a5 5 0 1 1 0 10H9M10 4l-6 6 6 6",
+  arrow: "M5 12h14m-6-6 6 6-6 6",
+  plus: "M12 5v14M5 12h14",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
 };
 

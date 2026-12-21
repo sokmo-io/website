@@ -96,14 +96,14 @@ export function Hero() {
           automatically.
         </p>
         <div className="actions justify-center">
-          <a className="button primary" href={repo}>
+          <Link className="button primary" to="/get-started">
+            Get started
+            <Icon name="arrow" size={17} />
+          </Link>
+          <a className="button" href={repo}>
             <Github />
             View on GitHub
           </a>
-          <Link className="button" to="/docs">
-            <Icon name="book" />
-            Read the docs
-          </Link>
         </div>
         <div className="screens">
           <svg className="mobile-traces" viewBox="0 0 390 96" aria-hidden="true">

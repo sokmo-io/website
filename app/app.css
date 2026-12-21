@@ -326,3 +326,167 @@ footer p {
     transform: none;
   }
 }
+
+/* Announcement bar */
+.announce {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--edge);
+  background: var(--panel);
+  text-align: center;
+}
+.announce strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.announce-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  flex: none;
+}
+.announce-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-weight: 550;
+}
+.announce-link svg {
+  transition: transform 0.2s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .announce:hover .announce-link svg {
+    transform: translateX(3px);
+  }
+}
+.button.small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.header-gh {
+  width: 44px;
+  justify-content: center;
+  color: var(--muted);
+}
+.top .wrap > .header-gh {
+  margin-left: auto;
+}
+
+/* Footer */
+.site-footer {
+  display: block;
+  border-top: 1px solid var(--edge);
+  padding-block: 64px 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 40px;
+}
+.footer-brand p {
+  margin-top: 12px;
+  max-width: 26ch;
+  line-height: 1.6;
+}
+.site-footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.site-footer nav h2 {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.site-footer nav a {
+  min-height: 34px;
+}
+.site-footer nav a:hover {
+  color: var(--ink);
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+}
+.footer-bottom .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-bottom .status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .site-footer {
+    padding-top: 48px;
+  }
+}
+@media (max-width: 540px) {
+  .announce {
+    font-size: 13px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .announce-more {
+    display: none;
+  }
+}
+
+/* Menu sheet: slides in from the edge it is attached to (iOS drawer curve) */
+dialog {
+  transition:
+    transform 0.26s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.26s allow-discrete,
+    display 0.26s allow-discrete;
+}
+dialog[open] {
+  transform: translateX(0);
+}
+@starting-style {
+  dialog[open] {
+    transform: translateX(100%);
+  }
+}
+dialog::backdrop {
+  transition:
+    opacity 0.2s ease,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+  opacity: 1;
+}
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}

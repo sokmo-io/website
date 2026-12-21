@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useParams } from "react-router";
 import { Header } from "~/components/header";
+import { Footer } from "~/components/sections";
 import { groups, pages } from "~/docs/library";
 import "./docs.css";
 
@@ -47,6 +48,7 @@ export default function Docs() {
           ))}
         </nav>
       </div>
+      <Footer />
     </>
   );
 }

@@ -1,12 +1,10 @@
-import { useEffect } from "react";
 import { Link } from "react-router";
-import { Brand, Icon } from "~/components/icons";
 import { Header } from "~/components/header";
 import { Hero } from "~/components/hero";
 import { Pipeline } from "~/components/pipeline";
 import { Isolation, Servers, Trust } from "~/components/diagrams";
 import { Site, Transcript } from "~/components/examples";
-import { Code } from "~/components/code";
+import { useSectionMotion, Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
 import { pageMeta, repo, roadmap } from "~/seo";
 import "./home.css";
 
@@ -18,31 +16,16 @@ export function meta() {
   );
 }
 
-function useSectionMotion() {
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          entry.target.classList.add("enter");
-          observer.unobserve(entry.target);
-        }
-    });
-    document.querySelectorAll(".split, .isolation .wrap, .deploy").forEach((section) => {
-      if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
-    });
-    return () => observer.disconnect();
-  }, []);
-}
-
 export default function Home() {
   useSectionMotion();
   return (
     <>
+      <Announcement />
       <Header />
       <main id="main" className="home">
         <Hero />
+        <Platforms />
+        <Steps />
         <section id="deploy" className="wrap deploy">
           <h2>What happens when you push?</h2>
           <p>
@@ -51,6 +34,7 @@ export default function Home() {
           </p>
           <Pipeline />
         </section>
+        <Features />
         <section id="servers" className="wrap split">
           <div>
             <h2>Where should PostgreSQL run?</h2>
@@ -109,6 +93,7 @@ export default function Home() {
             </div>
           </div>
           <Trust />
+          <Guards />
         </section>
         <section id="roadmap" className="wrap split">
           <div>
@@ -143,7 +128,7 @@ export default function Home() {
         <section id="cloud" className="wrap split" aria-labelledby="cloud-title">
           <div>
             <h2 id="cloud-title">Sokmo Cloud</h2>
-            <p className="text-(--accent) font-medium">Coming soon</p>
+            <span className="soon">Coming soon</span>
             <p>
               The same open-source panel, run for you. Connect your own servers and leave the panel
               itself to us: updates, backups and uptime.
@@ -158,57 +143,10 @@ export default function Home() {
             <p>Your servers keep working without the panel, and you can move to self-hosting at any time.</p>
           </div>
         </section>
-        <section id="self-host" className="wrap split">
-          <div>
-            <h2>Try Sokmo locally</h2>
-            <p>
-              You’ll need Rust 1.99 or later, Node.js with npm and PostgreSQL. Sokmo is in development
-              and isn’t ready for production.
-            </p>
-            <Link className="button primary" to="/docs/run-locally">
-              <Icon name="book" />
-              Read the setup guide
-            </Link>
-          </div>
-          <div className="setup">
-            <h3>Clone the repository</h3>
-            <Code>
-              <code>{`git clone https://github.com/sokmo-io/sokmo.git
-cd sokmo
-cp .env.example .env`}</code>
-            </Code>
-            <h3>Prepare the database</h3>
-            <p>
-              Set <code>DATABASE_URL</code> in <code>.env</code> to your local PostgreSQL database first.
-            </p>
-            <Code>
-              <code>{`npm install
-cargo run -- key:generate
-cargo run -- migrate`}</code>
-            </Code>
-            <h3>Start the panel</h3>
-            <p>
-              Skip the first line to omit demo data. Open <code>http://localhost:8000</code> once the
-              panel starts.
-            </p>
-            <Code>
-              <code>{`cargo run -- db:seed
-npm run dev`}</code>
-            </Code>
-          </div>
-        </section>
+        <Faq />
+        <CtaBand />
       </main>
-      <footer className="wrap">
-        <Brand />
-        <nav aria-label="Footer">
-          <Link to="/docs">Docs</Link>
-          <a href={repo}>GitHub</a>
-          <a href={roadmap}>Roadmap</a>
-          <a href={repo + "/blob/main/CHANGELOG.md"}>Changelog</a>
-          <a href={repo + "/blob/main/SECURITY.md"}>Security</a>
-          <a href={repo + "/blob/main/LICENSE"}>MIT licence</a>
-        </nav>
-      </footer>
+      <Footer />
     </>
   );
 }
