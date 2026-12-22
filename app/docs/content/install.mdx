@@ -26,8 +26,8 @@ When a panel release is out, choose its tag on the [releases page](https://githu
 
 ```shell
 tag=vX.Y.Z
-curl -fsSL \
-    "https://raw.githubusercontent.com/sokmo-io/sokmo/$tag/ops/install.sh" |
+raw=https://raw.githubusercontent.com/sokmo-io/sokmo
+curl -fsSL "$raw/$tag/ops/install.sh" |
     sudo bash -s -- --version "$tag" \
         --domain panel.example.com --email you@example.com
 ```
