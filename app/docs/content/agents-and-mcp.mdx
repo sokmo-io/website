@@ -40,17 +40,17 @@ Start with **Read**. Each level includes the one before it.
 
 | Level | What the agent can do |
 | --- | --- |
-| Read | See servers, sites, logs, queues, DNS and the names of environment keys. |
-| Deploy | Deploy, roll back, restart, and retry a failed job. |
-| Admin | Create sites, get a server connect command, read Config values and set keys. |
+| Read | See servers, their measurements, sites, logs, queues, DNS and the names of environment keys. |
+| Deploy | Deploy, roll back, restart, retry a failed job, and run one of two fixed app commands. |
+| Admin | Create sites and a missing database, get a server connect command, read Config values and set keys. |
 
 These are the tools at each level:
 
-- **Read:** `list_servers`, `list_sites`, `site_status`, `deploy_log`, `app_log`, `queue_status`, `list_env`, `list_repositories`, `list_branches`, `dns_status`
-- **Deploy:** `deploy_site`, `rollback_site`, `restart_daemon`, `retry_failed_job`
-- **Admin:** `create_site`, `create_connect_command`, `get_env`, `set_env`
+- **Read:** `list_servers`, `list_sites`, `site_status`, `deploy_log`, `app_log`, `queue_status`, `list_env`, `list_repositories`, `list_branches`, `dns_status`, `server_metrics`
+- **Deploy:** `deploy_site`, `rollback_site`, `restart_daemon`, `retry_failed_job`, `run_command`
+- **Admin:** `create_site`, `create_connect_command`, `get_env`, `set_env`, `create_database`
 
-No level can read a Secret value, run any command it likes or delete a site.
+`run_command` only accepts `migrate:status` and `queue:restart`. No level can read a Secret value, run any other command or delete a site.
 
 <Callout type="warning">
 
