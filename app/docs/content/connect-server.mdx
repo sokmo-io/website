@@ -1,44 +1,109 @@
 ---
 title: Connect a server
-description: Register an Ubuntu machine, follow setup and confirm that your SSH key still works.
+description: Run one command on an Ubuntu server, follow the setup and see what Sokmo changes.
 section: Infrastructure
-order: 3
+order: 4
 ---
 
-## Check the machine
+## Before you start
 
-Use a disposable x86-64 server running Ubuntu 24.04 or 26.04 LTS with systemd, at least 1 GB RAM and 2 GB free disk space. Use an SSH key that you also register in the panel.
+You need:
+
+- An x86-64 server running Ubuntu 24.04 or 26.04 LTS. Use a new, empty one.
+- At least 1 GB RAM and 2 GB free disk.
+- A virtual or physical machine. Containers don’t work.
+- Port 22 open for SSH. A server that hosts sites also needs 80 and 443.
+- Root access. Root must be able to log in with an SSH key during setup.
+- A panel that the server can reach over HTTPS.
+
+Setup turns off SSH passwords. Add your own public key under **Settings → SSH keys** first, and to `/root/.ssh/authorized_keys` on the server. That way you can still log in afterwards.
 
 <Callout type="warning">
 
-Setup switches SSH to key-only login. Keep a root shell and the provider console open until you have tested a second connection with your own key.
+Keep one root shell open, and know how to open your provider’s console, until you have tested a second login with your key.
 
 </Callout>
 
-## Register the server
+## Connect it
 
 1. Open **Servers** and choose **Add a server**.
-2. Choose a [server role](/docs/server-roles) before setup. For a first site, use **App + database** and leave PostgreSQL at version 18.
-3. Run the one-time command from Sokmo on the server. The connect report provides the Ed25519 host key that the panel pins before its first SSH login.
+2. Pick a [server role](/docs/server-roles). For a first server, use **App + database**. You can’t change the role after setup.
+3. Choose **Get the install command**. The name and provider are optional.
+4. Copy the command and run it on the server.
 
-Treat that command as a secret. It expires after one hour or the first report. Keep it out of logs and chat transcripts.
+The command checks the server first. If a check fails, it prints the reason. Fix it and run the same command again.
 
-### If you add by IP
+Treat the command as a secret. It expires after one hour and stops working once a report is accepted. Choose a new command in the panel if you need one.
 
-Run this command in your provider’s console.
+### If you can’t run the command
+
+On the page with the command, open **Can’t run commands on it? Add Sokmo’s key by hand**. Enter the server’s IP address and SSH port. This cancels the command.
+
+Sokmo then asks for the server’s fingerprint, so that it knows it is talking to the right machine. Run this in your provider’s console:
 
 ```shell
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-A team owner pastes the `SHA256:…` fingerprint on the server page. Sokmo checks the fingerprint against the scanned key before saving it. Resetting the pin blocks login until the key is verified again.
+Paste the part that starts with `SHA256:` and choose **Verify host key**. Only a team owner can do this. Then add Sokmo’s key to root as the page shows, and choose **Start provisioning**.
 
-## Follow setup
+## Confirm you can log in
 
-Sokmo checks the host and package mirrors, installs packages, creates the `sokmo` account and verifies key access before disabling password login. It then configures PostgreSQL, the firewall with fail2ban, Caddy and the signed agent. The role determines which steps it skips.
+If the key from your settings is already on root, setup starts by itself.
 
-If a step fails, inspect its output. Correct any missing prerequisite before retrying. Setup resumes at the failed step.
+If not, the server page shows **Confirm access**. Do one of these, then choose **Continue setup**:
 
-## Verify access
+- Choose **This is my key** beside a key that is already on root.
+- Choose **Add my SSH key** and paste your public key.
+- Tick **I have console access to this server from my provider**.
 
-Look for **Ready** and the SSH user `sokmo` on the server page. Open a second SSH session with your original key. Confirm it still works before closing your first session. The panel retires its temporary bootstrap key during agent enrollment.
+## Follow the setup
+
+Setup has eight steps and takes a few minutes. You can close the page.
+
+1. Connect to the server
+2. Install base packages
+3. Create the sokmo user
+4. Allow SSH keys only
+5. Install PostgreSQL
+6. Open ports 22, 80 and 443
+7. Install Caddy
+8. Switch to the Sokmo agent
+
+Steps that the role doesn’t need are skipped. If a step fails, read its output, fix the cause and choose **Retry**. Setup continues from the step that failed.
+
+When the server says **Ready**, open a second terminal and log in with your own key. Then close the first shell.
+
+The server page now shows how the panel connects, and how busy the server is:
+
+<Screenshot
+  name="server"
+  alt="Server page after setup. The Panel SSH access card says Sokmo connects as the sokmo user with keys only. Below it are CPU, memory and disk use."
+  size={[1412, 506]}
+  phone={[700, 680]}
+/>
+
+## What Sokmo changes
+
+| Area | Change |
+| --- | --- |
+| Packages | Upgrades installed packages and adds tools such as `curl`, `ufw`, `fail2ban` and `unattended-upgrades`. |
+| Updates | Installs security updates by itself. It does not reboot unless you turn that on. |
+| Memory | Adds a 1 or 2 GB swap file if the server has no swap and enough disk space. |
+| Users | Adds a `sokmo` user with no password. The panel logs in as this user after setup. |
+| SSH | Turns off password login. Settings go in `/etc/ssh/sshd_config.d/00-sokmo.conf`. Root can still use a key, unless you already blocked root. |
+| Firewall | Blocks incoming traffic except your SSH port and, for app servers, 80 and 443. Your existing `ufw` rules stay. |
+| fail2ban | Blocks an address for one hour after five failed SSH logins in ten minutes. Repeat offenders wait longer. |
+| PostgreSQL | Installs the version you chose. It listens only on the server itself. |
+| Caddy | Replaces `/etc/caddy/Caddyfile` and keeps the old one as `Caddyfile.before-sokmo`. Site files go in `/etc/caddy/sites`. |
+| Agent | Installs the signed `sokmo-agent` package from `apt.sokmo.io`. |
+
+You can read [every script](https://github.com/sokmo-io/sokmo/tree/main/ops/provision) before you connect a server.
+
+## Reboots
+
+Some updates need a reboot. The server page says **Reboot needed** when one is waiting. To let the server do it alone, turn on **Automatic reboots** under **Server maintenance**. It then restarts at 03:30 server time when an update needs it. Its sites go down for a moment.
+
+## Remove a server
+
+Delete its sites first. Then choose **Remove server**. Sokmo forgets the server but changes nothing on it. The software, sites and data on it stay until you delete the server yourself.

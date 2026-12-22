@@ -1,0 +1,64 @@
+---
+title: Teams and sign-in
+description: See what each role can do, and protect your account with a passkey or an authenticator app.
+section: Access
+order: 11
+---
+
+## Teams
+
+A team holds its own servers, sites, access tokens, GitHub App and alerts. The panel also calls it a workspace. You can create more teams from the switcher at the top of the menu, and move between them. You become the owner of each team you create.
+
+<Callout type="warning">
+
+You can’t invite people yet. A new team has one member, the person who created it. The roles below exist in the panel, but there is no screen or command to add a second person to a team.
+
+</Callout>
+
+## Roles
+
+| Role | Can do |
+| --- | --- |
+| Viewer | Look at servers, sites, deploys and logs. |
+| Deployer | Also deploy, roll back, restart processes, and retry or delete failed jobs. |
+| Admin | Also add and change servers and sites, settings, SSH access, alerts, the GitHub App and access tokens. |
+| Owner | Also verify a server’s host key, confirm a server’s address and add root SSH keys. |
+
+Open **Settings → Team** to see who is in the team and what your role is.
+
+## Turn on two-factor sign-in
+
+Owners and admins need a second factor. Until you add one, the panel shows only the **Security** page. You can use a passkey, an authenticator app or both.
+
+### Add a passkey
+
+1. Open **Settings → Security** and choose **Add a passkey**.
+2. Name it after the device and confirm with your fingerprint, face or PIN.
+3. Save the recovery codes if the panel shows them.
+
+A passkey signs you in without a password. You can also use it as the second step after your password. You can have up to 10, so add a spare one on another device.
+
+### Set up an authenticator app
+
+1. Open **Settings → Security** and choose **Set up an authenticator app**.
+2. Scan the QR code, or type the setup key.
+3. Enter the six-digit code and choose **Confirm and turn on**.
+4. Save the recovery codes.
+
+## Recovery codes
+
+You get eight codes with your first factor. The panel shows them once. Each code works once, after your password, when you can’t use your passkey or app. Keep them somewhere other than your phone.
+
+## Change or remove a factor
+
+You need your password to remove a passkey or an authenticator app. You can’t remove your last factor. Add another one first.
+
+If you remove the app and still have a passkey, you get new recovery codes. The old ones stop working.
+
+## Sign-in limits
+
+After too many wrong attempts, sign-in pauses for a while. The limit is 5 password attempts a minute from one place, and 20 an hour for one email. After five wrong codes you start again with your password.
+
+## SSH keys
+
+Under **Settings → SSH keys** you can save up to 20 public keys. A saved key gives no access until an owner or admin grants it on a site’s **Settings** tab. The person can then log in as that site’s user, without `sudo`.

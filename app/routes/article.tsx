@@ -42,6 +42,43 @@ function Callout({ type = "note", children }: { type?: "note" | "warning"; child
   );
 }
 
+/** A panel screenshot from public/images/docs, with a closer crop for phones. Sizes are the largest file's pixels. */
+function Screenshot({
+  name,
+  alt,
+  size: [width, height],
+  phone: [phoneWidth, phoneHeight],
+}: {
+  name: string;
+  alt: string;
+  size: [number, number];
+  phone: [number, number];
+}) {
+  const path = "/images/docs/" + name;
+  const set = (base: string, full: number) => `${base}-${full / 2}.webp ${full / 2}w, ${base}-${full}.webp ${full}w`;
+  return (
+    <picture className="screenshot">
+      <source
+        media="(max-width: 700px)"
+        srcSet={set(path + "-phone", phoneWidth)}
+        sizes="93vw"
+        width={phoneWidth}
+        height={phoneHeight}
+      />
+      <img
+        src={`${path}-${width}.webp`}
+        srcSet={set(path, width)}
+        sizes="(max-width: 700px) 93vw, 690px"
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        alt={alt}
+      />
+    </picture>
+  );
+}
+
 function Table(props: ComponentProps<"table">) {
   return (
     <div className="table-scroll" tabIndex={0}>
@@ -81,7 +118,7 @@ export default function Article({ params }: Route.ComponentProps) {
       <article key={slug}>
         <h1>{title}</h1>
         <p className="lede">{description}</p>
-        <Content components={{ pre: Code, Callout, a: Anchor, table: Table }} />
+        <Content components={{ pre: Code, Callout, Screenshot, a: Anchor, table: Table }} />
       </article>
       <a
         className="text-link mt-10"

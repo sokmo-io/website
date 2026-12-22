@@ -2,16 +2,16 @@
 title: Server roles and database servers
 description: Choose where to run Caddy and PostgreSQL before you start server setup.
 section: Infrastructure
-order: 4
+order: 5
 ---
 
 ## Choose a role
 
 - **App + database** is the default. Caddy and PostgreSQL share a machine. A site can use a local database.
-- **App** runs Caddy and skips the PostgreSQL installation. Choose a separate database server for sites that need one.
-- **Database** runs PostgreSQL and skips Caddy. It doesn’t host web apps.
+- **App only** runs Caddy and skips the PostgreSQL installation. Choose a separate database server for sites that need one.
+- **Database only** runs PostgreSQL and skips Caddy. It doesn’t host web apps.
 
-App hosts allow incoming SSH, HTTP and HTTPS. Database hosts allow only SSH during provisioning. App-only and database-only roles require `sokmo-agent` 0.7.5 or later.
+App hosts allow incoming SSH, HTTP and HTTPS. Database hosts allow only SSH during provisioning. You can’t change the role after setup.
 
 ## Select a PostgreSQL version
 
@@ -27,7 +27,7 @@ Connect one server as **Database only** and one or more as **App only**. When yo
 - writes `DATABASE_URL` to the site's environment as a Secret;
 - removes that access when you delete the site.
 
-The connect report looks for a private IPv4 address on an active interface without a default route, so servers in the same private network (for example a DigitalOcean VPC) are found automatically.
+The connect report looks for a private IPv4 address on an active interface without a default route, so Sokmo finds servers that share a private network by itself.
 
 <Callout type="note">
 

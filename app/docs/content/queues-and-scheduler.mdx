@@ -1,0 +1,62 @@
+---
+title: Queue workers and scheduler
+description: Run background jobs, retry the ones that failed and check that scheduled tasks run.
+section: Run your app
+order: 10
+---
+
+## Queue workers
+
+Every site starts with one queue worker. It runs `queue:work` and restarts by itself if it stops.
+
+To change the workers:
+
+1. Open the site’s **Settings** tab.
+2. Set **Queue workers**, from 1 to 8.
+3. Add names under **Queues** if you use more than the default queue. Workers take jobs from the first name first. You can add up to 10.
+4. Save.
+
+Each worker uses memory. Add them one at a time on a small server.
+
+A deploy restarts the workers, so new jobs run the new code.
+
+## See your jobs
+
+The **Queue** tab shows waiting, running and failed jobs. It updates every 15 seconds.
+
+It works only with the database queue, which is the default. With another `QUEUE_CONNECTION`, the workers still run but the tab can’t show jobs.
+
+If you see `This app has no queue tables. Run its migrations.`, add the queue tables to your app’s migrations and deploy.
+
+## Retry a failed job
+
+1. Open the **Queue** tab and read the error under **Failed jobs**.
+2. Fix the cause and deploy if you need to.
+3. Choose **Retry**, or **Retry all**.
+
+The list shows the latest 50 failures. **Retry all** and **Delete all failed** also act on older ones. Deleted jobs can’t be brought back.
+
+## Scheduler
+
+Sokmo runs your app’s `schedule:run` command once a minute. You don’t need to set up cron. It starts after your first deploy.
+
+- A run that takes more than a minute delays the next one. The minutes in between are skipped.
+- A run is stopped after 10 minutes. Put long work in a queue job instead.
+
+Each task’s output is in the **Logs** tab, under **Scheduler**.
+
+## If the scheduler stops
+
+The site’s **Overview** tab shows the last run under **Processes**. Sokmo checks it every five minutes. If it finds no recent run twice in a row, it shows **Not running** and sends a **Scheduler stopped** alert.
+
+Open the scheduler log first and look for an error in the last run.
+
+## Limits for each site
+
+| Process | Database connections |
+| --- | --- |
+| Web server | 10 |
+| Each queue worker | 2 |
+| Scheduler | 2 |
+
+Sokmo sets these, and values in your environment don’t change them. Your sites also share one memory limit, so that some memory is always left for PostgreSQL, Caddy and the system.

@@ -1,46 +1,106 @@
 ---
-title: Your first site and deploy
-description: Connect a GitHub repository to a site and build a release with GitHub Actions.
+title: Create your first site
+description: Prepare a Laravel for Rust or Laravel for Go app, create the site and ship the first release.
 section: Deployments
-order: 5
+order: 6
 ---
 
-## Create the site
+## Before you start
 
-Start with a [ready server](/docs/connect-server) using the App + database role. Choose the repository and branch from GitHub. The supplied build workflows run on pushes to `main`, so use that branch for this guide.
+- A [connected server](/docs/connect-server) that says **Ready**.
+- A Laravel for Rust or Laravel for Go app in a GitHub repository.
+- A domain you can point at the server. You can also use a temporary address that Sokmo offers.
 
-Name the site, for example `shop-api`. That name also identifies its folder and services. Use a separate managed Unix account and a local database. Point the site’s domain at the server.
+## Prepare the app
 
-## Trust the proxy
+Make these two changes in your app’s code and commit them.
 
-Caddy terminates HTTPS and forwards requests to the app on loopback. Configure your app to trust the proxy so it sees the original protocol and visitor address.
+### Trust the proxy
 
-### Laravel for Rust
+Caddy handles HTTPS and passes each request to your app on the same server. Your app must trust it. Otherwise links start with `http://`, and every visitor seems to have the address `127.0.0.1`.
 
-In `src/app.rs`, configure the middleware.
+For **Laravel for Rust**, edit `src/app.rs`:
 
 ```rust
-.with_middleware(|middleware| {
+.with_middleware(|middleware, _| {
     middleware.trust_proxies(["127.0.0.1", "::1"]);
 })
 ```
 
-### Laravel for Go
-
-In `bootstrap/app.go`, set the proxies on the middleware.
+For **Laravel for Go**, edit `bootstrap/app.go`:
 
 ```go
 Middleware: func(m *laravel.Middleware, cfg *config.Config) {
-    m.Proxies = []string{"127.0.0.1", "::1"}
+	m.Proxies = []string{"127.0.0.1", "::1"}
 },
 ```
 
-## Add the build workflow
+### Answer the health check
 
-Copy [deploy-rust.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-rust.yml) or [deploy-go.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-go.yml) into your app repository as `.github/workflows/sokmo.yml`. Set `BINARY_NAME` to your app’s binary name.
+After each deploy, Sokmo opens `/up` on your domain. The page must return HTTP 200 without a sign-in or a redirect. You can choose another path when you create the site.
 
-Push to `main` or start the workflow manually. GitHub Actions builds the frontend and binary, checks that the binary and Vite manifest exist, and packages the release as `release.tar.gz`. The uploaded artifact is named `sokmo-<sha>` for that commit.
+## Connect GitHub
 
-## Check the deploy
+You do this once for each team.
 
-Sokmo downloads the artifact through the GitHub App and checks its digest. Follow the live deploy timeline through migration, release switch and service restart. Check that `/up` returns HTTP 200. If it fails, [follow the rollback](/docs/rollbacks).
+1. Open **Settings → GitHub**. For repositories that belong to an organization, enter its name first.
+2. Choose **Register on GitHub**, then **Create GitHub App** on GitHub.
+3. Install the app on the repositories you want to deploy. GitHub sends you back to Sokmo.
+
+The app can only read your code, your Actions builds and basic repository details. It can’t change anything.
+
+## Create the site
+
+1. Open **Sites**, choose **Create a site** and pick the repository.
+2. Check the **Site name**. It also names the folder and services on the server, and those stay the same if you rename the site later.
+3. Check the **Branch** and the **Runtime**, Rust or Go.
+4. Check the **Binary name**. It must match the file your build produces. For Rust, this is usually the package name in `Cargo.toml`.
+5. Choose the **Server** and enter the **Domain**.
+6. Add the DNS record that Sokmo shows. No domain yet? Choose **Use a temporary address**.
+7. Choose the **Database**: on this server, on a database server, or none.
+8. Choose **Create site**.
+
+Sokmo creates a Linux user, the database, the services and the Caddy settings. The site page shows each step.
+
+<Callout>
+
+Wait until the DNS record points at the server before the first deploy. The health check uses your real domain over HTTPS, so it fails until DNS works.
+
+</Callout>
+
+### Advanced options
+
+| Option | What you can set |
+| --- | --- |
+| Port | 1024 to 65535, one site per port. Leave it empty for the next free port from 8001. |
+| Health path | A page that returns HTTP 200. The default is `/up`. |
+| Aliases | Up to 20 other domains. |
+| Queue workers | 1 to 8. The default is 1. |
+| Queues | Up to 10 names. Leave it empty for the default queue. |
+
+If an alias is not a subdomain of the site’s domain, add it to your app’s trusted hosts too. Otherwise the app rejects it with HTTP 400.
+
+## Ship the first release
+
+The site needs a build before it can go live. Follow [Push to deploy](/docs/push-to-deploy) to add the build file and push. The first successful build then goes live by itself.
+
+When the site works, its page says **Up · 200**. Use the tabs to find its logs, environment, database and queue:
+
+<Screenshot
+  name="site"
+  alt="Site page for shop.example.com with a green Up 200 label, its runtime and its server."
+  size={[1400, 340]}
+  phone={[620, 218]}
+/>
+
+## Where the files are
+
+Sokmo keeps each site in one folder. For a site named `shop-api` that runs as the user `shop`:
+
+```text
+/home/shop/shop-api/
+  current        the live release
+  releases/      the last five releases
+  shared/.env    the settings
+  shared/storage uploads and other kept files
+```

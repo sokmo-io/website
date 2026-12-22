@@ -1,0 +1,71 @@
+---
+title: Push to deploy
+description: Add a GitHub Actions build to your app so that every push to your branch goes live.
+section: Deployments
+order: 7
+---
+
+## How it works
+
+You push to your branch. GitHub Actions builds the app and uploads the result. GitHub tells Sokmo that the build succeeded, and Sokmo deploys it. Your server never builds code.
+
+You need a [site](/docs/first-deploy) and the GitHub App installed on its repository.
+
+## Add the build file
+
+If the repository has no build file, the new site page shows **This repo needs a build workflow**. The file there already has your branch and binary name filled in. Copy it, then choose **Open on GitHub** to commit it.
+
+You can also copy the file yourself. Save it as `.github/workflows/sokmo.yml` in your app’s repository:
+
+- [deploy-rust.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-rust.yml) for Laravel for Rust
+- [deploy-go.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-go.yml) for Laravel for Go
+
+Then check two values in it:
+
+```yaml
+on:
+    push:
+        branches: [main]
+```
+
+Set the branch to the same one as your site.
+
+```yaml
+env:
+    BINARY_NAME: example-app
+```
+
+Set `BINARY_NAME` to the same binary name as your site.
+
+## Push
+
+```shell
+git push origin main
+```
+
+Open the **Actions** tab on GitHub to follow the build. When it succeeds, the deploy appears on the site page. You can also start the build by hand on GitHub with **Run workflow**.
+
+A pull request or a fork can’t deploy. The build must come from a push or a manual run on your site’s own repository and branch.
+
+## What happens in a deploy
+
+1. Download the release
+2. Link .env and storage
+3. Run migrations
+4. Switch to the new release
+5. Restart the app and workers
+6. Interrupt the scheduler
+7. Check the site is up
+8. Roll back if anything failed
+
+If step 1, 2 or 3 fails, your live release keeps running. Migrations that already ran are not reversed. See [Health checks and rollbacks](/docs/rollbacks) for what happens after the switch.
+
+While the app restarts, Caddy holds new requests for up to 10 seconds. If the app takes longer to start, visitors see an error 502.
+
+## Two pushes close together
+
+Sokmo runs one deploy at a time for each site. A build that arrives during another deploy waits and tries again for up to 30 minutes.
+
+## Deploy by hand
+
+Choose **Deploy now** on the site page. Sokmo shows the commit before you confirm. Use this for a build that finished before you created the site.
