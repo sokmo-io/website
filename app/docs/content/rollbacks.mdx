@@ -1,27 +1,60 @@
 ---
-title: Rollbacks and health checks
-description: Follow a release through its health check and find out which version is serving traffic after a failure.
+title: Health checks and rollbacks
+description: See how Sokmo decides that a release works, when it goes back by itself and how to go back by hand.
 section: Deployments
-order: 6
+order: 8
 ---
 
-## When the check runs
+## How the check works
 
-Sokmo verifies the build download, runs migrations, switches to the new release and restarts services. Only then does it check `/up` on the live app.
+After Sokmo switches to a new release, the panel opens your site’s health path over HTTPS, for example `https://shop.example.com/up`.
 
-- **Healthy** — The new release stays live.
-- **Failing** — Sokmo restores the last good release and reports why the new one failed.
+- It tries every 2 seconds for up to 30 seconds.
+- It needs three answers in a row with HTTP 200.
+- A redirect doesn’t count, and neither does a sign-in page.
 
-Try a good and a broken release in the [deploy simulator](/#deploy).
+You can try a good and a broken release in the [deploy simulator](/#deploy).
 
-## Investigate a failure
+## When the check fails
 
-1. Open the deploy timeline. Read the output of the failed step to distinguish a build or migration problem from a failed health check.
-2. Open **Logs** to inspect the web service. You can also follow worker and scheduler output there.
-3. Check the active release and the latest `/up` result. A healthy site after a rollback can be serving the older build.
+Sokmo looks at the server to find the cause, then does one of three things.
 
-## Roll back manually
+| What Sokmo finds | What it does |
+| --- | --- |
+| The new release is the likely cause | Puts the last good release back and checks it again. |
+| The server has a problem, such as a full disk | Leaves the new release in place. The old one would fail too. |
+| There is no earlier release | Leaves the new release in place. This is normal on a first deploy. |
 
-You can also roll back from a desktop or phone. Verify the previous release and check `/up` again after the switch.
+The deploy page shows the cause when Sokmo finds one, with what to do next. Here the new release answered with errors, so Sokmo put the old one back:
 
-With [MCP](/docs/agents-and-mcp), Read access lets you inspect `deploy_log` and `site_status`. Deploy access lets you use `rollback_site` to restore a kept release. The Diary records the call.
+<Screenshot
+  name="deploy"
+  alt="Deploy page with the message Rolled back. The previous release is healthy. The new release answered 5xx. Check the app log for the failing request. The timeline shows the health check failed and the rollback finished."
+  size={[1720, 376]}
+  phone={[700, 650]}
+/>
+
+<Callout type="warning">
+
+A rollback changes the code, not the database. Migrations stay in place. Write migrations that the previous release can still work with.
+
+</Callout>
+
+## Find out what went wrong
+
+1. Open the deploy and read the step that failed.
+2. Open **Logs** on the site page. Choose **Web**, **Worker** or **Scheduler**.
+3. Look up the message in [Troubleshooting](/docs/troubleshooting).
+
+## Roll back by hand
+
+1. Open the site and choose **Roll back**.
+2. Check the release that Sokmo shows, then confirm.
+
+Sokmo keeps the last five releases. It offers the newest earlier release that worked. The button is off when there isn’t one.
+
+If the health check fails after a manual rollback, Sokmo stays on the release you chose.
+
+## Checks between deploys
+
+Sokmo opens the health path of every live site once a minute. After three failed checks in a row it sends one **Site down** alert, and another message when the site is back. Add a channel under **Settings → Notifications** to get these by email or chat.

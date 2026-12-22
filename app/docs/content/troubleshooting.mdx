@@ -1,0 +1,158 @@
+---
+title: Troubleshooting
+description: Find the message the panel or the server shows, what it means and how to fix it.
+section: Help
+order: 14
+---
+
+Search this page for the words you see. Messages are written as Sokmo shows them. A `…` stands for a part that changes.
+
+## Connect a server
+
+### A connection check fails
+
+The server page lists these under **Connection checks**. The command on the server prints them too, sometimes in other words.
+
+| Message | Fix |
+| --- | --- |
+| `Run this command as root or use sudo bash.` | Log in as root, or keep `sudo bash` at the end of the command. |
+| `Sokmo supports Ubuntu 24.04 and 26.04 LTS. This server runs ….` | Reinstall the server with one of these versions. |
+| `Use an x86-64 server.` | ARM servers don’t work. Create an x86-64 one. |
+| `Use a virtual machine instead of a container.` | Choose a plan that gives you a full virtual machine. |
+| `Free up at least 2 GB of disk space.` | Delete files or use a bigger disk. |
+| `Allow outbound HTTPS to the panel.` | Let the server open connections to port 443. |
+| `Allow root key login during setup. Set PermitRootLogin prohibit-password and reload SSH.` | Change it in the server’s SSH settings, then run `sudo systemctl reload ssh`. |
+
+After a fix, run the same command again while it is still valid.
+
+### The command doesn’t work any more
+
+It expired after one hour, or it was already used. Choose **Get a new command** on the server page.
+
+If the panel says `Set APP_URL to the panel’s HTTPS domain first.`, the panel’s own address is wrong. Set `APP_URL` in the panel’s `.env` to its `https://` address and restart it.
+
+### Couldn’t reach your server over SSH
+
+A firewall at your provider may block the panel. Allow the panel’s address on your SSH port, check that SSH runs, then retry.
+
+The panel may also be blocked by fail2ban after failed logins. On the server, look at the list and remove the panel’s address, here `203.0.113.10`:
+
+```shell
+sudo fail2ban-client status sshd
+sudo fail2ban-client set sshd unbanip 203.0.113.10
+```
+
+To prevent it, [set the panel’s public address](/docs/install#set-the-panels-public-address) before you connect servers.
+
+### Setup stopped before changing SSH passwords
+
+Sokmo found no key of yours on root, so it stopped before it could lock you out. Add your key as shown in [Confirm you can log in](/docs/connect-server#confirm-you-can-log-in), then retry.
+
+### The server’s identity changed
+
+The page says **Stopped: this server’s identity changed**. The server shows a different SSH host key than before.
+
+If you rebuilt the server or changed its keys, a team owner can fix it:
+
+1. Read the new fingerprint in your provider’s console with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
+2. Choose **Re-trust host key** on the server page.
+3. Paste the new fingerprint, or run a new connect command.
+
+If you didn’t change anything, stop. Find out why before you trust the new key.
+
+## Create a site
+
+| Message | Fix |
+| --- | --- |
+| `None of your servers is ready yet. Open Servers to finish setup.` | Finish the setup of a server that can host apps. |
+| `This domain is already taken.` | Another site uses it. Choose another domain or change that site. |
+| `This server has no local PostgreSQL.` | Choose a database server, or create the site without a database. |
+| `Points elsewhere (…)` | Your DNS record has another address. Change it to the one Sokmo shows, wait, then choose **Check again**. |
+
+## GitHub and builds
+
+### No successful build of … yet
+
+GitHub has no finished build for your branch. Open the **Actions** tab on GitHub. If there is no run, [add the build file](/docs/push-to-deploy#add-the-build-file). If a run failed, fix it there first.
+
+### I pushed, but nothing happened
+
+Check these in order:
+
+1. The build succeeded on GitHub.
+2. The branch in `sokmo.yml` is the same as the site’s branch.
+3. The GitHub App is installed on this repository. Look in **Settings → GitHub**.
+4. GitHub can reach your panel over HTTPS.
+
+Then choose **Deploy now** on the site page.
+
+### The GitHub App is not installed on …
+
+Open **Settings → GitHub** and install the app on that repository.
+
+### BINARY_NAME not found
+
+The build on GitHub says `target/release/… not found. Set BINARY_NAME to the binary Cargo builds.` Use the package name from `Cargo.toml`. Set the same name for the site.
+
+### The artifact has no file named …
+
+The full message ends with `at its top level.` The site’s binary name is different from `BINARY_NAME` in `sokmo.yml`. Make them the same.
+
+## Deploys
+
+### … did not answer 200 within 30 seconds
+
+The site did not pass its health check. The end of the message shows the last answer.
+
+- **404:** the health path is wrong, or the app has no such page.
+- **301 or 302:** the page redirects. Use a path that answers directly.
+- **400:** the app doesn’t trust the domain. Add it to the app’s trusted hosts.
+- **500 or 502:** the app failed or did not start. Open **Logs → Web**.
+- **A DNS or certificate error:** the domain doesn’t point at the server yet.
+
+### What the deploy page found
+
+| Message | Fix |
+| --- | --- |
+| `The disk is full` | Free disk space or use a bigger disk. |
+| `PostgreSQL is not running` | Start or restart PostgreSQL. |
+| `PostgreSQL has no free connection slots` | Use fewer queue workers. |
+| `The server is out of memory` | Use fewer queue workers or a bigger server. |
+| `The new release used more memory than allowed` | Look for a memory leak in the new release. |
+| `The new release crashed on start` | Open the web and worker logs. A missing setting is a common cause. |
+| `The new release answered 5xx` | Open the web log and find the request that failed. |
+
+### Not rolled back: the server has a problem
+
+Fix the server first, then deploy again. The old release would fail for the same reason.
+
+### A deploy, setup or command is in progress for this site
+
+Wait for it to finish. Only one can run at a time.
+
+### The panel stopped while this was running
+
+The panel or one of its workers restarted in the middle. Nothing more happens to that deploy. Start it again.
+
+## Environment and queue
+
+| Message | Fix |
+| --- | --- |
+| `Wait for deployment, setup or removal to finish.` | Save again when the other work is done. |
+| `Deploy the site before restarting it.` | Save without a restart. The first deploy uses the new values. |
+| `Saved .env but the unit restart failed. Check the site logs and retry.` | The values are saved. Read the web log, fix the cause and choose **Retry**. |
+| `This app has no queue tables. Run its migrations.` | Add the queue tables to your app’s migrations and deploy. |
+| `Sokmo can show jobs only for the database queue driver. Check QUEUE_CONNECTION in Environment.` | Set `QUEUE_CONNECTION` to `database`, or ignore it if you use another queue on purpose. |
+
+## Sign in
+
+| Message | Fix |
+| --- | --- |
+| `That code does not match. Check the time on your phone and try the newest code.` | Turn on automatic time on your phone and wait for the next code. |
+| `That recovery code is not valid, or it was used already.` | Each code works once. Use another one. |
+| `Too many login attempts. Please try again in … seconds.` | Wait, then try again. |
+| `Your role in this team doesn't allow that.` | Ask an owner or admin of the team. |
+
+## Still stuck
+
+Ask in [Discussions](https://github.com/sokmo-io/sokmo/discussions). Say what you did, the exact message, and your Ubuntu version. Remove passwords, tokens and server addresses first.

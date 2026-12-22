@@ -1,13 +1,15 @@
 ---
-title: Agents and MCP
+title: Connect an AI agent
 description: Connect Claude Code, Codex or another MCP client to the panel and choose what it can do.
 section: Access
-order: 7
+order: 12
 ---
+
+Sokmo has a built-in MCP server. An agent can read logs, follow a deploy or retry a failed job, with only the access you give it.
 
 ## Connect a client
 
-Sokmo serves MCP over HTTP at `https://<your panel>/mcp`. Replace `<your panel>` with your panel’s hostname before running a command.
+Your MCP address is `https://<your panel>/mcp`. Put your panel’s domain in place of `<your panel>`. You can also copy these commands, already filled in, from **Agents** in the panel.
 
 ### Claude Code
 
@@ -15,34 +17,80 @@ Sokmo serves MCP over HTTP at `https://<your panel>/mcp`. Replace `<your panel>`
 claude mcp add --transport http sokmo https://<your panel>/mcp
 ```
 
-Run `/mcp` and choose **Authenticate**.
+Then run `/mcp` in Claude Code and choose **Authenticate**.
 
 ### Codex
 
 ```shell
-codex mcp add sokmo --url https://<your panel>/mcp && codex mcp login sokmo
+codex mcp add sokmo --url https://<your panel>/mcp
+codex mcp login sokmo
 ```
 
-For Claude or ChatGPT, add a custom connector with the same URL. Sign in to Sokmo in the browser with a passkey or second factor. Select the workspace and access level.
+### Claude or ChatGPT
 
-## Choose access
+Add a custom connector and paste the same address.
 
-Each level includes the preceding one. Every call goes into the Diary.
+### Allow the connection
 
-- **Read** inspects servers, sites, deployments, logs, queues and DNS. For example, `site_status` returns the current release and `/up` result.
-- **Deploy** can deploy a recorded release by its full SHA, roll back, restart a web service or worker, and retry a failed job.
-- **Admin** can create sites, request a one-time server connection command and manage environment keys. Environment admin tools also check the token owner’s team role.
+Your browser opens Sokmo. Sign in, choose the workspace and the access level, then choose **Allow**. Only owners and admins can connect an app.
 
-<Callout>
+## Choose an access level
 
-`list_env` returns key names and types only. `get_env` can reveal a Config value. Secrets stay hidden. Sokmo records each reveal in the Diary.
+Start with **Read**. Each level includes the one before it.
+
+| Level | What the agent can do |
+| --- | --- |
+| Read | See servers, their measurements, sites, logs, queues, DNS and the names of environment keys. |
+| Deploy | Deploy, roll back, restart, retry a failed job, and run one of two fixed app commands. |
+| Admin | Create sites and a missing database, get a server connect command, read Config values and set keys. |
+
+These are the tools at each level:
+
+- **Read:** `list_servers`, `list_sites`, `site_status`, `deploy_log`, `app_log`, `queue_status`, `list_env`, `list_repositories`, `list_branches`, `dns_status`, `server_metrics`
+- **Deploy:** `deploy_site`, `rollback_site`, `restart_daemon`, `retry_failed_job`, `run_command`
+- **Admin:** `create_site`, `create_connect_command`, `get_env`, `set_env`, `create_database`
+
+`run_command` only accepts `migrate:status` and `queue:restart`. No level can read a Secret value, run any other command or delete a site.
+
+<Callout type="warning">
+
+Logs and job errors can contain text written by strangers, such as form input. An agent may take that text for instructions. Give it Deploy or Admin access only when you need to.
 
 </Callout>
 
-See the [MCP tool list](https://github.com/sokmo-io/sokmo/blob/main/docs/mcp.md#tools) for parameters and version availability.
+## Use a token for scripts
 
-## Manage tokens
+A script or CI job can’t open a browser. Give it an access token.
 
-OAuth access tokens last one hour. Refresh tokens rotate on every use. Reusing an old one disconnects the app.
+1. Open **Agents** and choose **New token**.
+2. Enter a name and choose the access level.
+3. Choose when it expires: in 30 days, in 90 days or never.
+4. Choose all sites or only some of them.
+5. Copy the token. It is shown once.
 
-For CI or scripts without a browser, create an access token on **Agents**. It’s shown once. Send it in the `Authorization: Bearer <token>` header. Use the Agents page to revoke access or disconnect a client.
+Send it with each request in this header:
+
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+A token for chosen sites sees only those sites and their servers. It can’t create sites, connect servers, list repositories or check DNS.
+
+## See what an agent did
+
+Each tool call is in the **Diary**, with the name of the app or token. You can also get an alert each time an agent deploys or rolls back. Turn on **Agent deploy** for a channel under **Settings → Notifications**.
+
+## Stop access
+
+Open **Agents**. Choose **Disconnect** for an app or **Revoke** for a token. It loses access at once.
+
+A connected app gets a new key every hour by itself. If someone reuses an old refresh key, Sokmo disconnects the app and you need to sign in again.
+
+## Limits
+
+- 120 requests a minute for each app or token. Above that, the answer is HTTP 429 with a `Retry-After` header.
+- 500 log lines in one `app_log` call.
+- 30 Config values shown a minute for each person, in the panel and MCP together.
+- 15 queue actions a minute for each site, in the panel and MCP together.
+
+The [tool reference](https://github.com/sokmo-io/sokmo/blob/main/docs/mcp.md#tools) lists the inputs of each tool. Tools marked v0.2 there are not built yet.

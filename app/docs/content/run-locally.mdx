@@ -2,12 +2,12 @@
 title: Run Sokmo locally
 description: Start the panel from source and explore a demo team with servers, sites and deploys.
 section: Getting started
-order: 2
+order: 3
 ---
 
 ## Requirements
 
-Install Rust 1.99 or later, Node.js with npm and PostgreSQL. The panel installer is coming in v0.2.
+Install Rust 1.99 or later, Node.js with npm, and PostgreSQL. This is the only way to run the panel today. [The installer](/docs/install) needs a published release.
 
 ## Prepare the project
 
@@ -27,13 +27,21 @@ cargo run -- key:generate
 cargo run -- migrate
 ```
 
-## Add demo data
+## Create an account
 
-This step is optional. Run the seeder to add a team with sample servers, sites and deploys.
+Choose one of these. The first gives you an empty panel. The second fills it with a demo team, servers, sites and deploys.
+
+```shell
+cargo run -- sokmo:install
+```
 
 ```shell
 cargo run -- db:seed
 ```
+
+`sokmo:install` asks for your name, email, team and a password of 12 characters or more. It works only while the panel has no users.
+
+After `db:seed`, use the demo sign-in from the [README](https://github.com/sokmo-io/sokmo#run-it-locally). Never seed a panel that other people can reach.
 
 ## Start the panel
 
@@ -41,10 +49,10 @@ cargo run -- db:seed
 npm run dev
 ```
 
-This starts the web server, queue worker and Vite together. Open [localhost:8000](http://localhost:8000).
+This starts the web server, queue workers and Vite together. Open [localhost:8000](http://localhost:8000).
 
 <Callout>
 
-If you seeded the local database, sign in with `asyraf@example.com` and the password `password`.
+A local panel can’t connect real servers. The server needs to reach the panel over HTTPS, so `APP_URL` must be a public `https://` address.
 
 </Callout>

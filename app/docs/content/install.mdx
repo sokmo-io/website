@@ -1,0 +1,94 @@
+---
+title: Install the panel
+description: What the panel installer needs, what it does to the server and how you create the owner account.
+section: Getting started
+order: 2
+---
+
+<Callout type="warning">
+
+You can’t install the panel this way yet. The installer script is written, but no panel release is published for it to download. The releases on GitHub today are for the server agent only. Until then, [run Sokmo from source](/docs/run-locally).
+
+</Callout>
+
+This page describes the installer as it is in the repository now, so you can read it and plan.
+
+## Before you start
+
+- A separate server for the panel, x86-64, running Ubuntu 24.04 or 26.04 LTS.
+- At least 1 GB RAM and 2 GB free disk.
+- Root access, or a user with `sudo`.
+- A domain for the panel, such as `panel.example.com`, with its DNS pointing at the server.
+
+## Run the installer
+
+When a panel release is out, choose its tag on the [releases page](https://github.com/sokmo-io/sokmo/releases). Put that tag in place of `vX.Y.Z`.
+
+```shell
+tag=vX.Y.Z
+raw=https://raw.githubusercontent.com/sokmo-io/sokmo
+curl -fsSL "$raw/$tag/ops/install.sh" |
+    sudo bash -s -- --version "$tag" \
+        --domain panel.example.com --email you@example.com
+```
+
+| Option | What it is |
+| --- | --- |
+| `--domain` | The panel’s domain. Required. |
+| `--email` | The address for certificate notices. Optional. |
+| `--version` | The release tag to install. Always set it. |
+| `--repo` | The GitHub repository to download from. The default is `sokmo-io/sokmo`. |
+
+## What the installer does
+
+1. Downloads the release and checks its signature and SHA-256 checksum. It stops if either is wrong.
+2. Installs base packages, PostgreSQL, the firewall with fail2ban, and Caddy.
+3. Creates the `sokmo-panel` user and puts the panel in `/home/sokmo-panel/panel`.
+4. Creates the `sokmo` database and writes the settings to `/home/sokmo-panel/panel/shared/.env`. Only that user can read the file.
+5. Runs the migrations, starts the services and waits up to 30 seconds for the panel to answer.
+
+The installer does not change how you log in over SSH.
+
+<Callout type="warning">
+
+Keep a safe copy of `shared/.env`. Its `APP_KEY` decrypts the secrets in the panel’s database. Without it, you can’t read them again.
+
+</Callout>
+
+## Create the owner account
+
+The installer saves a private link on the server. Read it with:
+
+```shell
+sudo cat /root/sokmo-setup-link
+```
+
+Open the link within 24 hours. Enter your name, email, a password of 12 characters or more, and a team name. If the link expires, run the installer again to get a new one.
+
+Sign in, then [add a passkey or an authenticator app](/docs/teams-and-sign-in). The panel asks owners for one before anything else.
+
+## Set the panel’s public address
+
+Servers block an address after repeated failed SSH logins. Tell Sokmo its own address so that it is never blocked. Add this to `/home/sokmo-panel/panel/shared/.env`, with your panel’s public IP:
+
+```ini
+SOKMO_PANEL_IP=203.0.113.10
+```
+
+Then restart the panel:
+
+```shell
+sudo systemctl restart sokmo-web sokmo-worker sokmo-background
+```
+
+Do this before you connect servers. Each server gets the address during its setup.
+
+## Update the panel
+
+Run the installer again with the new tag. It keeps `.env`, the database and storage. If the new version doesn’t answer, the installer switches back to the previous release. It does not reverse migrations.
+
+## Read the panel’s logs
+
+```shell
+sudo journalctl -u sokmo-web -u sokmo-worker -u sokmo-background -f
+```

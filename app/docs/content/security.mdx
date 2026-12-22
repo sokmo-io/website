@@ -1,36 +1,66 @@
 ---
 title: Security model
-description: Understand who can sign in, how the panel requests privileged actions and what separates sites on a shared host.
+description: Understand in plain words what Sokmo can do on your servers, how sites are kept apart and what stays your job.
 section: Access
-order: 8
+order: 13
 ---
 
-## Sign-in and audit history
+## The short version
 
-Owners and admins use a passkey or a second factor. Team members can use authenticator codes with recovery codes. The Diary records changes by people, coding agents and Sokmo itself. [MCP connections](/docs/agents-and-mcp) have a workspace and a defined access level.
+- The panel can manage your servers, so protect it like one. Whoever controls it can deploy code and change sites.
+- After setup, the panel does not log in as root. It asks a small program on the server, the agent, to do a fixed list of tasks.
+- Each site runs as its own Linux user, unless you choose to share one.
+- Changes made by people, agents and Sokmo are in the Diary.
 
-## From setup to steady operation
+## Who can get in
 
-During [setup](/docs/connect-server), the panel pins the SSH host key and uses root for steps one through seven. Step eight installs the signed `sokmo-agent` package. The machine checks the repository key fingerprint and limits trust in that repository to the agent package.
+Owners and admins need a passkey or an authenticator app. A stolen password alone is not enough. [Roles](/docs/teams-and-sign-in#roles) limit what each person can do.
 
-The panel reconnects as `sokmo` using a per-server key. It checks the protocol and applies the sites before committing the new login. Enrollment retires the panel’s bootstrap key.
+AI agents get their own access level, and you can stop them at any time. See [Connect an AI agent](/docs/agents-and-mcp).
 
-## Limits on root access
+## How the panel reaches a server
 
-After enrollment, the panel uses the restricted agent for privileged operations. It can request a service restart, read journal lines, apply a site or update the agent package. It cannot run arbitrary root scripts, upgrade unrelated packages or change the firewall through this interface.
+Setup needs root for its first seven steps. In the last step it installs the signed `sokmo-agent` package, and the panel’s own key is removed from root. From then on the panel logs in as the `sokmo` user, with a different key for each server.
 
-## Boundaries between sites
+The agent does tasks such as setting up a site, restarting its services and updating itself. It does not run other root commands for the panel. The panel can also run commands as a site’s own user, which deploys need.
 
-Each site normally has its own Unix account. Memory and task limits constrain its services. Loopback TCP rules allow the account’s registered ports, DNS on port 53 and PostgreSQL on port 5432. Caddy can reach all sites.
+### The server’s identity
+
+Sokmo saves each server’s SSH host key during setup. If the server ever shows a different key, Sokmo refuses to connect. This protects you if someone puts another machine in between. It also happens after you rebuild a server, and then you [trust the new key](/docs/troubleshooting#the-servers-identity-changed) yourself.
+
+## What keeps sites apart
+
+- **Files.** A site’s services see only their own home folder under `/home`.
+- **Database.** Each site has its own PostgreSQL user, database and random password.
+- **Memory.** Services have memory and process limits, so one broken app is less likely to stop the server.
+- **Network.** A site’s user can’t open the local ports of other sites.
+- **Cloud metadata.** Site users can’t reach the addresses where cloud providers offer server credentials.
 
 <Callout type="warning">
 
-Sites that share a Unix account share access to its registered ports. Keep separate accounts when sites need isolation.
+Two sites that share a Linux user can read each other’s files and secrets. Share a user only for apps you trust equally.
 
 </Callout>
 
-The agent blocks site accounts, including SSH sessions and background jobs, from reaching cloud metadata at `169.254.169.254`, `100.100.100.200` and `fd00:ec2::254`. System accounts retain access.
+## How secrets are kept
+
+The panel encrypts environment values, server keys and GitHub keys in its database, using the `APP_KEY` in its `.env`. On the server, a site’s settings are in `shared/.env`, which only that site’s user and root can read.
+
+Access tokens and recovery codes are saved as hashes. Sokmo can check them but can’t show them again. It also hides known secret values in the logs it shows. Your app can still log a secret in another form, so keep secrets out of your logs.
+
+## What Sokmo checks before a deploy
+
+Sokmo deploys a build only if GitHub signed the message, the build succeeded, and it came from a push or manual run on the site’s own repository and branch. It compares the download with the SHA-256 checksum from the build.
+
+This doesn’t check your code. Anyone who can push to that branch can put code on your server. Protect the branch on GitHub.
+
+## What stays your job
+
+- Keep backups. Sokmo doesn’t make them yet.
+- Keep the panel’s server and its `.env` safe.
+- Reboot servers when an update needs it, or turn on [automatic reboots](/docs/connect-server#reboots).
+- Remove access that people and agents no longer need.
 
 ## Report a problem
 
-Use [private security reporting](https://github.com/sokmo-io/sokmo/security/advisories/new). Keep security reports out of public issues.
+Use [private security reporting](https://github.com/sokmo-io/sokmo/security/advisories/new). Please don’t open a public issue for a security problem.

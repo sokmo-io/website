@@ -1,0 +1,79 @@
+---
+title: Environment and database
+description: Change your app’s settings, keep secrets hidden and connect to the database from your computer.
+section: Run your app
+order: 9
+---
+
+## Change a setting
+
+1. Open the site and choose the **Environment** tab.
+2. Choose **Add**, or choose a key in the list.
+3. Enter the value and pick **Config** or **Secret**.
+4. Save.
+
+The app reads its settings when it starts. If the site is live, you can restart it as you save. Sokmo then checks the health path again. If you save without a restart, use **Restart to apply** later.
+
+Only owners and admins can change settings.
+
+### Config or Secret
+
+- **Config** values can be shown again. Each look is recorded in the Diary.
+- **Secret** values are never shown again, not even to you. You can only replace them.
+
+Sokmo picks Secret for names that look sensitive, such as `APP_KEY` or `MAIL_PASSWORD`. Check the choice before you save.
+
+### Rules
+
+- Names use capital letters, digits and underscores, such as `ORDER_EXPORT_BUCKET`.
+- A value fits on one line and has at most 4096 characters.
+
+## Settings every site starts with
+
+| Key | Value |
+| --- | --- |
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+| `APP_URL` | `https://` and your domain |
+| `LOG_CHANNEL` | `stderr` |
+| `CACHE_STORE` | `database` |
+| `QUEUE_CONNECTION` | `database` |
+| `SESSION_DRIVER` | `database` |
+| `DATABASE_URL` | Your database, with a random password |
+
+A site with no database doesn’t get the last four. The first deploy creates `APP_KEY` if you haven’t set one.
+
+Keep `LOG_CHANNEL` at `stderr`, so your logs show in the **Logs** tab. Don’t set `SERVER_HOST` or `SERVER_PORT`. Sokmo sets them for you.
+
+<Callout type="warning">
+
+Don’t leave `APP_DEBUG` on. It shows error details to every visitor.
+
+</Callout>
+
+## Look at the database
+
+The **Database** tab shows the size, the number of tables and connections, and the largest tables.
+
+To keep databases on a server of their own, see [Separate the database](/docs/server-roles#separate-the-database).
+
+## Connect from your computer
+
+You reach the database through SSH. It is never open to the internet for this.
+
+1. Add your public key under **Settings → SSH keys**.
+2. Open the site’s **Settings** tab. Under **SSH access**, choose your key and **Grant access**.
+3. Open the **Database** tab and copy the **SSH tunnel** command. Run it and keep it open.
+4. Point your database app at the **Connection URL** on the same page.
+
+The password is the one inside `DATABASE_URL`. That value is a Secret, so the panel can’t show it. Someone with SSH access to the site can read it from the site’s `shared/.env` file.
+
+## Backups
+
+Sokmo doesn’t make backups yet. With the tunnel open, you can make your own copy with `pg_dump`. Use the port, user and database name from the **Connection URL**:
+
+```shell
+pg_dump -h 127.0.0.1 -p 5433 -U shop -d shop -Fc -f shop.dump
+```
+
+Deleting a site removes its whole folder, including uploads. The database stays unless you tick **Also delete the database**.
