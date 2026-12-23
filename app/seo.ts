@@ -1,9 +1,11 @@
+import { image } from "./images";
+
 export const site = "https://sokmo.io";
 export const repo = "https://github.com/sokmo-io/sokmo";
 export const roadmap = "https://github.com/orgs/sokmo-io/projects/2";
 
-const image = {
-  url: site + "/images/og.png",
+const picture = {
+  url: site + image("og.png"),
   alt: "Sokmo: a site on a desktop and the list of sites on a phone, with the line “Deploy Laravel apps to your own servers.”",
 };
 
@@ -29,16 +31,16 @@ export function pageMeta(path: string, title: string, description: string, data:
     { property: "og:url", content: url },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: image.url },
+    { property: "og:image", content: picture.url },
     { property: "og:image:type", content: "image/png" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: image.alt },
+    { property: "og:image:alt", content: picture.alt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: image.url },
-    { name: "twitter:image:alt", content: image.alt },
+    { name: "twitter:image", content: picture.url },
+    { name: "twitter:image:alt", content: picture.alt },
     ...data.map((json) => ({ "script:ld+json": json })),
   ];
 }
