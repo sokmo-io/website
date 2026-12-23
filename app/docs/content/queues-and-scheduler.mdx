@@ -2,7 +2,7 @@
 title: Queue workers and scheduler
 description: Run background jobs, retry the ones that failed and check that scheduled tasks run.
 section: Run your app
-order: 10
+order: 12
 ---
 
 ## Queue workers
@@ -11,14 +11,14 @@ Every site starts with one queue worker. It runs `queue:work` and restarts by it
 
 To change the workers:
 
-1. Open the site’s **Settings** tab.
+1. Open the site’s **Settings** tab and find the card **Site settings**.
 2. Set **Queue workers**, from 1 to 8.
 3. Add names under **Queues** if you use more than the default queue. Workers take jobs from the first name first. You can add up to 10.
 4. Save.
 
 Each worker uses memory. Add them one at a time on a small server.
 
-A deploy restarts the workers, so new jobs run the new code.
+A deploy restarts the workers, so new jobs run the new code. The workers of a PHP site also restart once an hour, after the job in hand.
 
 ## See your jobs
 
@@ -53,10 +53,14 @@ Open the scheduler log first and look for an error in the last run.
 
 ## Limits for each site
 
+For Rust and Go sites, Sokmo limits the database connections:
+
 | Process | Database connections |
 | --- | --- |
 | Web server | 10 |
 | Each queue worker | 2 |
 | Scheduler | 2 |
 
-Sokmo sets these, and values in your environment don’t change them. Your sites also share one memory limit, so that some memory is always left for PostgreSQL, Caddy and the system.
+Sokmo sets these, and values in your environment don’t change them. The web pages of a PHP site have [their own limits](/docs/laravel-php#change-limits).
+
+Your sites also share one memory limit, so that some memory is always left for PostgreSQL, the web server and the system.

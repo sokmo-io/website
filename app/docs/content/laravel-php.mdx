@@ -1,0 +1,80 @@
+---
+title: Laravel PHP sites
+description: Choose the PHP version of a site, change its limits, add extensions and use php artisan in the terminal.
+section: Run your app
+order: 9
+---
+
+<Callout type="warning">
+
+PHP sites need agent 0.15.0, which is not published yet.
+
+</Callout>
+
+## What a PHP site is
+
+Each PHP site has its own PHP-FPM service and Linux user, with its own version, limits and extensions. Sites on one server can use different versions. The **PHP** tab of the site has all of this. Only owners and admins can change it.
+
+[Create the site](/docs/first-deploy) like any other. Sokmo reads `composer.json` and fills in the PHP version. If the server doesn’t have that version, setup installs it.
+
+## Change the PHP version
+
+You can choose PHP 8.3, 8.4, 8.5 or 8.6. The list shows how long each one gets fixes. A version that your app’s Composer files don’t accept is turned off.
+
+1. Open the site’s **PHP** tab and choose **Change version**.
+2. Pick a version and choose the button **Try PHP** with that version.
+3. Set `PHP_VERSION` in the build file to the same version and push.
+
+Sokmo starts the new version beside the running site. The site moves only when its health page answers. If it doesn’t, the site stays on the old version. Workers finish their current job first, and deploys wait until the change is done.
+
+If you go to an older version, change the build file first.
+
+## Change limits
+
+| Setting | What it does |
+| --- | --- |
+| Memory for one request | Stops a request that uses more. |
+| Processes | How many requests the site answers at the same time. |
+| Keep processes ready | **Always**, or **When needed** to save memory. |
+| Largest upload | The largest file a visitor can send. The default is 64 MB. The web server uses the same limit. |
+| Time for one request | Counts the time PHP itself works, not the time it waits for a database or another server. |
+| Fields in one form | How many fields PHP reads from a form. |
+
+**More PHP settings** has others, and you can search them. **Block system commands** turns off functions such as `exec` and `shell_exec` for web pages.
+
+1. Change the values and choose **Review and save**.
+2. Check what changes, then choose **Try and save**.
+
+Sokmo tries the values before the site uses them. You can go back later with **Bring back the old ones** or **All back to default**. The page also shows how much the site used in the last seven days, and warns you when the values need more memory than the server has.
+
+These limits are for web pages. Queue workers, the scheduler and the terminal don’t use them.
+
+## Add an extension
+
+Every site has these: `bcmath`, `curl`, `gd`, `igbinary`, `intl`, `mbstring`, `mysql`, `opcache`, `pgsql`, `redis`, `sqlite3`, `xml` and `zip`.
+
+To add another, such as `imagick` or `soap`:
+
+1. Open the **PHP** tab and choose **Find an extension**.
+2. Choose **Add** beside it. Sokmo installs it, tests it with your site and turns it on.
+
+Other sites on the server don’t get it. You can’t remove an extension that your app needs. Xdebug and PCOV turn themselves off after the time you choose. Swoole is not offered.
+
+## Use php artisan in the terminal
+
+Log in with the SSH command of the site. You need a key with [SSH access](/docs/environment#connect-from-your-computer). In the site’s folder, `php` and `composer` use the version and extensions of that site:
+
+```shell
+cd ~/shop/current
+php artisan about
+```
+
+Outside a site’s folder, `php` is the version of the server. A full name such as `php8.4` always works. A cron line needs the `cd` too.
+
+If you run `config:cache` by hand, the site uses it after the next deploy or restart.
+
+## What it does not do
+
+- Sokmo sets up PostgreSQL only. For MySQL, choose **None** as the database when you create the site, and enter your own server in the [environment](/docs/environment).
+- Sokmo runs your web pages, queue workers and scheduler. It doesn’t run Horizon, Octane, Reverb or an Inertia SSR server yet.
+- The web server never runs or shows a PHP file by its name, such as `/info.php`. All pages go through Laravel.

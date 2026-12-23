@@ -75,7 +75,7 @@
 .screens .phone-inset {
   position: absolute;
   width: 24%;
-  top: 16%;
+  top: 20%;
   right: 0;
   border-radius: 32px;
   box-shadow:
@@ -93,7 +93,7 @@
 .split,
 .deploy,
 .isolation {
-  padding-block: clamp(90px, 9vw, 144px);
+  padding-block: clamp(72px, 7vw, 104px);
 }
 .split {
   display: grid;
@@ -778,7 +778,7 @@
 .home section.how,
 .home section.features,
 .home section.faq {
-  padding-block: clamp(72px, 10vw, 128px) 0;
+  padding-block: clamp(72px, 7vw, 104px) 0;
 }
 .home h2.duo {
   font-size: clamp(28px, 3.4vw, 40px);
@@ -976,6 +976,155 @@
   width: 100%;
   height: 72px;
 }
+.found,
+.versions {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.found li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.found svg {
+  color: var(--accent);
+}
+.versions li {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+.bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+/* From the end of 2025 to the end of 2030. */
+.bar [data-until="2029"] {
+  width: 80%;
+}
+.bar [data-until="2028"] {
+  width: 60%;
+}
+.bar [data-until="2027"] {
+  width: 40%;
+}
+.nights ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.nights ol li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.nights ol svg {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.nights ol li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 30px;
+  right: -14px;
+  border-top: 1px dashed var(--line);
+}
+.nights .tested svg {
+  color: var(--accent);
+}
+.nights small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.nights ul {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 6px;
+}
+.nights ul li {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: color-mix(in oklab, var(--accent) 75%, var(--bg));
+}
+.nights [data-tested] {
+  background: color-mix(in oklab, var(--accent) 34%, transparent);
+  color: var(--accent);
+}
+.home .uptime p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.uptime {
+  display: grid;
+  gap: 20px;
+}
+.home .uptime p {
+  gap: 12px;
+  margin: 0 0 10px;
+}
+.uptime strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.uptime .quiet {
+  margin-left: auto;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(90, 1fr);
+  gap: 3px;
+}
+.days span {
+  height: 32px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.days [data-failed] {
+  background: #e3a13f;
+}
+@media (max-width: 600px) {
+  .nights ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .nights ol li::after {
+    display: none;
+  }
+  .nights ul {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .days {
+    gap: 1px;
+  }
+  .days span {
+    border-radius: 1px;
+  }
+}
 .diary-lines {
   display: grid;
   gap: 8px;
@@ -1109,8 +1258,8 @@
 
 /* Closing call to action */
 .cta-band {
-  margin-top: clamp(96px, 12vw, 160px);
-  padding-block: clamp(88px, 11vw, 140px);
+  margin-top: clamp(72px, 8vw, 112px);
+  padding-block: clamp(80px, 9vw, 120px);
   border-top: 1px solid var(--edge);
   text-align: center;
 }

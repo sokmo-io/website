@@ -7,24 +7,31 @@ order: 1
 
 <Callout type="warning">
 
-Sokmo v0.1 is in active development and isn’t ready for production. No panel release is published yet. The first public release is planned for v0.2.
+Sokmo is in active development and isn’t ready for production. No panel release is published yet. The first public release is planned for v0.2.
 
 </Callout>
 
 ## What you can deploy
 
-Sokmo supports **Laravel for Rust** and **Laravel for Go**. Your apps run as systemd services behind Caddy, which handles HTTPS. You don’t need Docker.
+Sokmo supports three kinds of Laravel app:
+
+- **Laravel PHP**, with PHP 8.3 to 8.6. See [Laravel PHP sites](/docs/laravel-php).
+- **Laravel for Rust**.
+- **Laravel for Go**.
+
+Your apps run as systemd services behind Caddy or Nginx, with HTTPS. Sokmo can set up PostgreSQL 15 to 19 for them. You don’t need Docker.
 
 Use an x86-64 server running Ubuntu 24.04 or 26.04 LTS, rented or your own.
 
-## What is not built yet
+## What needs a newer agent
 
-You can’t use these today.
+The agent is the small program that Sokmo installs on each server. The newest published version is 0.12.0. These features are in the code, but they need agent 0.15.0, which is not published yet:
 
 - Laravel PHP sites.
-- Backups. Make your own copies of your databases and files.
-- Inviting people to a team.
-- One-click updates for the panel.
+- Nginx as the web server of a server.
+- PostgreSQL 15 and 16.
+- Restoring a backup, and testing one.
+- Live logs, and the logs of a server.
 
 ## How the pieces fit together
 
@@ -39,6 +46,7 @@ You can’t use these today.
 2. [Connect a server](/docs/connect-server).
 3. [Create your first site](/docs/first-deploy).
 4. [Push to deploy](/docs/push-to-deploy).
+5. [Turn on backups](/docs/backups).
 
 If something fails, look up the message in [Troubleshooting](/docs/troubleshooting).
 

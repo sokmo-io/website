@@ -2,7 +2,7 @@
 title: Security model
 description: Understand in plain words what Sokmo can do on your servers, how sites are kept apart and what stays your job.
 section: Access
-order: 13
+order: 16
 ---
 
 ## The short version
@@ -14,7 +14,7 @@ order: 13
 
 ## Who can get in
 
-Owners and admins need a passkey or an authenticator app. A stolen password alone is not enough. [Roles](/docs/teams-and-sign-in#roles) limit what each person can do.
+Owners and admins need a passkey or an authenticator app. A stolen password alone is not enough. Before a sensitive action, the panel asks you to [confirm it’s you](/docs/teams-and-sign-in#confirm-its-you). [Roles](/docs/teams-and-sign-in#roles) limit what each person can do.
 
 AI agents get their own access level, and you can stop them at any time. See [Connect an AI agent](/docs/agents-and-mcp).
 
@@ -56,9 +56,9 @@ This doesn’t check your code. Anyone who can push to that branch can put code 
 
 ## What stays your job
 
-- Keep backups. Sokmo doesn’t make them yet.
-- Keep the panel’s server and its `.env` safe.
-- Reboot servers when an update needs it, or turn on [automatic reboots](/docs/connect-server#reboots).
+- Turn on [backups](/docs/backups), and keep the backup key in a safe place. Uploaded files are not in them.
+- Keep the panel’s server and its `.env` safe, and [update the panel](/docs/install#update-the-panel).
+- Restart servers when an update needs it, or turn on [automatic restarts](/docs/connect-server#reboots).
 - Remove access that people and agents no longer need.
 
 ## Report a problem

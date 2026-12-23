@@ -97,7 +97,7 @@ function Screens() {
           srcSet={screenshotSet("desktop", "dark")}
           sizes={desktopSize}
           fetchPriority="high"
-          alt="Sokmo showing the status of a site after an automatic rollback."
+          alt="A site in Sokmo after an automatic rollback: health checks, uptime and the last deploy."
         />
       </picture>
       <picture className="phone-inset">
@@ -114,7 +114,7 @@ function Screens() {
           sizes={insetSize}
           loading="lazy"
           decoding="async"
-          alt="The shop site after rollback, with a history of its health checks."
+          alt="The list of sites on a phone, with the state and answer time of each one."
         />
       </picture>
     </>
@@ -131,8 +131,8 @@ export function Hero() {
           to your own servers<span>.</span>
         </h1>
         <p>
-          Sokmo is an open-source server panel for Laravel in Rust and Go. It rolls back failed deploys
-          automatically.
+          Sokmo is an open-source server panel for Laravel in PHP, Rust and Go. It rolls back failed
+          deploys automatically.
         </p>
         <div className="actions justify-center">
           <Link className="button primary" to="/get-started">
