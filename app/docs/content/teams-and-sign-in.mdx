@@ -1,30 +1,40 @@
 ---
 title: Teams and sign-in
-description: See what each role can do, and protect your account with a passkey or an authenticator app.
+description: Invite people, see what each role can do, and protect your account with a passkey or an authenticator app.
 section: Access
-order: 11
+order: 14
 ---
 
 ## Teams
 
 A team holds its own servers, sites, access tokens, GitHub App and alerts. The panel also calls it a workspace. You can create more teams from the switcher at the top of the menu, and move between them. You become the owner of each team you create.
 
-<Callout type="warning">
-
-You can’t invite people yet. A new team has one member, the person who created it. The roles below exist in the panel, but there is no screen or command to add a second person to a team.
-
-</Callout>
-
 ## Roles
 
 | Role | Can do |
 | --- | --- |
 | Viewer | Look at servers, sites, deploys and logs. |
-| Deployer | Also deploy, roll back, restart processes, and retry or delete failed jobs. |
-| Admin | Also add and change servers and sites, settings, SSH access, alerts, the GitHub App and access tokens. |
-| Owner | Also verify a server’s host key, confirm a server’s address and add root SSH keys. |
+| Deployer | Also deploy, roll back, restart processes, make a backup, and retry or delete failed jobs. |
+| Admin | Also add and change servers and sites, settings, SSH access, alerts, restores, the GitHub App and access tokens. Admins can invite deployers and viewers. |
+| Owner | Also manage owners and admins, SSH host keys and root SSH keys, download the backup key and update the panel. |
 
 Open **Settings → Team** to see who is in the team and what your role is.
+
+## Invite someone
+
+1. Open **Settings → Team** and choose **Invite**.
+2. Enter the person’s email and choose a role.
+3. Copy the link and send it to them. If the panel [can send email](/docs/install#send-email), they also get it by email.
+
+The link is shown once. It works once, for seven days, and only for an account with that email. Someone without an account makes one when they open it. Choose **New link** if it is lost, or **Cancel the invitation**.
+
+## Change or remove a member
+
+Use **Settings → Team** to change a role or remove a person. Admins can do this for deployers and viewers, owners for everyone.
+
+Someone you remove loses access at once. Their access tokens, connected apps and SSH keys on the team’s sites stop working. Root SSH keys on servers stay, so remove those on each server.
+
+To go yourself, choose **Leave team**. The last owner can’t leave.
 
 ## Turn on two-factor sign-in
 
@@ -54,6 +64,14 @@ You get eight codes with your first factor. The panel shows them once. Each code
 You need your password to remove a passkey or an authenticator app. You can’t remove your last factor. Add another one first.
 
 If you remove the app and still have a passkey, you get new recovery codes. The old ones stop working.
+
+## Stay signed in
+
+Tick **Stay signed in for 30 days** when you sign in on your own device. The **Security** page lists these devices. There you can sign out one of them, or choose **Sign out everywhere**.
+
+## Confirm it’s you
+
+Sokmo asks for your password, passkey or a code again before a sensitive action, if you last confirmed more than 15 minutes ago. Examples are deleting a site, creating an access token, showing a Config value and inviting someone.
 
 ## Sign-in limits
 

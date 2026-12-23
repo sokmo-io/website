@@ -2,7 +2,7 @@
 title: Environment and database
 description: Change your app’s settings, keep secrets hidden and connect to the database from your computer.
 section: Run your app
-order: 9
+order: 10
 ---
 
 ## Change a setting
@@ -10,15 +10,23 @@ order: 9
 1. Open the site and choose the **Environment** tab.
 2. Choose **Add**, or choose a key in the list.
 3. Enter the value and pick **Config** or **Secret**.
-4. Save.
+4. Choose **Save and restart**. Turn off **Restart after saving** if you want to restart later.
 
-The app reads its settings when it starts. If the site is live, you can restart it as you save. Sokmo then checks the health path again. If you save without a restart, use **Restart to apply** later.
+The app reads its settings when it starts. After a restart, Sokmo checks the health path again. If you save without a restart, use **Restart to apply** later.
 
 Only owners and admins can change settings.
 
+### Paste a .env file
+
+1. Choose **Paste a .env** and paste the text of the file.
+2. Check the list. It shows which keys are new and which ones change.
+3. Tick the keys you want and save.
+
+You can paste up to 200 keys. If a key is there twice, the last one counts. The site keeps its own database settings unless you tick them.
+
 ### Config or Secret
 
-- **Config** values can be shown again. Each look is recorded in the Diary.
+- **Config** values can be shown again. A look at one is recorded in the Diary, except for plain settings such as `APP_ENV`.
 - **Secret** values are never shown again, not even to you. You can only replace them.
 
 Sokmo picks Secret for names that look sensitive, such as `APP_KEY` or `MAIL_PASSWORD`. Check the choice before you save.
@@ -41,9 +49,13 @@ Sokmo picks Secret for names that look sensitive, such as `APP_KEY` or `MAIL_PAS
 | `SESSION_DRIVER` | `database` |
 | `DATABASE_URL` | Your database, with a random password |
 
-A site with no database doesn’t get the last four. The first deploy creates `APP_KEY` if you haven’t set one.
+A PHP site also gets `DB_CONNECTION` set to `pgsql`, and `DB_URL` with the same address as `DATABASE_URL`.
 
-Keep `LOG_CHANNEL` at `stderr`, so your logs show in the **Logs** tab. Don’t set `SERVER_HOST` or `SERVER_PORT`. Sokmo sets them for you.
+A Rust or Go site with no database doesn’t get the last four. A PHP site with no database gets `file` for the cache and sessions, and `sync` for the queue.
+
+The first deploy creates `APP_KEY` if you haven’t set one.
+
+Keep `LOG_CHANNEL` at `stderr`, so your logs show in the **Logs** tab. Don’t set `SERVER_HOST` or `SERVER_PORT` for a Rust or Go app. Sokmo sets them for you.
 
 <Callout type="warning">
 
@@ -51,11 +63,15 @@ Don’t leave `APP_DEBUG` on. It shows error details to every visitor.
 
 </Callout>
 
+## Keep uploads in a bucket
+
+If your team has a storage bucket under **Connections → Storage**, choose **Use storage** on the **Environment** tab. Sokmo writes the bucket’s keys to the site’s settings. Your app needs S3 support. Anyone who can log in to the site can read these keys.
+
 ## Look at the database
 
 The **Database** tab shows the size, the number of tables and connections, and the largest tables.
 
-To keep databases on a server of their own, see [Separate the database](/docs/server-roles#separate-the-database).
+To keep databases on a server of their own, see [Separate the database](/docs/server-roles#separate-the-database). To keep copies, see [Backups and restore](/docs/backups).
 
 ## Connect from your computer
 
@@ -67,13 +83,3 @@ You reach the database through SSH. It is never open to the internet for this.
 4. Point your database app at the **Connection URL** on the same page.
 
 The password is the one inside `DATABASE_URL`. That value is a Secret, so the panel can’t show it. Someone with SSH access to the site can read it from the site’s `shared/.env` file.
-
-## Backups
-
-Sokmo doesn’t make backups yet. With the tunnel open, you can make your own copy with `pg_dump`. Use the port, user and database name from the **Connection URL**:
-
-```shell
-pg_dump -h 127.0.0.1 -p 5433 -U shop -d shop -Fc -f shop.dump
-```
-
-Deleting a site removes its whole folder, including uploads. The database stays unless you tick **Also delete the database**.

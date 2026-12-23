@@ -13,10 +13,15 @@ You need a [site](/docs/first-deploy) and the GitHub App installed on its reposi
 
 ## Add the build file
 
-If the repository has no build file, the new site page shows **This repo needs a build workflow**. The file there already has your branch and binary name filled in. Copy it, then choose **Open on GitHub** to commit it.
+If the repository has no build file, Sokmo shows the card **Add the build file** when you create the site. The file is written for your app, with the branch and the program name or PHP version filled in.
 
-You can also copy the file yourself. Save it as `.github/workflows/sokmo.yml` in your app’s repository:
+1. Choose **Add it on GitHub**. GitHub opens with the file filled in. If the button says **Open GitHub**, copy the file first and paste it there.
+2. Commit it to your site’s branch, or merge it with a pull request.
+3. Go back to Sokmo and choose **I added it**.
 
+You can also copy a file yourself. Save it as `.github/workflows/sokmo.yml` in your app’s repository:
+
+- [deploy-php.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-php.yml) for Laravel PHP
 - [deploy-rust.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-rust.yml) for Laravel for Rust
 - [deploy-go.yml](https://github.com/sokmo-io/sokmo/blob/main/ops/github-actions/deploy-go.yml) for Laravel for Go
 
@@ -30,12 +35,21 @@ on:
 
 Set the branch to the same one as your site.
 
+For Rust and Go, set `BINARY_NAME` to the same program name as your site:
+
 ```yaml
 env:
     BINARY_NAME: example-app
 ```
 
-Set `BINARY_NAME` to the same binary name as your site.
+For PHP, set `PHP_VERSION` to the same version as your site:
+
+```yaml
+env:
+    PHP_VERSION: '8.5'
+```
+
+If a PHP app uses private Composer packages, add a repository secret named `COMPOSER_AUTH` on GitHub.
 
 ## Push
 
@@ -43,7 +57,7 @@ Set `BINARY_NAME` to the same binary name as your site.
 git push origin main
 ```
 
-Open the **Actions** tab on GitHub to follow the build. When it succeeds, the deploy appears on the site page. You can also start the build by hand on GitHub with **Run workflow**.
+Open the **Actions** tab on GitHub to follow the build. When it succeeds, the deploy appears on the site page. You can also start the build by hand on GitHub with **Run workflow**. A new push stops an older build of the same branch that still runs.
 
 A pull request or a fork can’t deploy. The build must come from a push or a manual run on your site’s own repository and branch.
 
@@ -58,13 +72,15 @@ A pull request or a fork can’t deploy. The build must come from a push or a ma
 7. Check the site is up
 8. Roll back if anything failed
 
-If step 1, 2 or 3 fails, your live release keeps running. Migrations that already ran are not reversed. See [Health checks and rollbacks](/docs/rollbacks) for what happens after the switch.
+For a PHP site, Sokmo also checks the PHP version and extensions before the switch, and runs `optimize` and `storage:link`.
 
-While the app restarts, Caddy holds new requests for up to 10 seconds. If the app takes longer to start, visitors see an error 502.
+If a step before the switch fails, your live release keeps running. Migrations that already ran are not reversed. See [Health checks and rollbacks](/docs/rollbacks) for what happens after the switch.
+
+While a Rust or Go app restarts, the web server holds new requests for up to 10 seconds. If the app takes longer to start, visitors see an error 502. A PHP site reloads PHP instead. New requests wait, and running ones get 10 seconds to finish.
 
 ## Two pushes close together
 
-Sokmo runs one deploy at a time for each site. A build that arrives during another deploy waits and tries again for up to 30 minutes.
+Sokmo runs one deploy at a time for each site. A build that arrives during another deploy waits and tries again every 30 seconds, for up to four hours.
 
 ## Deploy by hand
 

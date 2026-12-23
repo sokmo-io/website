@@ -36,16 +36,18 @@ curl -fsSL "$raw/$tag/ops/install.sh" |
 | --- | --- |
 | `--domain` | The panel’s domain. Required. |
 | `--email` | The address for certificate notices. Optional. |
-| `--version` | The release tag to install. Always set it. |
+| `--web-server` | `caddy` or `nginx`. The default is `caddy`. Only the first install can choose. |
+| `--version` | The release tag to install. The default is the newest release. |
 | `--repo` | The GitHub repository to download from. The default is `sokmo-io/sokmo`. |
 
 ## What the installer does
 
 1. Downloads the release and checks its signature and SHA-256 checksum. It stops if either is wrong.
-2. Installs base packages, PostgreSQL, the firewall with fail2ban, and Caddy.
+2. Installs base packages, PostgreSQL 18, the firewall with fail2ban, and the web server you chose.
 3. Creates the `sokmo-panel` user and puts the panel in `/home/sokmo-panel/panel`.
-4. Creates the `sokmo` database and writes the settings to `/home/sokmo-panel/panel/shared/.env`. Only that user can read the file.
+4. Creates the `sokmo` database and writes the settings to `/home/sokmo-panel/panel/shared/.env`. Only that user and root can read the file.
 5. Runs the migrations, starts the services and waits up to 30 seconds for the panel to answer.
+6. Sets up the web server for your domain, and the updater that [Settings → About](#update-the-panel) uses.
 
 The installer does not change how you log in over SSH.
 
@@ -65,7 +67,7 @@ sudo cat /root/sokmo-setup-link
 
 Open the link within 24 hours. Enter your name, email, a password of 12 characters or more, and a team name. If the link expires, run the installer again to get a new one.
 
-Sign in, then [add a passkey or an authenticator app](/docs/teams-and-sign-in). The panel asks owners for one before anything else.
+Sign in, then [add a passkey or an authenticator app](/docs/teams-and-sign-in#turn-on-two-factor-sign-in). The panel asks owners for one before anything else.
 
 ## Set the panel’s public address
 
@@ -75,20 +77,43 @@ Servers block an address after repeated failed SSH logins. Tell Sokmo its own ad
 SOKMO_PANEL_IP=203.0.113.10
 ```
 
-Then restart the panel:
+If the panel has more than one address, separate them with commas. Then restart the panel:
 
 ```shell
-sudo systemctl restart sokmo-web sokmo-worker sokmo-background
+sudo systemctl restart sokmo-web sokmo-worker sokmo-maintenance sokmo-background
 ```
 
 Do this before you connect servers. Each server gets the address during its setup.
 
+## Send email
+
+The panel works without email. Invitations then show a link that you pass on yourself, and alerts can go to chat or a webhook.
+
+To send email, use an account at [Resend](https://resend.com). Add these keys to the same `.env` file, with your own values:
+
+```ini
+MAIL_MAILER=resend
+RESEND_API_KEY=your-key
+MAIL_FROM_ADDRESS=sokmo@example.com
+MAIL_FROM_NAME=Sokmo
+```
+
+Then restart the panel with the command above. Sokmo has no other way to send email yet.
+
 ## Update the panel
 
-Run the installer again with the new tag. It keeps `.env`, the database and storage. If the new version doesn’t answer, the installer switches back to the previous release. It does not reverse migrations.
+An owner can update the panel under **Settings → About**.
+
+1. Choose **Check now**, or turn on **Look for a new version every day**.
+2. When a newer release is out, choose **Update now** and confirm.
+
+The page shows each step. The updater checks the signature, makes a copy of the panel’s database in `/var/backups/sokmo`, runs the migrations and restarts the panel. If the new version doesn’t answer, the previous release comes back. Migrations are not reversed.
+
+If the panel doesn’t open, run the installer again over SSH with the new tag and the same domain and email. It does the same steps and keeps `.env`, the database and storage.
 
 ## Read the panel’s logs
 
 ```shell
-sudo journalctl -u sokmo-web -u sokmo-worker -u sokmo-background -f
+sudo journalctl -u sokmo-web -u sokmo-worker \
+    -u sokmo-maintenance -u sokmo-background -f
 ```

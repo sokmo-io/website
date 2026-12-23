@@ -31,7 +31,7 @@ export function meta() {
   return pageMeta(
     "/",
     "Sokmo · Open-source server panel for Laravel apps",
-    "Deploy Laravel for Rust and Go apps on your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
+    "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
     [
       {
         "@context": "https://schema.org",
@@ -48,7 +48,7 @@ export function meta() {
             "@type": "SoftwareApplication",
             name: "Sokmo",
             url: site + "/",
-            description: "Deploy Laravel for Rust and Go apps on your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
+            description: "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Ubuntu 24.04, Ubuntu 26.04",
             license: "https://opensource.org/license/mit",
@@ -160,15 +160,18 @@ export default function Home() {
           </div>
           <div className="timeline">
             <h3>
-              v0.1 <span>In development</span>
-            </h3>
-            <p>Laravel for Rust and Go, server setup, automatic rollbacks and MCP.</p>
-            <h3>
-              v0.2 <span>First public release</span>
+              v0.2 <span>First public release, in development</span>
             </h3>
             <p>
-              Plans include Laravel PHP, backups with restore, a one-line installer and one-click
-              updates.
+              Laravel in PHP, Rust and Go, Caddy or Nginx, backups with restore, status pages, a
+              one-line installer and one-click updates.
+            </p>
+            <h3>
+              v0.3 <span>Any repository, more control</span>
+            </h3>
+            <p>
+              Code from any Git provider, builds on your own server, MariaDB beside PostgreSQL and more
+              settings for each site.
             </p>
           </div>
         </section>

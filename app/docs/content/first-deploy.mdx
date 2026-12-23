@@ -1,6 +1,6 @@
 ---
 title: Create your first site
-description: Prepare a Laravel for Rust or Laravel for Go app, create the site and ship the first release.
+description: Prepare a Laravel PHP, Rust or Go app, create the site and ship the first release.
 section: Deployments
 order: 6
 ---
@@ -8,16 +8,24 @@ order: 6
 ## Before you start
 
 - A [connected server](/docs/connect-server) that says **Ready**.
-- A Laravel for Rust or Laravel for Go app in a GitHub repository.
+- A Laravel PHP, Laravel for Rust or Laravel for Go app in a GitHub repository. The app must be at the top of the repository.
 - A domain you can point at the server. You can also use a temporary address that Sokmo offers.
 
 ## Prepare the app
 
-Make these two changes in your app’s code and commit them.
+### Laravel PHP
 
-### Trust the proxy
+Your app needs no change for the web server. Commit `composer.lock`, and `package-lock.json` if you build with npm. Sokmo sets up PostgreSQL. An app that uses MySQL needs your own MySQL server.
 
-Caddy handles HTTPS and passes each request to your app on the same server. Your app must trust it. Otherwise links start with `http://`, and every visitor seems to have the address `127.0.0.1`.
+<Callout>
+
+PHP sites need agent 0.15.0, which is not published yet.
+
+</Callout>
+
+### Laravel for Rust and Laravel for Go
+
+The web server handles HTTPS and passes each request to your app on the same server. Your app must trust it. Otherwise links start with `http://`, and every visitor seems to have the address `127.0.0.1`.
 
 For **Laravel for Rust**, edit `src/app.rs`:
 
@@ -41,50 +49,55 @@ After each deploy, Sokmo opens `/up` on your domain. The page must return HTTP 2
 
 ## Connect GitHub
 
-You do this once for each team.
+An owner or admin does this once for each team.
 
-1. Open **Settings → GitHub**. For repositories that belong to an organization, enter its name first.
+1. Open **Connections → GitHub**. For repositories that belong to an organization, enter its name under **An organization’s repos?** first and choose **Use this organization**. You must be an owner of it.
 2. Choose **Register on GitHub**, then **Create GitHub App** on GitHub.
-3. Install the app on the repositories you want to deploy. GitHub sends you back to Sokmo.
+3. Choose **Install on repositories** and pick the ones you want to deploy.
 
 The app can only read your code, your Actions builds and basic repository details. It can’t change anything.
 
 ## Create the site
 
 1. Open **Sites**, choose **Create a site** and pick the repository.
-2. Check the **Site name**. It also names the folder and services on the server, and those stay the same if you rename the site later.
-3. Check the **Branch** and the **Runtime**, Rust or Go.
-4. Check the **Binary name**. It must match the file your build produces. For Rust, this is usually the package name in `Cargo.toml`.
-5. Choose the **Server** and enter the **Domain**.
-6. Add the DNS record that Sokmo shows. No domain yet? Choose **Use a temporary address**.
-7. Choose the **Database**: on this server, on a database server, or none.
+2. Read **What we found**. Sokmo reads the repository and fills in the branch, the kind of app, its PHP version or program name, and the keys it needs. Choose **See details** to check or change them.
+3. If the repository has no build file, the page shows [**Add the build file**](/docs/push-to-deploy#add-the-build-file). You can also do that after you create the site.
+4. Under **Site details**, choose the **Server** and enter the **Web address**.
+5. Add the DNS record that Sokmo shows. No domain yet? Choose **Use a temporary address**.
+6. Check the site name. It also names the folder and services on the server, and those stay the same if you rename the site later.
+7. Choose the **Database**: **This server**, **A database server** or **None**.
 8. Choose **Create site**.
 
-Sokmo creates a Linux user, the database, the services and the Caddy settings. The site page shows each step.
-
-<Callout>
-
-Wait until the DNS record points at the server before the first deploy. The health check uses your real domain over HTTPS, so it fails until DNS works.
-
-</Callout>
+If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If the app is in a folder of the repository, Sokmo can’t build it yet. You can choose **Use my own workflow** and write a build that packs only that folder.
 
 ### Advanced options
 
 | Option | What you can set |
 | --- | --- |
-| Port | 1024 to 65535, one site per port. Leave it empty for the next free port from 8001. |
+| Port | Rust and Go only. 1024 to 65535, one site per port. Leave it empty for the next free port from 8001. |
 | Health path | A page that returns HTTP 200. The default is `/up`. |
 | Aliases | Up to 20 other domains. |
+| Redirect | Sends the `www` address to your domain, or the other way round. |
 | Queue workers | 1 to 8. The default is 1. |
 | Queues | Up to 10 names. Leave it empty for the default queue. |
 
-If an alias is not a subdomain of the site’s domain, add it to your app’s trusted hosts too. Otherwise the app rejects it with HTTP 400.
+A Rust or Go app answers only the domain in `APP_URL` and its subdomains. If an alias is another domain, add it to your app’s trusted hosts too. Otherwise the app rejects it with HTTP 400.
 
 ## Ship the first release
 
-The site needs a build before it can go live. Follow [Push to deploy](/docs/push-to-deploy) to add the build file and push. The first successful build then goes live by itself.
+Sokmo creates a Linux user, the database, the services and the web server’s settings. For a PHP site it also installs the PHP version if the server doesn’t have it. The site page shows each step, then what is left to do:
 
-When the site works, its page says **Up · 200**. Use the tabs to find its logs, environment, database and queue:
+1. **Environment.** Choose **Open environment** and add the keys your app needs. You can [paste a whole `.env`](/docs/environment#paste-a-env-file).
+2. **Domain.** Wait until the DNS record points at the server. Choose **Check again** after a change.
+3. **First deploy.** Choose **Deploy now** if GitHub has a finished build. If not, [add the build file](/docs/push-to-deploy) and push. The first successful build then goes live by itself.
+
+<Callout>
+
+Wait for the DNS record before the first deploy. The health check uses your real domain over HTTPS, so it fails until DNS works.
+
+</Callout>
+
+When the site works, its page says **Up · 200**. Use the tabs to find its logs, environment, database, backups and queue:
 
 <Screenshot
   name="site"
@@ -92,6 +105,18 @@ When the site works, its page says **Up · 200**. Use the tabs to find its logs,
   size={[1400, 340]}
   phone={[620, 218]}
 />
+
+## Change the domain later
+
+Open the site’s **Settings** tab. Under **Domains**, choose **Add domain** and add the DNS record that Sokmo shows. Each domain shows its state, such as **Live** or **Waiting for DNS**. Another domain can show the same site or redirect to the main one. Choose **Make main** to change the main domain.
+
+## Delete a site
+
+1. Open the site’s **Settings** tab and choose **Delete site**.
+2. Read what is deleted for good. This includes uploaded files and `.env`. The database stays, unless you tick **Also delete the database**. Choose **Continue**.
+3. Type the site’s name and choose **Delete site**.
+
+Sokmo doesn’t make a backup first. Backups you already have stay. Only owners and admins can delete a site.
 
 ## Where the files are
 

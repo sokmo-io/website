@@ -51,6 +51,7 @@ const paths = {
   external: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
   arrow: "M5 12h14m-6-6 6 6-6 6",
   plus: "M12 5v14M5 12h14",
+  bucket: "M20 5a8 2.5 0 1 1-16 0 8 2.5 0 1 1 16 0M4 5l2 14q6 3 12 0l2-14",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
 };
 

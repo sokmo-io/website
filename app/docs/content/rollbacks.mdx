@@ -29,7 +29,7 @@ The deploy page shows the cause when Sokmo finds one, with what to do next. Here
 
 <Screenshot
   name="deploy"
-  alt="Deploy page with the message Rolled back. The previous release is healthy. The new release answered 5xx. Check the app log for the failing request. The timeline shows the health check failed and the rollback finished."
+  alt="Deploy page of a release that was rolled back. The new release answered 5xx. Check the app log for the failing request. The timeline shows the health check failed and the rollback finished."
   size={[1720, 376]}
   phone={[700, 650]}
 />
@@ -43,18 +43,24 @@ A rollback changes the code, not the database. Migrations stay in place. Write m
 ## Find out what went wrong
 
 1. Open the deploy and read the step that failed.
-2. Open **Logs** on the site page. Choose **Web**, **Worker** or **Scheduler**.
+2. Open the **Logs** tab of the site. Choose **Web**, **Worker** or **Scheduler**.
 3. Look up the message in [Troubleshooting](/docs/troubleshooting).
 
 ## Roll back by hand
 
 1. Open the site and choose **Roll back**.
-2. Check the release that Sokmo shows, then confirm.
+2. Check the release that serves now and the one that comes back, then choose **Roll back**.
 
 Sokmo keeps the last five releases. It offers the newest earlier release that worked. The button is off when there isn’t one.
 
 If the health check fails after a manual rollback, Sokmo stays on the release you chose.
 
+To bring back data, not code, [restore a backup](/docs/backups#restore-a-backup).
+
 ## Checks between deploys
 
-Sokmo opens the health path of every live site once a minute. After three failed checks in a row it sends one **Site down** alert, and another message when the site is back. Add a channel under **Settings → Notifications** to get these by email or chat.
+Sokmo opens the health path of every live site once a minute. After three failed checks in a row it sends one **Site down** alert, and another message when the site is back.
+
+To get these, open **Notifications** and choose **Add channel**. You can use email, Slack, Discord, Telegram or a webhook. Email needs [a mail account](/docs/install#send-email) on the panel. Choose **Send test** to try a channel.
+
+To show visitors whether your site works, make a [status page](/docs/status-pages).

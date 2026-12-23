@@ -33,7 +33,8 @@ export default function GetStarted() {
             <Icon name="info" />
             <p>
               Sokmo is in development and isn’t ready for production. Today you run the panel from
-              source. A one-line installer and self-update come in v0.2.
+              source. A one-line installer and self-update come in v0.2. Laravel PHP and Nginx need
+              Sokmo agent 0.15.0, which is not published yet.
             </p>
           </aside>
         </section>
@@ -59,7 +60,7 @@ export default function GetStarted() {
               </li>
               <li>
                 <strong>An app</strong>
-                <span>A Laravel for Rust or Laravel for Go app in a GitHub repository.</span>
+                <span>A Laravel app in PHP, Rust or Go in a GitHub repository.</span>
               </li>
             </ul>
           </li>
@@ -87,7 +88,7 @@ export default function GetStarted() {
               <p>
                 Open <strong>Servers</strong>, choose <strong>Add a server</strong> and pick a role.
                 Run the one-time command Sokmo gives you on the server. Setup checks the machine,
-                switches SSH to keys only and installs PostgreSQL, Caddy and the signed agent.
+                switches SSH to keys only and installs PostgreSQL, Caddy or Nginx, and the signed agent.
               </p>
               <Link className="text-link" to="/docs/connect-server">
                 Connect a server <Icon name="arrow" size={16} />
@@ -107,15 +108,22 @@ export default function GetStarted() {
               <span className="step-number mono">04</span>
               <h2>Create a site</h2>
               <p>
-                Pick a repository and branch from GitHub and name the site, for example{" "}
-                <code>shop-api</code>. Copy the build workflow for your framework into the repository
-                as <code>.github/workflows/sokmo.yml</code>.
+                Pick a repository and branch from GitHub. Sokmo reads what the app is, fills in the
+                form and writes the build workflow for it. Add that file to the repository as{" "}
+                <code>.github/workflows/sokmo.yml</code>. These are the templates.
               </p>
               <Link className="text-link" to="/docs/first-deploy">
                 Your first site and deploy <Icon name="arrow" size={16} />
               </Link>
             </div>
             <div className="files">
+              <a href={repo + "/blob/main/ops/github-actions/deploy-php.yml"}>
+                <Icon name="build" />
+                <span>
+                  <strong>deploy-php.yml</strong>
+                  <small>Laravel PHP</small>
+                </span>
+              </a>
               <a href={repo + "/blob/main/ops/github-actions/deploy-rust.yml"}>
                 <Icon name="build" />
                 <span>

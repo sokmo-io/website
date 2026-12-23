@@ -1,37 +1,55 @@
 ---
 title: Server roles and database servers
-description: Choose where to run Caddy and PostgreSQL before you start server setup.
+description: Choose where to run the web server and PostgreSQL before you start server setup.
 section: Infrastructure
 order: 5
 ---
 
 ## Choose a role
 
-- **App + database** is the default. Caddy and PostgreSQL share a machine. A site can use a local database.
-- **App only** runs Caddy and skips the PostgreSQL installation. Choose a separate database server for sites that need one.
-- **Database only** runs PostgreSQL and skips Caddy. It doesn’t host web apps.
+- **App + database** is the default. The web server and PostgreSQL share a machine. A site can use a local database.
+- **App only** runs the web server and skips the PostgreSQL installation. Choose a separate database server for sites that need one.
+- **Database only** runs PostgreSQL and skips the web server. It doesn’t host web apps.
 
-App hosts allow incoming SSH, HTTP and HTTPS. Database hosts allow only SSH during provisioning. You can’t change the role after setup.
+App hosts allow incoming SSH, HTTP and HTTPS. Database hosts allow only SSH, and PostgreSQL from the app servers that use them. You can’t change the role after setup starts.
+
+## Choose a web server
+
+A server that hosts sites runs **Caddy** or **Nginx**. Caddy is suggested. All sites on the server use the same one, and you can’t change it after setup starts. Sokmo gets and renews the HTTPS certificates with both.
+
+<Callout>
+
+Nginx needs agent 0.15.0, which is not published yet. Until then, choose Caddy.
+
+</Callout>
 
 ## Select a PostgreSQL version
 
-Sokmo supports PostgreSQL 17, 18 and 19. Version 18 is the default. Unattended upgrades install minor releases. For a combined host, the app and database communicate locally.
+Version 18 is the default. A server keeps the major version it was added with. Unattended upgrades install minor releases.
+
+| Version | Gets fixes until |
+| --- | --- |
+| 19 | November 2031 |
+| 18 | November 2030 |
+| 17 | November 2029 |
+| 16 | November 2028. Needs agent 0.15.0, which is not published yet. |
+| 15 | November 2027. Needs agent 0.15.0, which is not published yet. |
 
 ## Separate the database
 
-Connect one server as **Database only** and one or more as **App only**. When you create a site on an app server, choose **A database server** for its database. Sokmo then:
+Connect one server as **Database only** and one or more as **App only**, in the same project. When you create a site on an app server, choose **A database server** for its database. Sokmo then:
 
-- creates the site's database and role on the database server through the agent, with a random password;
-- allows PostgreSQL on port `5432` only from that app server's address, in the firewall and in a Sokmo block of `pg_hba.conf` with `scram-sha-256`;
-- uses the private network when the app server can reach it, and otherwise the public address with TLS that checks the database server's certificate (`sslmode=verify-full`);
-- writes `DATABASE_URL` to the site's environment as a Secret;
+- creates the site’s database and role on the database server through the agent, with a random password;
+- allows PostgreSQL on port `5432` only from that app server’s address, in the firewall and in a Sokmo block of `pg_hba.conf` with `scram-sha-256`;
+- uses the private network when the app server can reach it, and otherwise the public address with TLS that checks the database server’s certificate (`sslmode=verify-full`);
+- writes `DATABASE_URL` to the site’s environment as a Secret;
 - removes that access when you delete the site.
 
 The connect report looks for a private IPv4 address on an active interface without a default route, so Sokmo finds servers that share a private network by itself.
 
 <Callout type="note">
 
-The first time a database server is reached over the internet, PostgreSQL has to restart to listen on its public address. Site setup tells you, and offers **Restart PostgreSQL and retry**; other sites on that database server lose their connection for a few seconds.
+The first time a database server is reached over the internet, PostgreSQL has to restart to listen on its public address. Site setup tells you, and offers **Restart PostgreSQL and retry**. Other sites on that database server lose their connection for a few seconds.
 
 </Callout>
 

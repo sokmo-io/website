@@ -1,0 +1,58 @@
+---
+title: Status pages
+description: Show visitors whether your sites work, with 90 days of uptime and notes about incidents.
+section: Run your app
+order: 13
+---
+
+## Make a page
+
+A status page is public. It uses the health check that Sokmo makes [once a minute](/docs/rollbacks#checks-between-deploys). Owners and admins can make and change pages.
+
+1. Open **Status pages** and choose **Add a status page**.
+2. Enter a name and choose the sites to show, up to 50.
+3. Choose **Create page**. It is a draft that visitors can’t open.
+4. Check it, then choose **Publish**.
+
+A new site never appears on a page by itself. Choose **Unpublish** to take the page offline.
+
+## Change it
+
+Choose **Edit**. There are three tabs, with a preview beside them:
+
+- **Sites:** the public name of each site, its group, its order and whether to show the domain.
+- **Look:** the layout, light or dark, the main colour, your logo and the tab icon.
+- **Details:** the name, a short text, the address, up to five links and your own domain.
+
+Choose **Save**, or **Save and publish** for a draft.
+
+## Use your own domain
+
+1. Open **Edit**, then **Details**, and enter a domain such as `status.example.com`.
+2. Add the DNS record that Sokmo shows. A subdomain points at your panel’s domain with a CNAME record. Don’t put it behind a proxy.
+3. Choose **Check now**. The page is **Ready** when DNS and HTTPS work.
+
+Ports 80 and 443 of the panel’s server must be open.
+
+## What visitors see
+
+| State | When |
+| --- | --- |
+| Operational | The checks pass and answer in time. |
+| Degraded | Some checks fail, answers are slow, or you opened an incident. |
+| Down | Several checks in a row failed. |
+| No data | There was no check in the last five minutes. |
+
+Each bar is one day in UTC. Visitors can look back 90 days. Time without checks doesn’t count as up or down.
+
+Visitors never see server names, IP addresses, commits, error messages or who wrote a note.
+
+## Write about an incident
+
+Sokmo opens an incident when a site is down and closes it when the site answers again. Choose **Add a note** to tell visitors what you know. For trouble that the checks don’t see, such as late emails, choose **Open an incident**.
+
+Deployers can write notes too.
+
+## What it does not do
+
+The panel serves the page. When the panel is off, the page is off too.

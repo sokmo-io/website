@@ -1,0 +1,94 @@
+---
+title: Backups and restore
+description: Send encrypted copies of your databases to your own storage bucket, and put one back when you need it.
+section: Run your app
+order: 11
+---
+
+## What is in a backup
+
+A backup is a copy of one site’s PostgreSQL database. The server encrypts it and sends it straight to your own bucket. It doesn’t pass through the panel.
+
+Uploaded files and `.env` are not in a backup. Keep your own copies of those.
+
+<Callout>
+
+Making backups needs agent 0.12.0. Restoring one and testing one need agent 0.15.0, which is not published yet. Until then, you can [restore by hand](#restore-by-hand).
+
+</Callout>
+
+## Connect a bucket
+
+You need a bucket at a provider that works with the S3 protocol, and an access key for it. The key must be able to add, read and delete objects, and to list and stop multipart uploads.
+
+1. Open **Connections → Storage** and choose **Connect a bucket**.
+2. Enter the name, endpoint, region, bucket and keys. A folder is optional.
+3. Choose **Connect and test**.
+
+## Save the backup key
+
+Sokmo encrypts every backup with your team’s key. It makes no backup until a team owner has saved this key.
+
+1. Open **Backups** and choose **Download the key**.
+2. Keep the file somewhere safe, away from the panel and the bucket.
+
+<Callout type="warning">
+
+The panel has a copy of the key. If you lose both the panel and your file, nobody can open your backups.
+
+</Callout>
+
+## Turn on a schedule
+
+Open the site’s **Backups** tab and choose **Turn on daily backups**. Sokmo then makes one every day and keeps each for 14 days. Choose **Choose** instead to pick your own:
+
+- every day or every 6 hours;
+- keep them for 7, 14, 30 or 90 days;
+- the bucket, if you have more than one.
+
+To do many sites at once, open **Backups** in the menu. Choose **Turn on for all**, or choose **Select**, tick sites and use **Set schedule**. Turn on **New sites too** to include sites you create later.
+
+Daily backups run between 01:00 and 05:00 in the time zone of the person who turned them on. If one fails, Sokmo tries again after 10 minutes. The last three good backups always stay, also when they are older than the time you chose.
+
+Choose **Back up now** for an extra one, for example before a large change. It stays until you delete it.
+
+Add a channel under **Notifications** to hear about a failed backup, a site with no good backup for two days, or a failed restore test.
+
+## Test a restore
+
+Once a week, Sokmo restores the newest good backup of each site with a schedule into a temporary database, counts the rows and deletes it again. You don’t need to turn this on. The **Backups** tab shows the last result. Choose **Test now** to start one yourself.
+
+## Restore a backup
+
+Only owners and admins can restore.
+
+1. Open the site’s **Backups** tab and choose **Restore**. For an older one, choose **Choose an older copy**.
+2. Wait. The server makes a new database beside the one your site uses and fills it. The site works on as before.
+3. Compare the two databases, then choose **Switch the site** and type its name. The site has no database for a few seconds.
+4. Look at the site. If it is right, choose **Remove the old one**. If not, choose **Go back to the old data**.
+
+After a switch:
+
+- The site no longer sees data it saved after the backup. That data is in the old database until you remove it.
+- If you deployed after the backup, deploy again so that newer migrations run.
+- Jobs that waited when the backup was made run again, for example emails.
+
+The server needs free disk space for the second copy. The backup must come from the same PostgreSQL version or an older one.
+
+## Restore by hand
+
+Use this on another server, or when the panel is gone. You need the backup, your key file, [age](https://age-encryption.org) and PostgreSQL of the same major version or newer. Open the backup in the panel and choose **By hand** to see these commands with the right names:
+
+```shell
+age --decrypt -i sokmo-backup-key.txt \
+    -o restore.dump shop.example.com-20261222-020000.dump.age
+createdb -T template0 shop_restored
+pg_restore --no-owner --no-privileges --exit-on-error \
+    -d shop_restored restore.dump
+```
+
+This makes a new database and leaves the old one alone. Delete `restore.dump` afterwards. It is not encrypted.
+
+## When you delete a site
+
+Backups stay after you delete a site. You find them under **Backups** until you delete them. Sokmo doesn’t make a last backup for you.

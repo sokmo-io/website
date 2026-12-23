@@ -27,13 +27,24 @@ Keep one root shell open, and know how to open your provider’s console, until 
 ## Connect it
 
 1. Open **Servers** and choose **Add a server**.
-2. Pick a [server role](/docs/server-roles). For a first server, use **App + database**. You can’t change the role after setup.
-3. Choose **Get the install command**. The name and provider are optional.
-4. Copy the command and run it on the server.
+2. Keep **Connect a machine**.
+3. Pick a [server role](/docs/server-roles). For a first server, use **App + database**.
+4. Pick the **Web server**, Caddy or Nginx. Caddy is suggested. Nginx needs agent 0.15.0, which is not published yet.
+5. Check the **Database** version. PostgreSQL 18 is the default.
+6. Choose **Get the install command**. The name and provider are optional.
+7. Copy the command and run it on the server.
+
+You can’t change the role, the web server or the PostgreSQL version after setup starts. Until then, **Edit setup** under **Server options** on the server page changes the role and the web server.
 
 The command checks the server first. If a check fails, it prints the reason. Fix it and run the same command again.
 
-Treat the command as a secret. It expires after one hour and stops working once a report is accepted. Choose a new command in the panel if you need one.
+Treat the command as a secret. It expires after one hour and stops working once a report is accepted. Choose **Get a new command** in the panel if you need one.
+
+### Create a droplet instead
+
+If your team has a DigitalOcean account, choose **Create a droplet** in place of **Connect a machine**. An owner or admin connects the account with an access token. You pick the region, the size and the Ubuntu version, and the form shows what DigitalOcean charges each month. The new server connects by itself.
+
+The droplet belongs to your DigitalOcean account. Removing the server from Sokmo doesn’t delete it.
 
 ### If you can’t run the command
 
@@ -67,18 +78,18 @@ Setup has eight steps and takes a few minutes. You can close the page.
 4. Allow SSH keys only
 5. Install PostgreSQL
 6. Open ports 22, 80 and 443
-7. Install Caddy
+7. Install Caddy, or Install Nginx
 8. Switch to the Sokmo agent
 
 Steps that the role doesn’t need are skipped. If a step fails, read its output, fix the cause and choose **Retry**. Setup continues from the step that failed.
 
 When the server says **Ready**, open a second terminal and log in with your own key. Then close the first shell.
 
-The server page now shows how the panel connects, and how busy the server is:
+The server page now has a tab for each kind of work. **Overview** shows CPU, memory and disk use. **Access** shows how the panel connects and how you log in yourself. **Updates** shows updates that wait. This is how the panel connects, and how busy the server is:
 
 <Screenshot
   name="server"
-  alt="Server page after setup. The Panel SSH access card says Sokmo connects as the sokmo user with keys only. Below it are CPU, memory and disk use."
+  alt="The Panel SSH access card, which says Sokmo connects as the sokmo user with keys only, and the CPU, memory and disk use of a server."
   size={[1412, 506]}
   phone={[700, 680]}
 />
@@ -88,22 +99,34 @@ The server page now shows how the panel connects, and how busy the server is:
 | Area | Change |
 | --- | --- |
 | Packages | Upgrades installed packages and adds tools such as `curl`, `ufw`, `fail2ban` and `unattended-upgrades`. |
-| Updates | Installs security updates by itself. It does not reboot unless you turn that on. |
+| Updates | Installs security updates by itself. It does not restart the server unless you turn that on. |
 | Memory | Adds a 1 or 2 GB swap file if the server has no swap and enough disk space. |
+| Logs | Keeps at most 500 MB of system logs. |
 | Users | Adds a `sokmo` user with no password. The panel logs in as this user after setup. |
 | SSH | Turns off password login. Settings go in `/etc/ssh/sshd_config.d/00-sokmo.conf`. Root can still use a key, unless you already blocked root. |
 | Firewall | Blocks incoming traffic except your SSH port and, for app servers, 80 and 443. Your existing `ufw` rules stay. |
 | fail2ban | Blocks an address for one hour after five failed SSH logins in ten minutes. Repeat offenders wait longer. |
 | PostgreSQL | Installs the version you chose. It listens only on the server itself. |
 | Caddy | Replaces `/etc/caddy/Caddyfile` and keeps the old one as `Caddyfile.before-sokmo`. Site files go in `/etc/caddy/sites`. |
+| Nginx | If you chose it: writes `/etc/nginx/nginx.conf` and puts site files in `/etc/nginx/sites`. Certbot gets the certificates. |
 | Agent | Installs the signed `sokmo-agent` package from `apt.sokmo.io`. |
 
 You can read [every script](https://github.com/sokmo-io/sokmo/tree/main/ops/provision) before you connect a server.
 
 ## Reboots
 
-Some updates need a reboot. The server page says **Reboot needed** when one is waiting. To let the server do it alone, turn on **Automatic reboots** under **Server maintenance**. It then restarts at 03:30 server time when an update needs it. Its sites go down for a moment.
+Some updates need a restart. Open the **Updates** tab of the server. The card **Updates and restarts** says **Needs a restart** when one is waiting, and gives you the command.
+
+To let the server do it alone, turn on **Restart the server at night** under **Automatic restarts**. It then restarts at 03:30 server time, only when an update needs it. Its sites go down for a moment.
 
 ## Remove a server
 
-Delete its sites first. Then choose **Remove server**. Sokmo forgets the server but changes nothing on it. The software, sites and data on it stay until you delete the server yourself.
+Delete its sites first. If it hosts databases for sites on other servers, remove those sites too.
+
+1. Open the server’s **Settings** tab and choose **Remove server**.
+2. Read what goes and what stays, then choose **Continue**.
+3. Type the server’s name and choose **Remove server**.
+
+Sokmo may ask you to confirm who you are. A server that no longer answers can be removed together with its sites.
+
+Sokmo forgets the server but changes nothing on it. The software and data stay, and the server still accepts Sokmo’s key, until you delete the server at your provider.

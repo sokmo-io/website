@@ -8,7 +8,7 @@ export function Announcement() {
     <a className="announce" href={roadmap}>
       <span className="announce-dot" aria-hidden="true" />
       <span>
-        <strong>Sokmo v0.1</strong> is in development.<span className="announce-more"> The first public release is v0.2.</span>
+        <strong>Sokmo v0.2</strong> is in development.<span className="announce-more"> It will be the first public release.</span>
       </span>
       <span className="announce-link">
         <span>
@@ -35,11 +35,9 @@ export function Platforms() {
       <div>
         <h2>Built for Laravel</h2>
         <ul>
+          <li>Laravel PHP</li>
           <li>Laravel for Rust</li>
           <li>Laravel for Go</li>
-          <li>
-            Laravel PHP <small>v0.2</small>
-          </li>
         </ul>
       </div>
     </section>
@@ -49,7 +47,7 @@ export function Platforms() {
 const steps = [
   {
     title: "Connect a server",
-    text: "Run one command on a fresh Ubuntu server. Sokmo checks it, switches SSH to keys only and installs PostgreSQL, Caddy and its signed agent.",
+    text: "Run one command on a fresh Ubuntu server. Sokmo checks it, switches SSH to keys only and installs PostgreSQL, Caddy or Nginx, and its signed agent.",
     visual: (
       <div className="step-visual">
         <Icon name="server" size={17} />
@@ -62,7 +60,7 @@ const steps = [
   },
   {
     title: "Link a repository",
-    text: "Pick a repository and branch through the Sokmo GitHub App, and add the build workflow for Laravel for Rust or Go.",
+    text: "Pick a repository and branch. Sokmo reads what the app is and what it uses, fills in the form and writes the build workflow.",
     visual: (
       <div className="step-visual">
         <Github />
@@ -112,9 +110,9 @@ const setupSteps = [
   "Packages",
   "Login account",
   "Key-only SSH",
-  "PostgreSQL 17–19",
+  "PostgreSQL 15–19",
   "Firewall and fail2ban",
-  "Caddy with HTTPS",
+  "Caddy or Nginx with HTTPS",
   "Signed agent",
 ];
 
@@ -122,10 +120,98 @@ function Spark() {
   const points = [14, 18, 16, 22, 19, 25, 21, 30, 26, 24, 33, 28, 36, 31, 29, 38, 34, 41];
   const d = points.map((y, i) => `${i ? "L" : "M"}${i * 12} ${48 - y}`).join(" ");
   return (
-    <svg className="spark" width="204" height="48" viewBox="0 0 204 48" aria-hidden="true">
-      <path d={d} fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
+    <svg className="spark" width="204" height="48" viewBox="0 0 204 48" preserveAspectRatio="none" aria-hidden="true">
+      <path d={d} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       <path d={`${d} L204 48 L0 48 Z`} fill="var(--accent)" opacity="0.08" />
     </svg>
+  );
+}
+
+const found = [
+  ["Laravel", "13"],
+  ["PHP", "8.5"],
+  ["Inertia with React", "npm"],
+  ["Queue and scheduler", "found"],
+] as const;
+
+// The end of security fixes, from php.net. The widths of the bars are in home.css.
+const phpVersions = [
+  ["8.6", 2030],
+  ["8.5", 2029],
+  ["8.4", 2028],
+  ["8.3", 2027],
+] as const;
+
+function PhpVersions() {
+  return (
+    <ul className="versions">
+      {phpVersions.map(([version, year]) => (
+        <li key={version}>
+          <span className="mono">PHP {version}</span>
+          <span className="bar" aria-hidden="true">
+            <span data-until={year} />
+          </span>
+          <span className="mono quiet">Dec {year}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Backups() {
+  return (
+    <div className="nights">
+      <ol>
+        <li>
+          <Icon name="database" size={18} /> shop <small>84 MB</small>
+        </li>
+        <li>
+          <Icon name="lock" size={18} /> Encrypted
+        </li>
+        <li>
+          <Icon name="bucket" size={18} /> Your bucket
+        </li>
+        <li className="tested">
+          <Icon name="shield" size={18} /> Restored <small>every table is there</small>
+        </li>
+      </ol>
+      <ul aria-label="A backup on each of 14 nights, two of them restored as a test">
+        {Array.from({ length: 14 }, (_, i) => (
+          <li key={i} data-tested={i % 7 === 6 || undefined}>
+            <Icon name={i % 7 === 6 ? "shield" : "check"} size={14} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// The days with a failed check, counted from the oldest.
+const watched = [
+  ["shop.example.com", "99.96%", [31, 67]],
+  ["api.example.com", "99.98%", [52]],
+] as const;
+
+function Uptime() {
+  return (
+    <div className="uptime">
+      {watched.map(([site, share, failed]) => (
+        <div key={site}>
+          <p>
+            <strong>{site}</strong>
+            <span className="pill live">
+              <span aria-hidden="true" /> Up
+            </span>
+            <span className="mono quiet">{share}</span>
+          </p>
+          <div className="days" aria-hidden="true">
+            {Array.from({ length: 90 }, (_, i) => (
+              <span key={i} data-failed={failed.some((day) => day === i) || undefined} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -155,6 +241,44 @@ export function Features() {
           <figure className="cell-visual">
             <figcaption>Example · CPU, last 24 hours</figcaption>
             <Spark />
+          </figure>
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>Sokmo reads your repository.</strong> It sees the framework, its version and what
+            the app needs, so you have less to fill in.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Example · acme/shop</figcaption>
+            <ul className="found">
+              {found.map(([what, value]) => (
+                <li key={what}>
+                  <Icon name="check" size={15} />
+                  <span>{what}</span>
+                  <span className="mono quiet">{value}</span>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </article>
+        <article className="cell wide reveal">
+          <h3>
+            <strong>Backups that are tested.</strong> Encrypted copies of your databases go to your own
+            S3-compatible bucket. Every week Sokmo restores the newest one to prove that it works.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Example · the last 14 nights</figcaption>
+            <Backups />
+          </figure>
+        </article>
+        <article className="cell reveal">
+          <h3>
+            <strong>PHP for each site.</strong> Pick a version, and set memory, processes and upload
+            size. Sokmo tries a change beside the running site first.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Security fixes until</figcaption>
+            <PhpVersions />
           </figure>
         </article>
         <article className="cell reveal">
@@ -189,6 +313,16 @@ export function Features() {
             <li>Telegram</li>
             <li>Webhooks</li>
           </ul>
+        </article>
+        <article className="cell wide reveal">
+          <h3>
+            <strong>Status pages for your visitors.</strong> Show uptime and incidents on your own
+            domain, with your own logo and colour.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Example · last 90 days</figcaption>
+            <Uptime />
+          </figure>
         </article>
         <article className="cell reveal">
           <h3>
@@ -256,7 +390,7 @@ const faqs = [
   ],
   [
     "Which apps can I deploy?",
-    "Laravel for Rust and Laravel for Go apps today. Laravel PHP is planned for v0.2.",
+    "Laravel PHP, with PHP 8.3 to 8.6, Laravel for Rust and Laravel for Go. PHP sites need Sokmo agent 0.15.0, which is not published yet. Other web apps are planned after v0.2.",
   ],
   [
     "Which servers can I use?",
@@ -264,7 +398,7 @@ const faqs = [
   ],
   [
     "Do I need Docker?",
-    "No. Apps run as systemd services behind Caddy, which issues HTTPS certificates automatically.",
+    "No. Apps run as systemd services behind Caddy or Nginx, with HTTPS certificates that renew automatically.",
   ],
   [
     "What does it cost?",
@@ -388,7 +522,7 @@ export function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Sokmo. MIT licence.</span>
           <span className="status">
-            <span aria-hidden="true" /> v0.1 in development
+            <span aria-hidden="true" /> v0.2 in development
           </span>
         </div>
       </div>
