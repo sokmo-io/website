@@ -30,6 +30,14 @@ Keep one root shell open, and know how to open your provider’s console, until 
 2. Keep **Connect a machine**.
 3. Pick a [server role](/docs/server-roles). For a first server, use **App + database**.
 4. Pick the **Web server**, Caddy or Nginx. Caddy is suggested. Nginx needs agent 0.15.0, which is not published yet.
+
+<Screenshot
+  name="server-choices"
+  alt="The form for a new server. The three server roles are marked 3, and the web servers Caddy and Nginx are marked 4."
+  size={[1492, 602]}
+  phone={[700, 960]}
+/>
+
 5. Check the **Database** version. PostgreSQL 18 is the default.
 6. Choose **Get the install command**. The name and provider are optional.
 7. Copy the command and run it on the server.
@@ -85,13 +93,13 @@ Steps that the role doesn’t need are skipped. If a step fails, read its output
 
 When the server says **Ready**, open a second terminal and log in with your own key. Then close the first shell.
 
-The server page now has a tab for each kind of work. **Overview** shows CPU, memory and disk use. **Access** shows how the panel connects and how you log in yourself. **Updates** shows updates that wait. This is how the panel connects, and how busy the server is:
+The server page now has a tab for each kind of work. **Overview** shows CPU, memory and disk use. **Access** shows how the panel connects and how you log in yourself. **Updates** shows updates that wait. This is the Overview of a server that works:
 
 <Screenshot
   name="server"
-  alt="The Panel SSH access card, which says Sokmo connects as the sokmo user with keys only, and the CPU, memory and disk use of a server."
-  size={[1412, 506]}
-  phone={[700, 680]}
+  alt="Overview of the server fra-app-2. It works well, for 40 days without a restart. Below are its load, CPU, memory and disk over 24 hours."
+  size={[1720, 1042]}
+  phone={[700, 1112]}
 />
 
 ## What Sokmo changes

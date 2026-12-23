@@ -25,12 +25,26 @@ You need a bucket at a provider that works with the S3 protocol, and an access k
 2. Enter the name, endpoint, region, bucket and keys. A folder is optional.
 3. Choose **Connect and test**.
 
+<Screenshot
+  name="storage-connect"
+  alt="The dialog Connect a bucket with a name, endpoint, bucket and region filled in. The button Connect and test is marked 3."
+  size={[1120, 1322]}
+  phone={[700, 1486]}
+/>
+
 ## Save the backup key
 
 Sokmo encrypts every backup with your team’s key. It makes no backup until a team owner has saved this key.
 
 1. Open **Backups** and choose **Download the key**.
 2. Keep the file somewhere safe, away from the panel and the bucket.
+
+<Screenshot
+  name="backup-key"
+  alt="The Backups page asks you to save the backup key first. That is marked 1."
+  size={[1720, 874]}
+  phone={[700, 718]}
+/>
 
 <Callout type="warning">
 
@@ -45,6 +59,13 @@ Open the site’s **Backups** tab and choose **Turn on daily backups**. Sokmo th
 - every day or every 6 hours;
 - keep them for 7, 14, 30 or 90 days;
 - the bucket, if you have more than one.
+
+<Screenshot
+  name="backup-schedule"
+  alt="The card Backups do not run by themselves. The button Turn on daily backups has a red frame."
+  size={[1476, 276]}
+  phone={[700, 318]}
+/>
 
 To do many sites at once, open **Backups** in the menu. Choose **Turn on for all**, or choose **Select**, tick sites and use **Set schedule**. Turn on **New sites too** to include sites you create later.
 
@@ -63,6 +84,14 @@ Once a week, Sokmo restores the newest good backup of each site with a schedule 
 Only owners and admins can restore.
 
 1. Open the site’s **Backups** tab and choose **Restore**. For an older one, choose **Choose an older copy**.
+
+<Screenshot
+  name="backup-restore"
+  alt="The Backups tab of a site, with a copy for each of the last 14 nights. The button Restore is marked 1."
+  size={[1720, 980]}
+  phone={[700, 1006]}
+/>
+
 2. Wait. The server makes a new database beside the one your site uses and fills it. The site works on as before.
 3. Compare the two databases, then choose **Switch the site** and type its name. The site has no database for a few seconds.
 4. Look at the site. If it is right, choose **Remove the old one**. If not, choose **Go back to the old data**.

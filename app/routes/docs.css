@@ -157,7 +157,7 @@
 }
 .screenshot img {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
   margin-block: 26px;
   border-radius: 10px;
