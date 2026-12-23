@@ -16,6 +16,13 @@ To change the workers:
 3. Add names under **Queues** if you use more than the default queue. Workers take jobs from the first name first. You can add up to 10.
 4. Save.
 
+<Screenshot
+  name="queue-workers"
+  alt="The card Site settings with two queue workers, marked 2, and the queue mail. Queues are marked 3, and saving is marked 4."
+  size={[1476, 1264]}
+  phone={[700, 464]}
+/>
+
 Each worker uses memory. Add them one at a time on a small server.
 
 A deploy restarts the workers, so new jobs run the new code. The workers of a PHP site also restart once an hour, after the job in hand.
@@ -33,6 +40,13 @@ If you see `This app has no queue tables. Run its migrations.`, add the queue ta
 1. Open the **Queue** tab and read the error under **Failed jobs**.
 2. Fix the cause and deploy if you need to.
 3. Choose **Retry**, or **Retry all**.
+
+<Screenshot
+  name="queue-failed"
+  alt="The card Failed jobs with two jobs and their errors. The button to try again is marked 3."
+  size={[1476, 490]}
+  phone={[700, 348]}
+/>
 
 The list shows the latest 50 failures. **Retry all** and **Delete all failed** also act on older ones. Deleted jobs can’t be brought back.
 

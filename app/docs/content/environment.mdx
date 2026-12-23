@@ -12,6 +12,13 @@ order: 10
 3. Enter the value and pick **Config** or **Secret**.
 4. Choose **Save and restart**. Turn off **Restart after saving** if you want to restart later.
 
+<Screenshot
+  name="environment-add"
+  alt="The Environment page of a site. Environment in the menu is marked 1, and the button Add is marked 2."
+  size={[1720, 824]}
+  phone={[700, 844]}
+/>
+
 The app reads its settings when it starts. After a restart, Sokmo checks the health path again. If you save without a restart, use **Restart to apply** later.
 
 Only owners and admins can change settings.
@@ -21,6 +28,13 @@ Only owners and admins can change settings.
 1. Choose **Paste a .env** and paste the text of the file.
 2. Check the list. It shows which keys are new and which ones change.
 3. Tick the keys you want and save.
+
+<Screenshot
+  name="environment-paste"
+  alt="The dialog Paste a .env with four lines in it. The field is marked 1, and the button Check 4 keys is marked 2."
+  size={[880, 820]}
+  phone={[700, 842]}
+/>
 
 You can paste up to 200 keys. If a key is there twice, the last one counts. The site keeps its own database settings unless you tick them.
 
@@ -79,7 +93,22 @@ You reach the database through SSH. It is never open to the internet for this.
 
 1. Add your public key under **Settings → SSH keys**.
 2. Open the site’s **Settings** tab. Under **SSH access**, choose your key and **Grant access**.
+
+<Screenshot
+  name="ssh-access"
+  alt="The card SSH access with the key of a laptop chosen. The button Grant access is marked 2."
+  size={[1476, 494]}
+  phone={[700, 412]}
+/>
+
 3. Open the **Database** tab and copy the **SSH tunnel** command. Run it and keep it open.
 4. Point your database app at the **Connection URL** on the same page.
+
+<Screenshot
+  name="database-connect"
+  alt="The card Connect from your computer. Copy SSH tunnel is marked 3, and Copy Connection URL is marked 4."
+  size={[1476, 476]}
+  phone={[700, 600]}
+/>
 
 The password is the one inside `DATABASE_URL`. That value is a Secret, so the panel can’t show it. Someone with SSH access to the site can read it from the site’s `shared/.env` file.

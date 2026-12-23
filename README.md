@@ -88,7 +88,7 @@ Keep a root shell open until a second SSH connection works.
 - `##` and `###` headings fill "On this page".
 - Fenced code blocks are highlighted and get a copy button. Name the language (`shell`, `rust`, `go`, `yaml`).
 - `<Callout type="note">` and `<Callout type="warning">` are available without an import.
-- `<Screenshot name="deploy" alt="…" size={[1720, 376]} phone={[700, 650]} />` shows a panel image from `public/images/docs/`. Each one needs four WebP files: `<name>` and `<name>-phone`, each at full and half width. Crop to the part the step is about, and use invented data.
+- `<Screenshot name="deploy" alt="…" size={[1720, 376]} phone={[700, 650]} />` shows a panel image from `public/images/docs/`. Each one needs four WebP files: `<name>` and `<name>-phone`, each at full and half width. Crop to the part the step is about, and use invented data. What to press has a red frame, with the number of its step in the text.
 - Write only what Sokmo does today. Say "coming in v0.2" for planned features and link the issue.
 
 No route, sitemap or navigation edits are needed: the build picks up every guide.

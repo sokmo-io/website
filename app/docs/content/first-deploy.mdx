@@ -61,12 +61,27 @@ The app can only read your code, your Actions builds and basic repository detail
 
 1. Open **Sites**, choose **Create a site** and pick the repository.
 2. Read **What we found**. Sokmo reads the repository and fills in the branch, the kind of app, its PHP version or program name, and the keys it needs. Choose **See details** to check or change them.
+
+<Screenshot
+  name="site-found"
+  alt="The card What we found for acme/shop: Laravel 13.4 with React, npm, PostgreSQL, a queue and a scheduler, and a choice of PHP versions. The button See details is marked 2."
+  size={[1532, 1094]}
+  phone={[700, 1338]}
+/>
+
 3. If the repository has no build file, the page shows [**Add the build file**](/docs/push-to-deploy#add-the-build-file). You can also do that after you create the site.
 4. Under **Site details**, choose the **Server** and enter the **Web address**.
 5. Add the DNS record that Sokmo shows. No domain yet? Choose **Use a temporary address**.
 6. Check the site name. It also names the folder and services on the server, and those stay the same if you rename the site later.
 7. Choose the **Database**: **This server**, **A database server** or **None**.
 8. Choose **Create site**.
+
+<Screenshot
+  name="site-details"
+  alt="The card Site details. The web address is marked 4, Use a temporary address 5, the name 6, the choice of database 7 and Create site 8."
+  size={[1532, 1636]}
+  phone={[700, 1886]}
+/>
 
 If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If the app is in a folder of the repository, Sokmo can’t build it yet. You can choose **Use my own workflow** and write a build that packs only that folder.
 
@@ -89,6 +104,14 @@ Sokmo creates a Linux user, the database, the services and the web server’s se
 
 1. **Environment.** Choose **Open environment** and add the keys your app needs. You can [paste a whole `.env`](/docs/environment#paste-a-env-file).
 2. **Domain.** Wait until the DNS record points at the server. Choose **Check again** after a change.
+
+<Screenshot
+  name="site-domains"
+  alt="A domain that waits for DNS, with the record to add. Copy has a red frame, and Check again is marked 2."
+  size={[1476, 530]}
+  phone={[700, 678]}
+/>
+
 3. **First deploy.** Choose **Deploy now** if GitHub has a finished build. If not, [add the build file](/docs/push-to-deploy) and push. The first successful build then goes live by itself.
 
 <Callout>
@@ -101,9 +124,9 @@ When the site works, its page says **Up · 200**. Use the tabs to find its logs,
 
 <Screenshot
   name="site"
-  alt="Site page for shop.example.com with a green Up 200 label, its runtime and its server."
-  size={[1400, 340]}
-  phone={[620, 218]}
+  alt="Overview of the site bookings.example.com, which is up. It shows 60 of 60 good health checks, 90 days of uptime, the last deploy and the release that serves now."
+  size={[1720, 1086]}
+  phone={[700, 1112]}
 />
 
 ## Change the domain later

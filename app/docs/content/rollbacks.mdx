@@ -25,13 +25,13 @@ Sokmo looks at the server to find the cause, then does one of three things.
 | The server has a problem, such as a full disk | Leaves the new release in place. The old one would fail too. |
 | There is no earlier release | Leaves the new release in place. This is normal on a first deploy. |
 
-The deploy page shows the cause when Sokmo finds one, with what to do next. Here the new release answered with errors, so Sokmo put the old one back:
+The deploy page shows the cause when Sokmo finds one, with what to do next. Here the new release did not pass its health check, so Sokmo put the old one back:
 
 <Screenshot
   name="deploy"
-  alt="Deploy page of a release that was rolled back. The new release answered 5xx. Check the app log for the failing request. The timeline shows the health check failed and the rollback finished."
-  size={[1720, 376]}
-  phone={[700, 650]}
+  alt="Deploy page of a release that was rolled back. The site is up on the release before it. The steps show that the health check failed and the rollback finished, and the log is below."
+  size={[1720, 1226]}
+  phone={[700, 1256]}
 />
 
 <Callout type="warning">
@@ -50,6 +50,13 @@ A rollback changes the code, not the database. Migrations stay in place. Write m
 
 1. Open the site and choose **Roll back**.
 2. Check the release that serves now and the one that comes back, then choose **Roll back**.
+
+<Screenshot
+  name="rollback"
+  alt="The dialog Roll shop back. It shows the release that serves now and the one that comes back. The button Roll back is marked 2."
+  size={[1200, 680]}
+  phone={[700, 892]}
+/>
 
 Sokmo keeps the last five releases. It offers the newest earlier release that worked. The button is off when there isn’t one.
 

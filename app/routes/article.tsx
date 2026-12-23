@@ -69,9 +69,9 @@ function Screenshot({
       <img
         src={image(`${path}-${width}.webp`)}
         srcSet={set(path, width)}
-        sizes="(max-width: 700px) 93vw, 690px"
-        width={width}
-        height={height}
+        sizes={`(max-width: 700px) 93vw, ${Math.min(width / 2, 690)}px`}
+        width={width / 2}
+        height={height / 2}
         loading="lazy"
         decoding="async"
         alt={alt}
