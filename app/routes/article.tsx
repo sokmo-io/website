@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { pages } from "~/docs/library";
 import { Code } from "~/components/code";
 import { Icon } from "~/components/icons";
+import { image } from "~/images";
 import { breadcrumbs, canonical, organization, pageMeta } from "~/seo";
 import type { Route } from "./+types/article";
 
@@ -54,8 +55,8 @@ function Screenshot({
   size: [number, number];
   phone: [number, number];
 }) {
-  const path = "/images/docs/" + name;
-  const set = (base: string, full: number) => `${base}-${full / 2}.webp ${full / 2}w, ${base}-${full}.webp ${full}w`;
+  const path = "docs/" + name;
+  const set = (base: string, full: number) => `${image(`${base}-${full / 2}.webp`)} ${full / 2}w, ${image(`${base}-${full}.webp`)} ${full}w`;
   return (
     <picture className="screenshot">
       <source
@@ -66,7 +67,7 @@ function Screenshot({
         height={phoneHeight}
       />
       <img
-        src={`${path}-${width}.webp`}
+        src={image(`${path}-${width}.webp`)}
         srcSet={set(path, width)}
         sizes="(max-width: 700px) 93vw, 690px"
         width={width}

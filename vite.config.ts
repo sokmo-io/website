@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { globSync, readFileSync } from "node:fs";
 import type { Root } from "hast";
 import mdx from "@mdx-js/rollup";
 import rehypeShiki from "@shikijs/rehype";
@@ -12,7 +14,11 @@ import mdxFrontmatter from "remark-mdx-frontmatter";
 import { define } from "unist-util-mdx-define";
 import { defineConfig } from "vite";
 
+const images = createHash("sha256");
+for (const file of globSync("public/images/**/*.*").sort()) images.update(file).update(readFileSync(file));
+
 export default defineConfig({
+  define: { __IMAGES__: JSON.stringify(images.digest("hex").slice(0, 10)) },
   plugins: [
     mdx({
       remarkPlugins: [frontmatter, mdxFrontmatter, gfm],

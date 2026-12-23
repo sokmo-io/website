@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { image } from "~/images";
 import { repo } from "~/seo";
 import { Github, Icon } from "./icons";
 
@@ -61,10 +62,10 @@ export const desktopSize = "min(calc(83.66vw - 16px), 1075px)";
 const insetSize = "min(calc(21.36vw - 16px), 263px)";
 
 export function screenshotSet(device: "phone" | "desktop", theme: "light" | "dark") {
-  const path = `/images/${device}-${theme}`;
+  const name = `${device}-${theme}`;
   const widths = device === "phone" ? [390, 585, 780] : [960, 1440, 1920];
   const original = device === "phone" ? 1170 : 2880;
-  return [...widths.map((w) => `${path}-${w}.webp ${w}w`), `${path}.webp ${original}w`].join(", ");
+  return [...widths.map((w) => `${image(`${name}-${w}.webp`)} ${w}w`), `${image(`${name}.webp`)} ${original}w`].join(", ");
 }
 
 function Screens() {
@@ -93,7 +94,7 @@ function Screens() {
         <img
           width="2880"
           height="1800"
-          src="/images/desktop-dark.webp"
+          src={image("desktop-dark.webp")}
           srcSet={screenshotSet("desktop", "dark")}
           sizes={desktopSize}
           fetchPriority="high"
@@ -109,7 +110,7 @@ function Screens() {
         <img
           width="1170"
           height="2532"
-          src="/images/phone-dark.webp"
+          src={image("phone-dark.webp")}
           srcSet={screenshotSet("phone", "dark")}
           sizes={insetSize}
           loading="lazy"
