@@ -9,7 +9,7 @@ Sokmo has a built-in MCP server. An agent can read logs, follow a deploy or retr
 
 ## Connect a client
 
-Your MCP address is `https://<your panel>/mcp`. Put your panel’s domain in place of `<your panel>`. You can also copy these commands, already filled in, from **Agents** in the panel.
+Your MCP address is `https://<your panel>/mcp`. Put your panel’s domain in place of `<your panel>`. You can also copy these commands, already filled in, from **Connections**, **AI clients** in the panel.
 
 ### Claude Code
 
@@ -62,7 +62,7 @@ Logs and job errors can contain text written by strangers, such as form input. A
 
 A script or CI job can’t open a browser. Give it an access token.
 
-1. Open **Agents** and choose **New token**.
+1. Open **Connections**, then **AI clients**, and choose **New token**.
 2. Enter a name and choose the access level.
 3. Choose when it expires: in 30 days, in 90 days or never.
 4. Choose all sites or only some of them.
@@ -82,7 +82,7 @@ Each tool call is in the **Diary**, with the name of the app or token. You can a
 
 ## Stop access
 
-Open **Agents**. Choose **Disconnect** for an app or **Revoke** for a token. It loses access at once.
+Open **Connections**, then **AI clients**. Choose **Disconnect** for an app or **Revoke** for a token. It loses access at once.
 
 A connected app gets a new key every hour by itself. If someone reuses an old refresh key, Sokmo disconnects the app and you need to sign in again.
 
