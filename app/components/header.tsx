@@ -59,15 +59,13 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
           const bar = event.currentTarget.closest("header")!.getBoundingClientRect();
           dialog.style.setProperty("--menu-top", Math.max(0, bar.top) + "px");
           dialog.showModal();
-          const nav = dialog.querySelector("nav");
-          const active = nav?.querySelector<HTMLElement>("a[aria-current]");
-          if (nav && active) nav.scrollTop = active.offsetTop - (nav.clientHeight - active.offsetHeight) / 2;
         }}
       >
         <MenuIcon />
       </button>
       <dialog
         ref={ref}
+        className="menu"
         aria-label={label}
         onCancel={(event) => {
           event.preventDefault();
@@ -156,7 +154,7 @@ function MenuGroups({ current }: { current: string }) {
   );
 }
 
-export function Header({ sidebar }: { sidebar?: ReactNode }) {
+export function Header() {
   const header = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const [current, setCurrent] = useState("");
@@ -209,31 +207,19 @@ export function Header({ sidebar }: { sidebar?: ReactNode }) {
   );
 
   return (
-    <header ref={header} className={sidebar ? "top docs-top" : "top"}>
+    <header ref={header} className="top">
       <div className="wrap flex items-center justify-between">
         <Brand />
-        {sidebar ? (
-          <>
-            <Link to="/docs" className="docs-name">
-              Documentation
-            </Link>
-            <a href={repo} className="repo-link" aria-label="View Sokmo on GitHub">
-              <Github />
-              <span>GitHub</span>
-            </a>
-          </>
-        ) : (
-          <>
-            {links("Main")}
-            <a href={repo} className="repo-link header-gh" aria-label="Sokmo on GitHub">
-              <Github />
-            </a>
-            <NavLink className="button primary small" to="/get-started">
-              Get started
-            </NavLink>
-          </>
-        )}
-        <Sheet label={sidebar ? "Documentation menu" : "Main menu"}>{sidebar ?? <MenuGroups current={current} />}</Sheet>
+        {links("Main")}
+        <a href={repo} className="repo-link header-gh" aria-label="Sokmo on GitHub">
+          <Github />
+        </a>
+        <NavLink className="button primary small" to="/get-started">
+          Get started
+        </NavLink>
+        <Sheet label="Main menu">
+          <MenuGroups current={current} />
+        </Sheet>
       </div>
     </header>
   );

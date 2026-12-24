@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 
-export function Code({ children }: { children?: ReactNode }) {
+const names: Record<string, string> = { shell: "Terminal", yaml: "YAML", ini: ".env", rust: "Rust", go: "Go", text: "Text" };
+
+/** Code with a copy button. In the guides a bar over it says what it is. */
+export function Code({ children, "data-language": language }: { children?: ReactNode; "data-language"?: string }) {
   const pre = useRef<HTMLPreElement>(null);
   const [status, setStatus] = useState("");
   useEffect(() => {
@@ -32,7 +35,13 @@ export function Code({ children }: { children?: ReactNode }) {
     }
   }
   return (
-    <div className="code">
+    <div className={language ? "code code-named" : "code"}>
+      {language && (
+        <span className="code-name">
+          <Icon name={language === "shell" ? "terminal" : "file"} size={15} />
+          {names[language] ?? language}
+        </span>
+      )}
       <pre ref={pre} tabIndex={0}>
         {children}
       </pre>

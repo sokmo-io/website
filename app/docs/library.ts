@@ -1,4 +1,5 @@
 import type { MDXContent } from "mdx/types";
+import type { IconName } from "~/components/icons";
 
 interface DocModule {
   frontmatter: { title: string; description: string; section: string; order: number };
@@ -21,8 +22,19 @@ export const pages = Object.entries(modules)
   })
   .sort((a, b) => a.order - b.order);
 
+const icons: Record<string, IconName> = {
+  "Getting started": "flag",
+  Infrastructure: "server",
+  Deployments: "branch",
+  "Run your app": "panel",
+  Access: "lock",
+  Help: "help",
+};
+export const groupIcon = (section: string): IconName => icons[section] ?? "book";
+
 export const groups = [...new Set(pages.map((p) => p.section))].map((section) => ({
   section,
   id: section.toLowerCase().replaceAll(" ", "-"),
+  icon: groupIcon(section),
   pages: pages.filter((p) => p.section === section),
 }));
