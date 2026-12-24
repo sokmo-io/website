@@ -14,8 +14,9 @@
   align-content: start;
   font-size: 14.5px;
 }
-.paper-list strong {
-  padding: 0 10px 8px;
+.paper > aside > strong {
+  display: block;
+  padding: 0 10px 10px;
   color: var(--ink);
   font-size: 13.5px;
   font-weight: 620;
@@ -36,6 +37,9 @@
   background: var(--tint);
   color: var(--accent);
   font-weight: 560;
+}
+.paper-pick {
+  display: none;
 }
 .paper-facts {
   display: flex;
@@ -115,25 +119,42 @@
     padding: 0;
     mask-image: none;
   }
-  .paper-list {
-    display: flex;
-    gap: 3px;
-    padding: 3px;
-    border-radius: 11px;
-    background: var(--panel);
-    box-shadow: inset 0 0 0 1px var(--edge);
-  }
-  .paper-list strong,
-  .paper-list a[href^="http"] {
+  .paper > aside > :is(strong, .paper-list) {
     display: none;
   }
-  .paper-list a {
-    flex: 1;
-    justify-content: center;
-    gap: 8px;
-    min-height: 42px;
-    border-radius: 8px;
-    font-weight: 560;
+  .paper-pick {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 15px;
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    font-size: 15.5px;
+  }
+  .paper-pick > svg {
+    flex: none;
+    color: var(--accent);
+  }
+  .paper-pick strong {
+    font-weight: 580;
+  }
+  .paper-pick > span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+  .docs-sheet .paper-list {
+    font-size: 16px;
+  }
+  .docs-sheet .paper-list a {
+    min-height: 48px;
+    padding-inline: 12px;
   }
 }
 @media (max-width: 700px) {
@@ -161,13 +182,21 @@
   }
   .docs-layout.paper table:has(th:nth-child(3)) td:nth-child(2) {
     margin-block: 5px;
-    color: var(--accent);
   }
-  .paper td:nth-child(2):not(:last-child)::before {
+  .paper td::before {
+    color: var(--quiet);
+  }
+  [data-page="privacy"] td:nth-child(2)::before {
     content: "Seen by: ";
   }
-  .paper :lang(ms) td:nth-child(2):not(:last-child)::before {
+  [data-page="privacy"]:lang(ms) td:nth-child(2)::before {
     content: "Dilihat oleh: ";
+  }
+  [data-page="data-rights"] td:nth-child(2)::before {
+    content: "Who answers: ";
+  }
+  [data-page="cookies"] td:nth-child(3)::before {
+    content: "Stays: ";
   }
   .in-short {
     padding: 17px 18px;
@@ -176,9 +205,6 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-  .paper-list a svg {
-    display: none;
   }
   .policy-actions .button {
     width: 100%;

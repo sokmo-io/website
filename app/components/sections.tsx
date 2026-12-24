@@ -494,7 +494,10 @@ const columns = [
     title: "Legal",
     links: [
       ["Privacy", "/privacy"],
+      ["Cookies", "/cookies"],
+      ["Your data rights", "/data-rights"],
       ["Terms", "/terms"],
+      ["Acceptable use", "/acceptable-use"],
       ["Security policy", "/security"],
       ["Licence", repo + "/blob/main/LICENSE"],
     ],

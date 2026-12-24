@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
+import { BottomSheet, openSheet } from "~/components/docs/dialog";
 import { components } from "~/components/docs/mdx";
 import { TableOfContents, useCurrentHeading } from "~/components/docs/toc";
 import { Header } from "~/components/header";
@@ -55,6 +56,24 @@ function Actions() {
   );
 }
 
+function Policies({ label }: { label: string }) {
+  return (
+    <nav className="paper-list" aria-label={label}>
+      {policies.map((one) => (
+        <NavLink key={one.path} to={one.path}>
+          <Icon name={one.icon} size={17} />
+          {one.title}
+        </NavLink>
+      ))}
+      <a href={repo + "/blob/main/LICENSE"}>
+        <Icon name="book" size={17} />
+        Licence
+        <Icon name="external" size={14} />
+      </a>
+    </nav>
+  );
+}
+
 const parts = { ...components, InShort, Actions };
 
 const day = (date: string, language: string) =>
@@ -65,28 +84,26 @@ export default function Policy() {
   const { title, description, updated, headings, Content, path, file } = page;
   const current = useCurrentHeading(headings);
   const ms = page === malay;
+  const menu = useRef<HTMLDialogElement>(null);
   return (
     <>
       <Header />
       <div className="docs-wide docs-layout paper">
         <aside>
-          <nav className="paper-list" aria-label="Policies">
-            <strong>Legal</strong>
-            {policies.map((one) => (
-              <NavLink key={one.path} to={one.path}>
-                <Icon name={one.icon} size={17} />
-                {one.name}
-              </NavLink>
-            ))}
-            <a href={repo + "/blob/main/LICENSE"}>
-              <Icon name="book" size={17} />
-              Licence
-              <Icon name="external" size={14} />
-            </a>
-          </nav>
+          <strong>Legal</strong>
+          <Policies label="Policies" />
+          <button type="button" className="paper-pick" aria-haspopup="dialog" onClick={() => openSheet(menu)}>
+            <Icon name={page.icon} size={18} />
+            <span className="sr-only">Open the list of policies. You are at: </span>
+            <strong>{ms ? "Privacy" : title}</strong>
+            <span aria-hidden="true">
+              {policies.length} pages
+              <Icon name="down" size={16} />
+            </span>
+          </button>
         </aside>
         <main id="main" lang={ms ? "ms" : undefined}>
-          <article key={path}>
+          <article key={path} data-page={path.split("/")[1]}>
             <header>
               <h1>{title}</h1>
               <p className="lede">{description}</p>
@@ -123,6 +140,9 @@ export default function Policy() {
           <TableOfContents headings={headings} current={current} label={ms ? "Di halaman ini" : "On this page"} />
         </div>
       </div>
+      <BottomSheet ref={menu} title="Legal">
+        <Policies label="Policies, compact" />
+      </BottomSheet>
       <Footer />
     </>
   );
