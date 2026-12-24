@@ -32,8 +32,7 @@ export default function GetStarted() {
             <Icon name="info" />
             <p>
               Sokmo is in development and isn’t ready for production. Today you run the panel from
-              source. A one-line installer and self-update come in v0.2. Laravel PHP and Nginx need
-              Sokmo agent 0.15.0, which is not published yet.
+              source. A one-line installer and self-update come in v0.2.
             </p>
           </aside>
         </section>
