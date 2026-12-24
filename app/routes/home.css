@@ -1234,8 +1234,23 @@
   line-height: 1.65;
   margin: 0 0 22px;
 }
-.faq details[open] .faq-answer {
-  animation: fade 160ms var(--ease);
+@supports selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition:
+        grid-template-rows 240ms var(--ease),
+        content-visibility 240ms allow-discrete;
+    }
+    .faq details[open]::details-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer {
+      overflow: hidden;
+      min-height: 0;
+    }
+  }
 }
 
 /* Closing call to action */

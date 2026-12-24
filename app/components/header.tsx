@@ -14,6 +14,8 @@ function MenuIcon() {
   );
 }
 
+const CLOSE_MS = 220;
+
 function Sheet({ label, children }: { label: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const location = useLocation();
@@ -25,6 +27,21 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
     desktop.addEventListener("change", close);
     return () => desktop.removeEventListener("change", close);
   }, [location]);
+
+  // The panel folds back up before the dialog closes.
+  function closeAnimated() {
+    const dialog = ref.current!;
+    if (!dialog.open || dialog.dataset.closing !== undefined) return;
+    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dialog.dataset.closing = "";
+    window.setTimeout(
+      () => {
+        delete dialog.dataset.closing;
+        dialog.close();
+      },
+      instant ? 0 : CLOSE_MS,
+    );
+  }
 
   return (
     <>
@@ -52,16 +69,20 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
       <dialog
         ref={ref}
         aria-label={label}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeAnimated();
+        }}
         onClick={(event) => {
-          if (event.target === event.currentTarget || (event.target as Element).closest("a"))
-            event.currentTarget.close();
+          if ((event.target as Element).closest("a")) event.currentTarget.close();
+          else if (event.target === event.currentTarget) closeAnimated();
         }}
       >
         <div className="sheet-body" tabIndex={-1} autoFocus>
           <div className="sheet-head">
             <div className="sheet-pad">
               <Brand />
-              <button type="button" className="sheet-close" aria-label="Close menu" onClick={() => ref.current!.close()}>
+              <button type="button" className="sheet-close" aria-label="Close menu" onClick={closeAnimated}>
                 <MenuIcon />
               </button>
             </div>
