@@ -1,0 +1,62 @@
+---
+title: Security
+description: How to report a weakness in private, which versions get fixes, and how to check that a download is ours.
+updated: 2026-12-25
+---
+
+<InShort>
+
+- Found a weakness? Send it in private on GitHub, not in a public issue.
+- Fixes go into the newest version, so keep Sokmo up to date.
+- Our releases and packages are signed. You can check the signature yourself.
+
+</InShort>
+
+## Report a weakness
+
+<Actions />
+
+Say what you found, how to see it, and which version you have: the commit of the panel, or the answer of `sokmo-agent version`.
+
+Never send a copy of a database or whole logs. The few lines that matter are enough, without personal data or keys.
+
+## What happens then
+
+1. We reply within a few days.
+2. We tell you how the repair goes. The report stays private until it is done.
+3. We publish the fix and an advisory, with your name if you like.
+
+Please test only on servers of your own, and give us time for the repair before you write about it. There is no bug bounty.
+
+## Versions that get fixes
+
+| Part | Gets fixes |
+| --- | --- |
+| Panel | The newest release |
+| Agent | The newest version on `apt.sokmo.io` |
+
+Your servers look for a new agent every day and install it by themselves. A fix is not brought back to older versions. [Every version, with those of PostgreSQL and PHP](https://github.com/sokmo-io/sokmo/blob/main/docs/supported-versions.md).
+
+## Check a download
+
+One key signs the packages on `apt.sokmo.io` and the list of checksums of each release. The installer has this key inside and refuses a download that it did not sign. This is its fingerprint:
+
+```text
+8597 670E 8529 2A56 A2DA FC9F 4B46 6E8D F9B5 96A7
+```
+
+To compare it yourself, take the key from the [Sokmo repository](https://github.com/sokmo-io/sokmo/blob/main/ops/provision/sokmo-archive-keyring.asc) and run:
+
+```shell
+gpg --show-keys --with-fingerprint sokmo-archive-keyring.asc
+```
+
+The steps for a whole release are in the [security policy](https://github.com/sokmo-io/sokmo/blob/main/SECURITY.md#panel-release-signatures).
+
+## How Sokmo protects a server
+
+Each site runs as its own Linux user, SSH takes keys only, and the panel shows for each server what is safe and what is not. More on this is on the [home page](/#security) and in the guides.
+
+## For scanners
+
+The same contact is in [security.txt](/.well-known/security.txt).

@@ -43,6 +43,8 @@
 | `app/routes/docs.tsx`, `article.tsx`, `docs-index.tsx` | The documentation layout, a guide page and the guide index |
 | `app/docs/content/*.mdx` | The guides, one MDX file each |
 | `app/docs/search.ts`, `scripts/docs.mjs` | The search, and what the build reads from the guides for it (`npm test`) |
+| `app/policies/*.mdx` | Privacy (English and Malay), terms and security. Change `updated` with the text |
+| `app/changelog.json` | The entries of `/changelog`, newest first. The RSS feed is made from it |
 | `app/snippets/*.mdx` | Code samples used on designed pages, highlighted at build time |
 | `app/components/` | Header, footer, sections, diagrams and the interactive examples |
 | `app/seo.ts` | Titles, descriptions, canonical URLs, Open Graph, Twitter cards and JSON-LD |

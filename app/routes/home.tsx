@@ -152,7 +152,7 @@ export default function Home() {
               <a className="text-link" href={roadmap}>
                 View roadmap
               </a>
-              <a className="text-link" href={repo + "/blob/main/CHANGELOG.md"}>
+              <a className="text-link" href="/changelog/">
                 Read changelog
               </a>
             </div>
