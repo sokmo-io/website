@@ -254,8 +254,8 @@ html:has(dialog[open]) {
 body:has(dialog[open]) {
   overflow: clip;
 }
-/* Mobile menu: the bar stays put, its menu button turns into an X, and the menu
-   covers the page at once. Only its content fades in, so nothing lies on the page's text. */
+/* Mobile menu: the bar stays put, its menu button turns into an X, and the panel
+   unfolds downward from under the bar; closing folds it back up. */
 dialog {
   position: fixed;
   inset: var(--menu-top, 0px) 0 0 0;
@@ -277,9 +277,6 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-dialog[open] :is(.sheet-content, .sheet-actions) {
-  animation: fade 160ms var(--ease);
 }
 .sheet-body:focus {
   outline: none;
@@ -311,6 +308,18 @@ dialog[open] :is(.sheet-content, .sheet-actions) {
   overscroll-behavior: contain;
   background: var(--bg);
   padding-bottom: max(20px, env(safe-area-inset-bottom));
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 340ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@starting-style {
+  dialog[open] .sheet-panel {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+dialog[data-closing] .sheet-panel {
+  clip-path: inset(0 0 100% 0);
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 /* Menu icon: two bars that rotate into an X. */
 .menu-icon {
@@ -326,7 +335,7 @@ dialog[open] :is(.sheet-content, .sheet-actions) {
   height: 1.6px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform 160ms var(--ease);
+  transition: transform 280ms var(--ease);
 }
 .menu-icon i:first-child {
   top: 0;
@@ -344,6 +353,10 @@ dialog[open] .menu-icon i:last-child {
   dialog[open] .menu-icon i {
     transform: none;
   }
+}
+dialog[data-closing] .menu-icon i {
+  transform: none !important;
+  transition-duration: 200ms;
 }
 .sheet-content {
   flex: 1;
@@ -379,6 +392,38 @@ dialog[open] .menu-icon i:last-child {
 }
 .menu-row:active {
   background: var(--panel);
+}
+/* Rows settle in one after another as the sheet opens (transform and opacity only). */
+dialog[open] .menu-row,
+dialog[open] .sheet-content > nav > * {
+  transition:
+    opacity 220ms var(--ease),
+    transform 220ms var(--ease);
+}
+@starting-style {
+  dialog[open] .menu-row,
+  dialog[open] .sheet-content > nav > * {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+dialog[data-closing] .menu-row,
+dialog[data-closing] .sheet-content > nav > * {
+  opacity: 0;
+  transition-duration: 120ms;
+  transition-delay: 0ms;
+}
+.menu-group:nth-child(2) .menu-row {
+  transition-delay: 90ms;
+}
+.menu-group .menu-row:nth-of-type(2) {
+  transition-delay: 25ms;
+}
+.menu-group .menu-row:nth-of-type(3) {
+  transition-delay: 50ms;
+}
+.menu-group .menu-row:nth-of-type(4) {
+  transition-delay: 75ms;
 }
 .sheet-body nav a:focus-visible {
   outline-offset: -2px;
@@ -463,14 +508,15 @@ dialog[open] .menu-icon i:last-child {
 .footer-brand .brand {
   color: var(--ink);
 }
-@keyframes fade {
+@keyframes enter {
   from {
     opacity: 0;
+    transform: translateY(10px);
   }
 }
 .site [role="tabpanel"]:not([inert]),
 .result span {
-  animation: fade 160ms var(--ease);
+  animation: enter 0.28s var(--ease);
 }
 @media (max-width: 900px) {
   :root {

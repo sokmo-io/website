@@ -166,11 +166,11 @@ export default function Home() {
               one-line installer and one-click updates.
             </p>
             <h3>
-              v0.3 <span>Any repository, more control</span>
+              v0.3 <span>Move your app in</span>
             </h3>
             <p>
-              Code from any Git provider, builds on your own server, MySQL and MariaDB beside PostgreSQL and more
-              settings for each site.
+              MySQL and MariaDB beside PostgreSQL, uploads in the backups, code from any Git address, builds on
+              your own server and help to bring an existing app in.
             </p>
           </div>
         </section>
