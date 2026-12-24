@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router";
 import { Brand, Github, Icon } from "./icons";
 import { repo, roadmap } from "~/seo";
@@ -91,7 +90,7 @@ export function Steps() {
       </h2>
       <ol className="steps">
         {steps.map((step, i) => (
-          <li key={step.title} className="reveal">
+          <li key={step.title}>
             <span className="step-number mono">0{i + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
@@ -222,7 +221,7 @@ export function Features() {
         Everything a Laravel app needs in production. <span>Without a single Dockerfile.</span>
       </h2>
       <div className="cells">
-        <article className="cell wide reveal">
+        <article className="cell wide">
           <h3>
             <strong>Servers set up the same way every time.</strong> Repeatable steps you can read in
             the repository and retry from the one that failed.
@@ -233,7 +232,7 @@ export function Features() {
             ))}
           </ul>
         </article>
-        <article className="cell reveal">
+        <article className="cell">
           <h3>
             <strong>Metrics on every server.</strong> CPU, memory and disk, with an alert before a disk
             fills up.
@@ -243,7 +242,7 @@ export function Features() {
             <Spark />
           </figure>
         </article>
-        <article className="cell reveal">
+        <article className="cell">
           <h3>
             <strong>Sokmo reads your repository.</strong> It sees the framework, its version and what
             the app needs, so you have less to fill in.
@@ -261,7 +260,7 @@ export function Features() {
             </ul>
           </figure>
         </article>
-        <article className="cell wide reveal">
+        <article className="cell wide">
           <h3>
             <strong>Backups that are tested.</strong> Encrypted copies of your databases go to your own
             S3-compatible bucket. Every week Sokmo restores the newest one to prove that it works.
@@ -271,7 +270,7 @@ export function Features() {
             <Backups />
           </figure>
         </article>
-        <article className="cell reveal">
+        <article className="cell">
           <h3>
             <strong>PHP for each site.</strong> Pick a version, and set memory, processes and upload
             size. Sokmo tries a change beside the running site first.
@@ -281,7 +280,7 @@ export function Features() {
             <PhpVersions />
           </figure>
         </article>
-        <article className="cell reveal">
+        <article className="cell">
           <h3>
             <strong>The Diary.</strong> A plain-language record of every change, made by a person, an
             agent or Sokmo itself.
@@ -301,7 +300,7 @@ export function Features() {
             </ul>
           </figure>
         </article>
-        <article className="cell reveal">
+        <article className="cell">
           <h3>
             <strong>Alerts where your team already is.</strong> Deploys, rollbacks and full disks, sent
             to the channels you choose.
@@ -314,7 +313,7 @@ export function Features() {
             <li>Webhooks</li>
           </ul>
         </article>
-        <article className="cell wide reveal">
+        <article className="cell wide">
           <h3>
             <strong>Status pages for your visitors.</strong> Show uptime and incidents on your own
             domain, with your own logo and colour.
@@ -324,7 +323,7 @@ export function Features() {
             <Uptime />
           </figure>
         </article>
-        <article className="cell reveal">
+        <article className="cell">
           <h3>
             <strong>Built for a phone too.</strong> Deploy, roll back or restart from anywhere, in light,
             dark, dim or black.
@@ -371,7 +370,7 @@ export function Guards() {
   return (
     <ul className="guards">
       {guards.map(([title, text]) => (
-        <li key={title} className="reveal">
+        <li key={title}>
           <Icon name="check" size={17} />
           <div>
             <strong>{title}</strong>
@@ -528,21 +527,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
-
-export function useSectionMotion() {
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add("enter");
-        observer.unobserve(target);
-      }
-    });
-    document.querySelectorAll(".split, .isolation .wrap, .deploy, .reveal").forEach((section) => {
-      if (section.getBoundingClientRect().top >= innerHeight) observer.observe(section);
-    });
-    return () => observer.disconnect();
-  }, []);
 }

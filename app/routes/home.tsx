@@ -4,7 +4,7 @@ import { desktopSize, Hero, phoneSize, screenshotSet } from "~/components/hero";
 import { Pipeline } from "~/components/pipeline";
 import { Isolation, Servers } from "~/components/diagrams";
 import { Site, Transcript } from "~/components/examples";
-import { useSectionMotion, Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
+import { Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
 import { organization, pageMeta, repo, roadmap, site } from "~/seo";
 import "./home.css";
 
@@ -64,7 +64,6 @@ export function meta() {
 }
 
 export default function Home() {
-  useSectionMotion();
   return (
     <>
       <Announcement />

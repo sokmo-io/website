@@ -4,7 +4,7 @@ import { Code } from "~/components/code";
 import RunPanel from "~/snippets/run-panel.mdx";
 import Push from "~/snippets/push.mdx";
 import { Icon } from "~/components/icons";
-import { Footer, useSectionMotion } from "~/components/sections";
+import { Footer } from "~/components/sections";
 import { breadcrumbs, pageMeta, repo } from "~/seo";
 import "./home.css";
 
@@ -21,7 +21,6 @@ export function meta() {
 }
 
 export default function GetStarted() {
-  useSectionMotion();
   return (
     <>
       <Header />
@@ -40,7 +39,7 @@ export default function GetStarted() {
         </section>
 
         <ol className="wrap start-steps">
-          <li className="reveal">
+          <li>
             <div className="start-copy">
               <span className="step-number mono">01</span>
               <h2>Check what you need</h2>
@@ -65,7 +64,7 @@ export default function GetStarted() {
             </ul>
           </li>
 
-          <li className="reveal">
+          <li>
             <div className="start-copy">
               <span className="step-number mono">02</span>
               <h2>Run the panel</h2>
@@ -81,7 +80,7 @@ export default function GetStarted() {
             <RunPanel components={{ pre: Code }} />
           </li>
 
-          <li className="reveal">
+          <li>
             <div className="start-copy">
               <span className="step-number mono">03</span>
               <h2>Connect a server</h2>
@@ -103,7 +102,7 @@ export default function GetStarted() {
             </aside>
           </li>
 
-          <li className="reveal">
+          <li>
             <div className="start-copy">
               <span className="step-number mono">04</span>
               <h2>Create a site</h2>
@@ -141,7 +140,7 @@ export default function GetStarted() {
             </div>
           </li>
 
-          <li className="reveal">
+          <li>
             <div className="start-copy">
               <span className="step-number mono">05</span>
               <h2>Push</h2>

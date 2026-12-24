@@ -153,9 +153,6 @@
 .pipeline ol {
   display: flex;
   padding: 60px 4% 40px;
-  /* One node, its margin and one line. Avoid estimates for text-heavy sections. */
-  content-visibility: auto;
-  contain-intrinsic-size: none auto calc(56px + 1lh);
 }
 .pipeline li {
   flex: 1;
