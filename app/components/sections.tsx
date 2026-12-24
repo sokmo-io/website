@@ -478,7 +478,7 @@ const columns = [
       ["Get started", "/get-started"],
       ["Documentation", "/docs"],
       ["Agents and MCP", "/docs/agents-and-mcp"],
-      ["Changelog", repo + "/blob/main/CHANGELOG.md"],
+      ["Changelog", "/changelog"],
     ],
   },
   {
@@ -487,7 +487,16 @@ const columns = [
       ["GitHub", repo],
       ["Roadmap", roadmap],
       ["Discussions", repo + "/discussions"],
-      ["Security policy", repo + "/blob/main/SECURITY.md"],
+      ["Report a problem", repo + "/issues"],
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      ["Privacy", "/privacy"],
+      ["Terms", "/terms"],
+      ["Security policy", "/security"],
+      ["Licence", repo + "/blob/main/LICENSE"],
     ],
   },
 ] as const;

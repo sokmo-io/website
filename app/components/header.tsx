@@ -121,7 +121,7 @@ function MenuGroups({ current }: { current: string }) {
         ["/get-started", "Get started"],
         ["/docs", "Documentation"],
         [roadmap, "Roadmap"],
-        [repo + "/blob/main/CHANGELOG.md", "Changelog"],
+        ["/changelog", "Changelog"],
       ],
     ],
   ];
@@ -202,7 +202,7 @@ export function Header() {
         </a>
       ))}
       <Link to="/docs">Docs</Link>
-      <a href={roadmap}>Roadmap</a>
+      <NavLink to="/changelog">Changelog</NavLink>
     </nav>
   );
 

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { copyFileSync, globSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { feed } from "./feed.mjs";
 import { guides, llms, markdown } from "./docs.mjs";
 
 const root = "build/client";
@@ -15,6 +16,19 @@ for (const guide of guides()) {
   writeFileSync(join(root, "docs", guide.slug + ".md"), markdown(guide));
 }
 writeFileSync(join(root, "llms.txt"), llms());
+// Where to report a weakness, for scanners (RFC 9116). It must name an end date less than a year away.
+const expires = new Date(Date.now() + 330 * 86_400_000).toISOString().slice(0, 10) + "T00:00:00Z";
+mkdirSync(join(root, ".well-known"), { recursive: true });
+writeFileSync(
+  join(root, ".well-known/security.txt"),
+  `Contact: https://github.com/sokmo-io/sokmo/security/advisories/new
+Expires: ${expires}
+Preferred-Languages: en, ms
+Canonical: https://sokmo.io/.well-known/security.txt
+Policy: https://sokmo.io/security/
+`,
+);
+writeFileSync(join(root, "changelog.xml"), feed(JSON.parse(readFileSync("app/changelog.json", "utf8"))));
 const urls = [];
 const scripts = new Set();
 for (const file of globSync("**/*.html", { cwd: root }).sort()) {

@@ -681,7 +681,7 @@ body:has(dialog[open]) {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
+  grid-template-columns: 1.5fr repeat(4, 1fr);
   gap: 40px;
 }
 .footer-brand p {
@@ -771,9 +771,9 @@ body:has(dialog[open]) {
   }
 }
 
-/* Phones wide enough for three link columns keep Project beside the others. */
-@media (min-width: 380px) and (max-width: 900px) {
+/* Tablets have room for the four link columns beside each other. */
+@media (min-width: 620px) and (max-width: 900px) {
   .footer-top {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

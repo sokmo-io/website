@@ -1,0 +1,102 @@
+[
+  {
+    "id": "agent-0-15-0",
+    "date": "2026-12-25",
+    "part": "Agent",
+    "version": "0.15.0",
+    "title": "PHP sites, Nginx and MySQL",
+    "text": "The largest version of the agent so far. Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["New", "Laravel PHP sites, each with its own PHP version, extensions and limits."],
+      ["New", "Nginx beside Caddy, MySQL 9.7 and 8.4 beside PostgreSQL 15 to 19."],
+      ["New", "A backup is restored beside the live database, counted table by table, and only then used."],
+      ["New", "Database logins for people and tools, each with rights of its own."],
+      ["Better", "After a crash, the web server and the database start again by themselves."],
+      ["Better", "One address can have at most 10 open sign-ins over SSH, so a machine that guesses passwords can’t keep Sokmo out."],
+      ["Fixed", "When the memory is full, PostgreSQL 18 is back in about a second. Before, it could stay down."]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.15.0"
+  },
+  {
+    "id": "panel-24-december",
+    "date": "2026-12-24",
+    "part": "Panel",
+    "title": "See where a site stops, and use MySQL",
+    "changes": [
+      ["New", "“Where it stops” shows whether a site that is down fails at the web server, the app or the database.", 470],
+      ["New", "What changed just before a site went down: deploys, settings and updates.", 460],
+      ["New", "MySQL for a server and for a site.", 496],
+      ["New", "An app server and a database server in one step, also with two servers that you have already.", 509],
+      ["New", "A Security page that says how safe each server is, and what to do.", 513],
+      ["Better", "You choose the name of the Linux user and of the database before a site is made.", 661],
+      ["Better", "Nginx is the suggested web server for a new server.", 681],
+      ["Fixed", "The result of a deploy or a backup is kept when the panel restarts in the middle.", 663]
+    ]
+  },
+  {
+    "id": "panel-23-december",
+    "date": "2026-12-23",
+    "part": "Panel",
+    "title": "Laravel in PHP",
+    "text": "Sites in PHP stand beside those in Rust and Go, with a page that shows what their settings mean for the memory of the server.",
+    "image": {
+      "name": "php",
+      "alt": "The PHP page of a site: version 8.5, and a bar that shows how much of the server’s memory the site can use.",
+      "size": [1964, 940],
+      "phone": [1170, 1410]
+    },
+    "changes": [
+      ["New", "Create, deploy and run Laravel PHP sites.", 310],
+      ["New", "Values and extensions for each site, with the effect on the server.", 386],
+      ["New", "Choose Caddy or Nginx for a server.", 349],
+      ["New", "PostgreSQL 15 to 19.", 372],
+      ["New", "Each week, Sokmo restores a backup of each site to see that it works.", 309],
+      ["New", "The logs of a server, not only those of its sites.", 400],
+      ["Better", "Removing a server takes two steps and says what goes with it.", 313]
+    ]
+  },
+  {
+    "id": "panel-22-december",
+    "date": "2026-12-22",
+    "part": "Panel",
+    "title": "Backups, alerts and status pages",
+    "image": {
+      "name": "status",
+      "alt": "A new status page: its name, and the sites that visitors will see on it.",
+      "size": [2048, 1320],
+      "phone": [1170, 1980]
+    },
+    "changes": [
+      ["New", "Backups on a schedule, encrypted, in your own storage.", 239],
+      ["New", "Restore a backup beside the live database.", 303],
+      ["New", "Public status pages, also on your own domain.", 183],
+      ["New", "Alerts when a server stops answering, or runs out of CPU, memory or disk.", 160],
+      ["New", "Create a server at DigitalOcean from the panel.", 189],
+      ["New", "Follow the log of a site live.", 301],
+      ["New", "Invite people to a team, each with a role.", 166]
+    ]
+  },
+  {
+    "id": "agent-0-12-0",
+    "date": "2026-12-22",
+    "part": "Agent",
+    "version": "0.12.0",
+    "title": "Encrypted backups",
+    "changes": [
+      ["New", "A database is encrypted on the server and sent to storage in parts. Nothing is written to the disk, and the server gets no storage key."],
+      ["New", "Long work goes on when the connection to the panel breaks."],
+      ["New", "PHP 8.3 to 8.6 can be installed and removed beside each other."]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.12.0"
+  },
+  {
+    "id": "agent-first",
+    "date": "2026-12-21",
+    "part": "Agent",
+    "version": "0.4.0 to 0.9.0",
+    "title": "The first versions of the agent",
+    "text": "The agent does the work on a server, so that the panel no longer needs root over SSH.",
+    "changes": [],
+    "link": "https://github.com/sokmo-io/sokmo/blob/main/CHANGELOG.md#sokmo-agent"
+  }
+]

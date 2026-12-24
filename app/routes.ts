@@ -7,5 +7,10 @@ export default [
     index("routes/docs-index.tsx"),
     route(":slug", "routes/article.tsx"),
   ]),
+  route("changelog", "routes/changelog.tsx"),
+  route("privacy", "routes/policy.tsx", { id: "privacy" }),
+  route("privacy/ms", "routes/policy.tsx", { id: "privacy-ms" }),
+  route("terms", "routes/policy.tsx", { id: "terms" }),
+  route("security", "routes/policy.tsx", { id: "security" }),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
