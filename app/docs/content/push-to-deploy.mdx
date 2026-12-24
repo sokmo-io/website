@@ -58,6 +58,8 @@ env:
 
 If a PHP app uses private Composer packages, add a repository secret named `COMPOSER_AUTH` on GitHub.
 
+The files are for an app that builds its frontend with npm and has a `package-lock.json`. Without a frontend, delete the steps `actions/setup-node` and **Build frontend**, or the build stops at `npm ci`. For Rust and Go, also delete the two lines about the Vite manifest in **Check the build**. When Sokmo fills in the file for you, it does this by itself.
+
 ## Push
 
 ```shell

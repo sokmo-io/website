@@ -51,10 +51,16 @@ After `db:seed`, use the demo sign-in from the [README](https://github.com/sokmo
 npm run dev
 ```
 
-This starts the web server, three queue workers and Vite together. Open [localhost:8000](http://localhost:8000).
+This starts the web server, three queue workers and Vite together. Open [localhost:8000](http://localhost:8000) and sign in. After `sokmo:install`, Sokmo first asks you for [a passkey or an authenticator app](/docs/teams-and-sign-in#turn-on-two-factor-sign-in).
 
 <Callout>
 
 A local panel can’t connect real servers. The server needs to reach the panel over HTTPS, so `APP_URL` must be a public `https://` address.
 
 </Callout>
+
+With such an address and real servers, start the scheduler too, in a second terminal. It checks your sites and starts backups. Leave it off with the demo data: those sites don’t exist, so the checks could show them as down.
+
+```shell
+cargo run -- schedule:work
+```

@@ -405,7 +405,7 @@ const faqs = [
   ],
   [
     "What happens if the panel goes offline?",
-    "Your sites keep running: they are services on your own servers. Deploys and monitoring resume when the panel is back.",
+    "Your sites keep running: they are services on your own servers. New deploys and monitoring go on when the panel is back. A deploy that was cut off is marked as failed, and you start it again.",
   ],
   [
     "Is it safe to let a coding agent deploy?",
