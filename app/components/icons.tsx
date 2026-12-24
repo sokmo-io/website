@@ -52,10 +52,22 @@ const paths = {
   arrow: "M5 12h14m-6-6 6 6-6 6",
   plus: "M12 5v14M5 12h14",
   bucket: "M20 5a8 2.5 0 1 1-16 0 8 2.5 0 1 1 16 0M4 5l2 14q6 3 12 0l2-14",
+  search: "M18 11a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 5 5",
+  hash: "M4 9h16M4 15h16M10 3 8 21M16 3l-2 18",
+  list: "M4 6h16M4 12h16M4 18h10",
+  down: "m6 9 6 6 6-6",
+  up: "M12 19V5m-6 6 6-6 6 6",
+  grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  flag: "M5 22V4m0 0q4-2 7 0t7 0v10q-4 2-7 0t-7 0",
+  file: "M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5",
+  help: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.2 9.2a2.9 2.9 0 1 1 4.2 2.6q-1.4.7-1.4 2.2M12 17.2v.1",
+  edit: "M4 20l1-5L16 4l4 4L9 19zM13 7l4 4",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3",
 };
 
-export function Icon({ name, size = 19 }: { name: keyof typeof paths; size?: number }) {
+export type IconName = keyof typeof paths;
+
+export function Icon({ name, size = 19 }: { name: IconName; size?: number }) {
   return (
     <svg
       aria-hidden="true"

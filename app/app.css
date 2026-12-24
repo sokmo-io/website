@@ -233,7 +233,7 @@ nav a,
   text-underline-offset: 4px;
 }
 .sheet-trigger,
-dialog button,
+.menu button,
 .code button {
   width: 44px;
   height: 44px;
@@ -256,7 +256,7 @@ body:has(dialog[open]) {
 }
 /* Mobile menu: the bar stays put, its menu button turns into an X, and the panel
    unfolds downward from under the bar; closing folds it back up. */
-dialog {
+.menu {
   position: fixed;
   inset: var(--menu-top, 0px) 0 0 0;
   width: 100%;
@@ -270,7 +270,7 @@ dialog {
   color: var(--ink);
   overflow: hidden;
 }
-dialog::backdrop {
+.menu::backdrop {
   background: transparent;
 }
 .sheet-body {
@@ -312,11 +312,11 @@ dialog::backdrop {
   transition: clip-path 340ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 @starting-style {
-  dialog[open] .sheet-panel {
+  .menu[open] .sheet-panel {
     clip-path: inset(0 0 100% 0);
   }
 }
-dialog[data-closing] .sheet-panel {
+.menu[data-closing] .sheet-panel {
   clip-path: inset(0 0 100% 0);
   transition-duration: 220ms;
   transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
@@ -343,18 +343,18 @@ dialog[data-closing] .sheet-panel {
 .menu-icon i:last-child {
   bottom: 0;
 }
-dialog[open] .menu-icon i:first-child {
+.menu[open] .menu-icon i:first-child {
   transform: translateY(5.2px) rotate(45deg);
 }
-dialog[open] .menu-icon i:last-child {
+.menu[open] .menu-icon i:last-child {
   transform: translateY(-5.2px) rotate(-45deg);
 }
 @starting-style {
-  dialog[open] .menu-icon i {
+  .menu[open] .menu-icon i {
     transform: none;
   }
 }
-dialog[data-closing] .menu-icon i {
+.menu[data-closing] .menu-icon i {
   transform: none !important;
   transition-duration: 200ms;
 }
@@ -394,21 +394,21 @@ dialog[data-closing] .menu-icon i {
   background: var(--panel);
 }
 /* Rows settle in one after another as the sheet opens (transform and opacity only). */
-dialog[open] .menu-row,
-dialog[open] .sheet-content > nav > * {
+.menu[open] .menu-row,
+.menu[open] .sheet-content > nav > * {
   transition:
     opacity 220ms var(--ease),
     transform 220ms var(--ease);
 }
 @starting-style {
-  dialog[open] .menu-row,
-  dialog[open] .sheet-content > nav > * {
+  .menu[open] .menu-row,
+  .menu[open] .sheet-content > nav > * {
     opacity: 0;
     transform: translateY(-8px);
   }
 }
-dialog[data-closing] .menu-row,
-dialog[data-closing] .sheet-content > nav > * {
+.menu[data-closing] .menu-row,
+.menu[data-closing] .sheet-content > nav > * {
   opacity: 0;
   transition-duration: 120ms;
   transition-delay: 0ms;
@@ -504,6 +504,42 @@ dialog[data-closing] .sheet-content > nav > * {
   border: 1px solid var(--line);
   font-size: 14px;
   border-radius: 6px;
+}
+/* With a bar that says what the code is. */
+.code-named {
+  border-radius: 12px;
+  overflow: clip;
+}
+.code-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 540;
+}
+.code-named pre {
+  margin-right: 0;
+  padding: 15px 18px;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.code-named button {
+  top: 0;
+  right: 2px;
+  height: 42px;
+}
+.code-named::after {
+  inset: 43px 1px 1px auto;
+}
+.code-named [role="status"]:not(:empty) {
+  top: 7px;
+  right: 46px;
+  padding: 3px 9px;
+  font-size: 12.5px;
 }
 .footer-brand .brand {
   color: var(--ink);

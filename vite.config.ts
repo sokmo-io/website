@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { globSync, readFileSync } from "node:fs";
-import type { Root } from "hast";
+import type { Element, Root } from "hast";
 import mdx from "@mdx-js/rollup";
 import rehypeShiki from "@shikijs/rehype";
 import { reactRouter } from "@react-router/dev/vite";
@@ -13,6 +13,7 @@ import gfm from "remark-gfm";
 import mdxFrontmatter from "remark-mdx-frontmatter";
 import { define } from "unist-util-mdx-define";
 import { defineConfig } from "vite";
+import { docs } from "./scripts/docs.mjs";
 
 const images = createHash("sha256");
 for (const file of globSync("public/images/**/*.*").sort()) images.update(file).update(readFileSync(file));
@@ -29,6 +30,14 @@ export default defineConfig({
           {
             themes: { light: "github-light-default", dark: "github-dark-default" },
             defaultColor: false,
+            // The guides show the language over the code.
+            transformers: [
+              {
+                pre(this: { options: { lang: string } }, node: Element) {
+                  node.properties["data-language"] = this.options.lang;
+                },
+              },
+            ],
           },
         ],
         rehypeSlug,
@@ -43,6 +52,7 @@ export default defineConfig({
         },
       ],
     }),
+    docs(),
     tailwindcss(),
     reactRouter(),
   ],

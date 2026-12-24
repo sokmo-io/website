@@ -15,8 +15,8 @@ export default function NotFound() {
     <>
       <Header />
       <main id="main" className="wrap min-h-[60vh] py-32">
-        <h1>Page not found</h1>
-        <p className="lede">This page doesn’t exist or has moved.</p>
+        <h1 className="text-4xl font-semibold tracking-tight">Page not found</h1>
+        <p className="mt-4 text-lg text-(--muted)">This page doesn’t exist or has moved.</p>
         <div className="flex gap-6 flex-wrap mt-8">
           <Link className="button primary" to="/">
             Go to the home page

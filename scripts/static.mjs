@@ -1,11 +1,20 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, globSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { guides, llms, markdown } from "./docs.mjs";
 
 const root = "build/client";
 // Cloudflare Pages serves 404.html with a 404 status for unknown paths.
 copyFileSync(join(root, "404/index.html"), join(root, "404.html"));
 rmSync(join(root, "404"), { recursive: true });
+// Each guide as Markdown beside its page, and the list of them for AI agents.
+for (const guide of guides()) {
+  const html = readFileSync(join(root, "docs", guide.slug, "index.html"), "utf8");
+  for (const { id } of guide.sections)
+    if (id && !html.includes(`id="${id}"`)) throw new Error(`The search leads to a missing heading: ${guide.slug}#${id}`);
+  writeFileSync(join(root, "docs", guide.slug + ".md"), markdown(guide));
+}
+writeFileSync(join(root, "llms.txt"), llms());
 const urls = [];
 const scripts = new Set();
 for (const file of globSync("**/*.html", { cwd: root }).sort()) {

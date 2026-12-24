@@ -17,6 +17,14 @@
         "style": "selfclose"
       }
     ],
+    "prefer-native-element": [
+      "error",
+      {
+        "exclude": [
+          "listbox"
+        ]
+      }
+    ],
     "valid-id": [
       "error",
       {
