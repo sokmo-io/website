@@ -514,7 +514,6 @@ dialog[data-closing] .sheet-content > nav > * {
     transform: translateY(10px);
   }
 }
-.enter,
 .site [role="tabpanel"]:not([inert]),
 .result span {
   animation: enter 0.28s var(--ease);
