@@ -170,7 +170,7 @@ export default function Home() {
               v0.3 <span>Any repository, more control</span>
             </h3>
             <p>
-              Code from any Git provider, builds on your own server, MariaDB beside PostgreSQL and more
+              Code from any Git provider, builds on your own server, MySQL and MariaDB beside PostgreSQL and more
               settings for each site.
             </p>
           </div>
