@@ -11,7 +11,8 @@ After Sokmo switches to a new release, the panel opens your site’s health path
 
 - It tries every 2 seconds for up to 30 seconds.
 - It needs three answers in a row with HTTP 200.
-- A redirect doesn’t count, and neither does a sign-in page.
+- A redirect doesn’t count, so a page that sends visitors to the sign-in page fails.
+- A page that shows a sign-in form with HTTP 200 passes, so use a path like `/up`.
 
 You can try a good and a broken release in the [deploy simulator](/#deploy).
 

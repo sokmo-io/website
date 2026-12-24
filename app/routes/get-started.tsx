@@ -69,9 +69,9 @@ export default function GetStarted() {
               <span className="step-number mono">02</span>
               <h2>Run the panel</h2>
               <p>
-                Set <code>DATABASE_URL</code> in <code>.env</code> to your PostgreSQL database, then
-                start the server, the queue worker and Vite together. Open{" "}
-                <code>http://localhost:8000</code> and create the owner account.
+                Set <code>DATABASE_URL</code> in <code>.env</code> to your PostgreSQL database. Make your
+                account with <code>sokmo:install</code>: it asks for your name, email, team and password. Then
+                open <code>http://localhost:8000</code> and sign in.
               </p>
               <Link className="text-link" to="/docs/run-locally">
                 Run Sokmo locally <Icon name="arrow" size={16} />
@@ -88,6 +88,10 @@ export default function GetStarted() {
                 Open <strong>Servers</strong>, choose <strong>Add a server</strong> and pick a role.
                 Run the one-time command Sokmo gives you on the server. Setup checks the machine,
                 switches SSH to keys only and installs PostgreSQL, Caddy or Nginx, and the signed agent.
+              </p>
+              <p>
+                The server has to reach your panel, so <code>APP_URL</code> must be a public{" "}
+                <code>https://</code> address. Without one, look around with the demo data first.
               </p>
               <Link className="text-link" to="/docs/connect-server">
                 Connect a server <Icon name="arrow" size={16} />
