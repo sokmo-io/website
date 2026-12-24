@@ -389,7 +389,7 @@ const faqs = [
   ],
   [
     "Which apps can I deploy?",
-    "Laravel PHP, with PHP 8.3 to 8.6, Laravel for Rust and Laravel for Go. PHP sites need Sokmo agent 0.15.0, which is not published yet. Other web apps are planned after v0.2.",
+    "Laravel PHP, with PHP 8.3 to 8.6, Laravel for Rust and Laravel for Go. Other web apps are planned after v0.2.",
   ],
   [
     "Which servers can I use?",

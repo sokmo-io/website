@@ -28,14 +28,22 @@ Keep one root shell open, and know how to open your provider’s console, until 
 
 1. Open **Servers** and choose **Add a server**.
 2. Keep **Connect a machine**.
-3. Pick a [server role](/docs/server-roles). For a first server, use **App + database**.
-4. Pick the **Web server**, Caddy or Nginx. Caddy is suggested. Nginx needs agent 0.15.0, which is not published yet.
+3. Keep **One server for everything**. For the other choices, see [server roles](/docs/server-roles).
 
 <Screenshot
-  name="server-choices"
-  alt="The form for a new server. The three server roles are marked 3, and the web servers Caddy and Nginx are marked 4."
-  size={[1492, 602]}
-  phone={[700, 960]}
+  name="server-plan"
+  alt="Two cards, marked 3: One server for everything, which is suggested, and App and database on two servers."
+  size={[1720, 314]}
+  phone={[700, 394]}
+/>
+
+4. Pick the **Web server**, Nginx or Caddy. Nginx is suggested.
+
+<Screenshot
+  name="server-web"
+  alt="The choice of a web server is marked 4: Nginx, which is suggested, or Caddy."
+  size={[1444, 284]}
+  phone={[700, 428]}
 />
 
 5. Check the **Database** version. PostgreSQL 18 is the default.
