@@ -1377,7 +1377,7 @@
   font-size: 14px;
 }
 .next {
-  padding-block: clamp(64px, 8vw, 96px) 0;
+  padding-block: clamp(64px, 8vw, 96px);
 }
 .home .next h2 {
   font-size: 22px;
@@ -1394,6 +1394,7 @@
 }
 .next-links a {
   display: grid;
+  align-content: start;
   gap: 6px;
   padding: 24px;
   background: var(--bg);
