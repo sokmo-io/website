@@ -23,6 +23,7 @@
 }
 .docs-name {
   display: inline-flex;
+  flex: none;
   align-items: center;
   height: 24px;
   padding-inline: 9px;
@@ -1253,5 +1254,13 @@
   .docs-bar-section,
   .docs-bar-section + svg {
     display: none;
+  }
+}
+@media (max-width: 379px) {
+  .docs-github {
+    display: none;
+  }
+  .docs-top .theme-switch {
+    margin-right: -11px;
   }
 }

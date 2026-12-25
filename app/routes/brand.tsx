@@ -7,6 +7,7 @@ import { Icon, type IconName } from "~/components/icons";
 import { Footer } from "~/components/sections";
 import { image } from "~/images";
 import { breadcrumbs, pageMeta, repo } from "~/seo";
+import { themes } from "~/theme";
 import "./brand.css";
 
 const title = "Brand · Sokmo";
@@ -71,10 +72,18 @@ function CopyValue({ value, last, copy }: { value: string; last: Last; copy: Cop
 /** The real file for the light or dark theme of the reader. */
 function Themed({ file, size, alt = "" }: { file: "logo" | "mark"; size: [number, number]; alt?: string }) {
   return (
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcSet={`/brand/sokmo-${file}-on-light.svg`} />
-      <img src={`/brand/sokmo-${file}-on-dark.svg`} width={size[0]} height={size[1]} alt={alt} />
-    </picture>
+    <span className="themed">
+      {themes.map((theme) => (
+        <img
+          key={theme}
+          className={"only-" + theme}
+          src={`/brand/sokmo-${file}-on-${theme}.svg`}
+          width={size[0]}
+          height={size[1]}
+          alt={alt}
+        />
+      ))}
+    </span>
   );
 }
 

@@ -1,3 +1,5 @@
+@reference "../app.css";
+
 /* The brand page. Tiles that show a file have the colour of the background that file is for, in
    both themes; everything else follows the theme. */
 .kit {
@@ -8,8 +10,8 @@
   --card: var(--panel);
   padding-block: 56px 110px;
 }
-@media (prefers-color-scheme: light) {
-  .kit {
+.kit {
+  @variant light {
     --no: #c23a30;
     --on-no: white;
     --card: var(--raised);
@@ -56,11 +58,8 @@
   place-items: center;
   background: var(--card);
 }
-.kit picture {
+.kit .themed {
   display: contents;
-}
-.kit source {
-  display: none;
 }
 .kit-stage img {
   height: auto;
@@ -396,20 +395,20 @@ figure.kit-card {
   color: var(--quiet);
   font-size: 13.5px;
 }
-.kit-sizes picture:nth-child(2) > img {
+.kit-sizes .themed:nth-child(2) > img {
   justify-self: center;
 }
 /* Never smaller than the number beside it says. */
 .kit-sizes img {
   max-width: none;
 }
-.kit-sizes li > span {
+.kit-sizes li > span:not(.themed) {
   position: relative;
   padding-left: 14px;
   white-space: nowrap;
 }
 /* A measuring line that is as tall as the logo beside it. */
-.kit-sizes li > span::before {
+.kit-sizes li > span:not(.themed)::before {
   content: "";
   position: absolute;
   left: 0;
@@ -665,7 +664,7 @@ figure.kit-card {
   background: var(--card);
 }
 .kit-dont .kit-art > img,
-.kit-dont picture > img {
+.kit-dont .themed > img {
   max-width: 78%;
 }
 .kit-dont .ok > .kit-art {
