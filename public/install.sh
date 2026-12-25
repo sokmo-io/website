@@ -45,7 +45,7 @@ newest_release() {
 }
 
 main() {
-    local repo=sokmo-io/sokmo version='' previous='' argument status=0
+    local repo=sokmo-io/sokmo version='' previous='' argument
     # The empty one at the end stands for a value that is missing.
     for argument in "$@" ''; do
         [[ -n $argument || ($previous != --version && $previous != --repo) ]] || stop "$previous needs a value." 2
@@ -71,9 +71,13 @@ main() {
         "https://raw.githubusercontent.com/$repo/$version/ops/install.sh" || [[ ! -s $installer ]]; then
         stop "Could not download the installer of $version. Is that a release of the panel? Check the network and try again."
     fi
-    # Standard input is this script. The installer asks its questions on the terminal.
-    bash "$installer" "$@" </dev/null || status=$?
-    exit "$status"
+    # The open file stays readable after its name is gone.
+    exec 5<"$installer"
+    rm -f "$installer"
+    trap - EXIT
+    # Standard input is this script. The installer asks its questions on the terminal, and it has to be this
+    # process: the sudo of Ubuntu 26.04 leaves a child stopped when that reads from the terminal.
+    exec bash /dev/fd/5 "$@" </dev/null
 }
 
 # In braces, so that a download that was cut off here does nothing either.
