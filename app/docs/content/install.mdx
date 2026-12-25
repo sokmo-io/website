@@ -43,6 +43,18 @@ sudo less /var/log/sokmo-install.log
 
 If a part fails, or your connection breaks, run the same line again. It offers your answers again and goes on from there.
 
+### Try it without a domain
+
+To look around first, use an address that contains the IP address of your server. For `203.0.113.10` it is:
+
+```text
+panel-203-0-113-10.sslip.io
+```
+
+Type it as the domain of the panel. It leads to your server without any DNS settings, and the panel gets a certificate for it.
+
+[sslip.io](https://sslip.io) is a free service that Sokmo doesn’t run. Many people share its name, so Let’s Encrypt can refuse a certificate for a while. Use a domain of your own for a panel that you keep.
+
 ### Install without questions
 
 Give the domain as an option. Then the installer asks nothing. In a Bash script, `set -o pipefail` stops a broken download from looking like a success:
