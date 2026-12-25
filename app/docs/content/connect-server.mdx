@@ -78,11 +78,13 @@ Paste the part that starts with `SHA256:` and choose **Verify host key**. Only a
 
 If the key from your settings is already on root, setup starts by itself.
 
-If not, the server page shows **Confirm access**. Do one of these, then choose **Continue setup**:
+If not, the server page shows **Confirm access** and asks how you get in after setup, because setup turns off SSH passwords. Choose one:
 
-- Choose **This is my key** beside a key that is already on root.
-- Choose **Add my SSH key** and paste your public key.
-- Tick **I have console access to this server from my provider**.
+- **A key that is already on root**, if your computer shows the same fingerprint. The page has the command that shows it. Then choose **Use this key**.
+- **Another key**. Choose **Add my SSH key** and paste your public key.
+- **Your provider’s console**. Then choose **Continue setup**.
+
+With a key, sign in once from your computer with the command on the page. Setup then starts by itself.
 
 ## Follow the setup
 
