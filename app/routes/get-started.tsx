@@ -36,6 +36,10 @@ export default function GetStarted() {
               <Link to="/docs/install">see what the installer does</Link>.
             </p>
           </aside>
+          <p className="start-guide">
+            Want to see the whole way first?{" "}
+            <Link to="/docs/empty-server-to-first-site">From an empty server to your first site</Link>
+          </p>
         </section>
 
         <ol className="wrap start-steps">

@@ -48,7 +48,7 @@ export function Shortcut() {
   return <kbd aria-hidden="true">{mac ? "⌘ K" : "Ctrl K"}</kbd>;
 }
 
-const starts = ["install", "connect-server", "first-deploy", "backups", "troubleshooting"].map(
+const starts = ["empty-server-to-first-site", "install", "connect-server", "first-deploy", "troubleshooting"].map(
   (slug) => pages.find((page) => page.slug === slug)!,
 );
 

@@ -1,0 +1,250 @@
+---
+title: From an empty server to your first site
+description: Go from two new servers to a live Laravel app in nine steps, with an example app that is ready to use.
+section: Getting started
+order: 1.5
+---
+
+<Callout type="warning">
+
+You can read this guide now, but you can’t follow it to the end yet. No panel release is published, so the command in step 2 has nothing to install. Until then, [run Sokmo from source](/docs/run-locally).
+
+</Callout>
+
+You install the Sokmo panel on one server. From there, you set up a second server and put a small Laravel app on it. At the end, every push to GitHub goes live by itself.
+
+## What you need
+
+- **Two new, empty servers** with Ubuntu 24.04 or 26.04 LTS, from any provider. Each one needs an x86-64 processor, 1 GB of memory and 2 GB of free disk. Take 2 GB of memory or more for the second one, because it runs the app and its database.
+- **Ports 22, 80 and 443 open** on both, if your provider has a firewall in front of them.
+- **An SSH key** on your computer. With it you sign in to both servers as `root`.
+- **A GitHub account.**
+- **A domain is optional.** Without one, you use temporary addresses that work right away.
+
+No SSH key yet? Run this on your computer and press Enter at each question:
+
+```shell
+ssh-keygen -t ed25519
+```
+
+This shows your public key, one long line that is safe to share:
+
+```shell
+cat ~/.ssh/id_ed25519.pub
+```
+
+Give this public key to your provider when you create the two servers. You need it once more in step 3.
+
+In this guide, the panel’s server has the address `203.0.113.10` and the second server has `203.0.113.20`. Use your own addresses in their place.
+
+## 1. Copy the example app
+
+1. Open [laravel-example](https://github.com/sokmo-io/laravel-example) on GitHub.
+2. Choose **Use this template**, then **Create a new repository**.
+3. Type `laravel-example` as the name and create it. It can be private.
+
+**It worked when** the **Actions** tab of your new repository shows a run of **Sokmo build** with a green tick. That run builds your app. If there is no run, choose **Sokmo build** there and then **Run workflow**.
+
+More: [what the build does](/docs/push-to-deploy#how-it-works).
+
+## 2. Install the panel
+
+Sign in to the first server:
+
+```shell
+ssh root@203.0.113.10
+```
+
+The first time, SSH asks whether you want to continue. Type `yes`. Then run the installer:
+
+```shell
+curl -fsSL https://sokmo.io/install.sh | sudo bash
+```
+
+It asks for three things:
+
+1. **The domain of the panel.** If you have a domain, first point a name such as `panel.example.com` at this server in your DNS settings, then type it here. If not, type `panel-203-0-113-10.sslip.io`, with the address of your own server in it. It works [without any DNS settings](/docs/install#try-it-without-a-domain).
+2. **An email for Let’s Encrypt.** Press Enter to leave it out.
+3. **The web server.** Press Enter for Nginx.
+
+Nothing changes on the server until you answer the last question, **Install Sokmo now?**
+
+**It worked when** the last lines say that Sokmo **is ready** and show a private link. If a part fails, run the same command again.
+
+More: [what the installer does](/docs/install).
+
+## 3. Create your account
+
+1. Open the private link. It works once, for 24 hours. If the page doesn’t open, wait a minute for its certificate.
+2. Enter your name, email, a team name and a password of 12 characters or more. Choose **Create account**, then sign in.
+3. The panel opens **Settings → Security**. Choose **Add a passkey** or **Set up an authenticator app**.
+
+<Screenshot
+  name="start-secure"
+  alt="The Security page with the cards Passkeys and Authenticator app. The buttons Add a passkey and Set up an authenticator app have a red frame."
+  size={[1068, 706]}
+  phone={[700, 774]}
+/>
+
+4. Keep the recovery codes in a safe place. They let you in if you lose your phone.
+5. Open **Settings → SSH keys**. Paste your public key, give it a name and choose **Add key**.
+
+**It worked when** the key is in the list under **Your keys**.
+
+More: [teams and sign-in](/docs/teams-and-sign-in).
+
+## 4. Connect the second server
+
+1. Open **Servers** and choose **Add a server**.
+2. Keep what is chosen: **Connect a machine**, **One server for everything**, Nginx and PostgreSQL 18.
+3. Choose **Get the install command**, then **Copy**.
+
+<Screenshot
+  name="start-command"
+  alt="The card Run this on your server, with a curl command that works for 58 more minutes. The button Copy has a red frame."
+  size={[1532, 1028]}
+  phone={[700, 1166]}
+/>
+
+4. Open a new terminal on your computer and sign in to the second server:
+
+```shell
+ssh root@203.0.113.20
+```
+
+5. Paste the command that you copied and press Enter. Leave this terminal open until step 5 of this guide is done.
+
+**It worked when** the terminal says **Connected to Sokmo** and the page in the panel changes to **Connected**.
+
+More: [connect a server](/docs/connect-server).
+
+## 5. Wait for the setup
+
+The setup turns off SSH passwords, so Sokmo first makes sure that you can still get in. If you signed in with the key from step 3, it starts by itself.
+
+If not, the page asks how you get in. In this picture, the key is on the server but nobody used it yet. Run the command from the page on your computer, and the setup starts:
+
+<Screenshot
+  name="start-access"
+  alt="The server is connected and the page says: Sign in once with your key. The button Copy SSH command has a red frame, and below it Sokmo waits for the sign-in."
+  size={[1532, 1412]}
+  phone={[700, 1388]}
+/>
+
+The setup has eight steps and takes a few minutes. You can close the page. If a step fails, read its output, fix the cause and choose **Retry**.
+
+**It worked when** the server says **Ready**. Sign in to it once more from a new terminal before you close the old one.
+
+More: [what Sokmo changes on a server](/docs/connect-server#what-sokmo-changes).
+
+## 6. Connect GitHub
+
+Sokmo makes a small GitHub App of your own. It can read your code and your builds, and it can’t change anything.
+
+1. Open **Connections → GitHub** and choose **Register on GitHub**.
+
+<Screenshot
+  name="start-github"
+  alt="The card Connect GitHub with its two steps, Register and Install. The button Register on GitHub has a red frame."
+  size={[1532, 504]}
+  phone={[700, 590]}
+/>
+
+2. On GitHub, choose **Create GitHub App**. GitHub brings you back to the panel.
+3. Choose **Install on repositories**, pick your copy of `laravel-example` and confirm.
+
+<Screenshot
+  name="start-github-install"
+  alt="The card GitHub App says that the app is not installed yet. The button Install on repositories has a red frame."
+  size={[1532, 420]}
+  phone={[700, 454]}
+/>
+
+**It worked when** the GitHub page in the panel says **connected**.
+
+More: [connect GitHub, also for an organization](/docs/first-deploy#connect-github).
+
+## 7. Create the site
+
+1. Open **Sites** and choose **Create a site**.
+2. Pick `laravel-example`. Sokmo reads it and fills in the form. If it isn’t in the list, open **Connections → GitHub** and add it with **Choose repositories**.
+3. Under **Web address**, choose **Use a temporary address**. If you have a domain, type it instead and add the DNS record that Sokmo shows.
+
+<Screenshot
+  name="start-site"
+  alt="The card Site details with the server app-1 and the name laravel-example. The button Use a temporary address is marked 3."
+  size={[1532, 980]}
+  phone={[700, 1250]}
+/>
+
+4. Under **Database**, choose **PostgreSQL**. It is on your server already. Sokmo suggests MySQL for most PHP apps. That works too, but it needs more memory.
+
+<Screenshot
+  name="start-database"
+  alt="The card Database with MySQL, MariaDB, PostgreSQL and SQLite. PostgreSQL is chosen and marked 4. It says: Runs here already, no extra memory."
+  size={[1532, 1340]}
+  phone={[700, 1610]}
+/>
+
+5. Choose **Create site**.
+
+**It worked when** the site page shows a green tick at **Set up**. The first PHP site on a server takes about a minute longer, because Sokmo installs PHP.
+
+More: [every choice in the form](/docs/first-deploy#create-the-site).
+
+## 8. Put it online
+
+1. On the site page, wait until **Domain** has a green tick too. The example app needs nothing under **Environment**.
+2. Choose **Deploy now**, then **Deploy now** again in the window that opens. The page shows each step of the deploy.
+
+<Screenshot
+  name="start-deploy"
+  alt="The card Get laravel-example online. Set up and Domain have a green tick. The button Deploy now has a red frame."
+  size={[1476, 624]}
+  phone={[700, 792]}
+/>
+
+**It worked when** the site page says **Up**. Open the address of your site:
+
+<Screenshot
+  name="start-live"
+  alt="The example app in a browser. It says: Your app is live. HTTPS, Database and PHP 8.5 each have a green tick."
+  size={[1720, 1440]}
+  phone={[700, 1256]}
+/>
+
+If the panel finds no build, look at the **Actions** tab from step 1. Wait for the green tick and try again.
+
+<Callout>
+
+This is the first release, so there is no earlier one to go back to. If the deploy fails, Sokmo can’t put an old version back. Read the step that failed and fix the cause. Then push the change, or choose **Deploy now** again.
+
+</Callout>
+
+More: [health checks and rollbacks](/docs/rollbacks).
+
+## 9. Change it and push
+
+1. In your repository on GitHub, open `resources/views/home.blade.php` and edit it.
+2. Change the headline **Your app is live** and commit to `main`.
+3. Follow the build in the **Actions** tab. When it is done, Sokmo deploys it by itself.
+
+**It worked when** you reload your site and it shows the new headline. From now on, Sokmo keeps earlier releases and can go back to them.
+
+More: [push to deploy](/docs/push-to-deploy).
+
+## Use your own app
+
+Open **Connections → GitHub**, choose **Choose repositories** and add your own repository. Then do steps 7 to 9 with it. One thing is different: how the app is built.
+
+For now, GitHub Actions builds every app, and your server only gets the result. The example app has the file for that. Your app needs it too. Sokmo writes it for you and shows it when you create the site: see [Add the build file](/docs/push-to-deploy#add-the-build-file).
+
+A new Laravel app also has a `build` script in `package.json`, which makes its CSS and JavaScript. The build file runs it, so commit `composer.lock` and `package-lock.json`.
+
+## What to do next
+
+- [Turn on backups](/docs/backups) before you keep real data.
+- [Get a message when a site is down](/docs/rollbacks#checks-between-deploys).
+- [Move from a temporary address to your domain](/docs/first-deploy#change-the-domain-later).
+
+If something fails, look up the message in [Troubleshooting](/docs/troubleshooting). If you were only trying Sokmo, delete both servers at your provider, so that you don’t pay for them any longer.

@@ -43,7 +43,7 @@ sudo fail2ban-client status sshd
 sudo fail2ban-client set sshd unbanip 203.0.113.10
 ```
 
-To prevent it, [set the panel’s public address](/docs/install#set-the-panels-public-address) before you connect servers.
+Servers never block the address that the panel had during their setup. If your panel has more than one address, or one that changes, [set them yourself](/docs/install#set-the-panels-public-address) before you connect servers.
 
 ### Setup stopped before changing SSH passwords
 

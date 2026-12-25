@@ -54,6 +54,12 @@ export default function Guides() {
       </div>
       <section aria-labelledby="first-app">
         <h2 id="first-app">From an empty server to a live app</h2>
+        <p className="way-intro">
+          New to Sokmo?{" "}
+          <Link className="text-link" to="/docs/empty-server-to-first-site">
+            Follow all steps with an example app <Icon name="arrow" size={16} />
+          </Link>
+        </p>
         <ol className="way">
           {way.map(([picture, slug, title, text], index) => (
             <li key={slug}>
