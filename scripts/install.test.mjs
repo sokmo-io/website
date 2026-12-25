@@ -17,12 +17,12 @@ url=\${!#}
 echo "$url" >> "${dir}/asked"
 case $url in
   https://api.github.com/*) cat "${dir}/answer\${url##*=}" ;;
-  *) for ((i = 1; i <= $#; i++)); do [[ \${!i} != -o ]] || { i=$((i + 1)); cp "${dir}/installer" "\${!i}"; }; done ;;
+  *) for ((i = 1; i <= $#; i++)); do [[ \${!i} != -o ]] || { i=$((i + 1)); ls -l "\${!i}" | cut -c1-10 > "${dir}/mode"; cp "${dir}/installer" "\${!i}"; }; done ;;
 esac
 `,
 );
 chmodSync(join(dir, "curl"), 0o755);
-const fake = `printf 'argument: %s\\n' "$@"; [[ /dev/stdin -ef /dev/null ]] && echo "no input"; ls -l "$0" | cut -c1-10; echo "$0" > "${dir}/file"; exit 7`;
+const fake = `printf 'argument: %s\\n' "$@"; [[ /dev/stdin -ef /dev/null ]] && echo "no input"; echo "process: $$"; echo "$0" > "${dir}/file"; exit 7`;
 const given = (stdout) => [...stdout.matchAll(/^argument: (.*)$/gm)].map((line) => line[1]);
 
 const release = (tag, draft = false, prerelease = false) =>
@@ -44,19 +44,21 @@ function run({ releases = [], status = 200, args = [], root = true, text = scrip
   });
   const read = (name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), "utf8").trim() : "");
   assert.deepEqual(readdirSync(dir).filter((name) => name.startsWith("tmp.")), [], "a file stays behind");
-  return { ...result, asked: read("asked"), ran: read("file") };
+  return { ...result, asked: read("asked"), ran: read("file"), mode: read("mode") };
 }
 
 test("it runs the installer of the newest panel release, with every option", () => {
   const releases = [release("agent-v0.20.0"), release("v0.9.0"), release("v0.10.0"), release("v1.0.0-rc.1", false, true), release("v1.0.0", false, true), release("v2.0.0", true)];
-  const { stdout, status, asked } = run({ releases, args: ["--domain", "panel.example.com", "--email", "a b"] });
+  const { pid, stdout, status, asked, mode } = run({ releases, args: ["--domain", "panel.example.com", "--email", "a b"] });
   assert.deepEqual(given(stdout), ["--domain", "panel.example.com", "--email", "a b", "--version", "v0.10.0"]);
   assert.deepEqual(asked.split("\n"), [
     "https://api.github.com/repos/sokmo-io/sokmo/releases?per_page=100&page=1",
     "https://raw.githubusercontent.com/sokmo-io/sokmo/v0.10.0/ops/install.sh",
   ]);
   assert.match(stdout, /^no input$/m);
-  assert.match(stdout, /^-rw-------$/m);
+  // The sudo of Ubuntu 26.04 continues only the process that it started.
+  assert.equal(Number(stdout.match(/^process: (\d+)$/m)[1]), pid);
+  assert.equal(mode.slice(0, 10), "-rw-------");
   assert.equal(status, 7);
 });
 
