@@ -103,6 +103,6 @@ If you run `config:cache` by hand, the site uses it after the next deploy or res
 
 ## What it does not do
 
-- Sokmo sets up PostgreSQL only. For MySQL, choose **None** as the database when you create the site, and enter your own server in the [environment](/docs/environment).
+- Sokmo sets up databases in PostgreSQL and MySQL. For another one, choose **Somewhere else, or none** for the database when you create the site, and enter your own server in the [environment](/docs/environment).
 - Sokmo runs your web pages, queue workers and scheduler. It doesn’t run Horizon, Octane, Reverb or an Inertia SSR server yet.
 - The web server never runs or shows a PHP file by its name, such as `/info.php`. All pages go through Laravel.

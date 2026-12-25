@@ -31,8 +31,9 @@ export default function GetStarted() {
           <aside className="notice" aria-label="Status">
             <Icon name="info" />
             <p>
-              Sokmo is in development and isn’t ready for production. Today you run the panel from
-              source. A one-line installer and self-update come in v0.2.
+              Sokmo is in development and isn’t ready for production. No release of the panel is out
+              yet, so today you run it from source. From v0.2 on, step 2 is one line on a server:{" "}
+              <Link to="/docs/install">see what the installer does</Link>.
             </p>
           </aside>
         </section>
@@ -86,7 +87,8 @@ export default function GetStarted() {
               <p>
                 Open <strong>Servers</strong>, choose <strong>Add a server</strong> and pick a role.
                 Run the one-time command Sokmo gives you on the server. Setup checks the machine,
-                switches SSH to keys only and installs PostgreSQL, Caddy or Nginx, and the signed agent.
+                switches SSH to keys only and installs PostgreSQL, Nginx or Caddy, and the signed agent.
+                You can add MySQL later, on the server’s <strong>Databases</strong> tab or with a new site.
               </p>
               <p>
                 The server has to reach your panel, so <code>APP_URL</code> must be a public{" "}
