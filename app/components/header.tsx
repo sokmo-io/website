@@ -19,11 +19,11 @@ function MenuIcon() {
 export function ThemeSwitch() {
   return (
     <button type="button" className="theme-switch" onClick={switchTheme}>
-      <span className="on-dark">
+      <span className="only-dark">
         <Icon name="sun" size={20} />
         <span className="sr-only">Switch to light mode</span>
       </span>
-      <span className="on-light">
+      <span className="only-light">
         <Icon name="moon" size={20} />
         <span className="sr-only">Switch to dark mode</span>
       </span>

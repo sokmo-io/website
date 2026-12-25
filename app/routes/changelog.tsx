@@ -43,7 +43,7 @@ const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", ye
 function Picture({ name, alt, size, phone }: NonNullable<Entry["image"]>) {
   const file = (theme: string, phone = "") => image(`changelog/${name}${phone}-${theme}.webp`);
   return themes.map((theme) => (
-    <picture key={theme} className={"on-" + theme}>
+    <picture key={theme} className={"only-" + theme}>
       <source media="(max-width: 600px)" srcSet={file(theme, "-phone")} width={phone[0]} height={phone[1]} />
       <img src={file(theme)} width={size[0]} height={size[1]} alt={alt} loading="lazy" decoding="async" />
     </picture>

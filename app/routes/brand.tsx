@@ -76,7 +76,7 @@ function Themed({ file, size, alt = "" }: { file: "logo" | "mark"; size: [number
       {themes.map((theme) => (
         <img
           key={theme}
-          className={"on-" + theme}
+          className={"only-" + theme}
           src={`/brand/sokmo-${file}-on-${theme}.svg`}
           width={size[0]}
           height={size[1]}

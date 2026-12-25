@@ -67,12 +67,12 @@
   }
 }
 /* Things that belong to one theme only. */
-.on-light {
+.only-light {
   @variant dark {
     display: none !important;
   }
 }
-.on-dark {
+.only-dark {
   @variant light {
     display: none !important;
   }
@@ -656,6 +656,13 @@ body:has(dialog[open]) {
   }
   .top .wrap > .button {
     margin-left: auto;
+  }
+}
+
+/* No room beside the logo and "Get started". The menu has the switch too. */
+@media (width < 380px) {
+  .top .wrap > .theme-switch {
+    display: none;
   }
 }
 

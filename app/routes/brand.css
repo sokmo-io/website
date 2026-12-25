@@ -402,13 +402,13 @@ figure.kit-card {
 .kit-sizes img {
   max-width: none;
 }
-.kit-sizes li > span {
+.kit-sizes li > span:not(.themed) {
   position: relative;
   padding-left: 14px;
   white-space: nowrap;
 }
 /* A measuring line that is as tall as the logo beside it. */
-.kit-sizes li > span::before {
+.kit-sizes li > span:not(.themed)::before {
   content: "";
   position: absolute;
   left: 0;

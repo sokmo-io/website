@@ -74,7 +74,7 @@ export function screenshotSet(device: "phone" | "desktop", theme: "light" | "dar
 function Screens() {
   return themes.map((theme) => (
     <Fragment key={theme}>
-      <picture className={`primary-screen on-${theme}`}>
+      <picture className={`primary-screen only-${theme}`}>
         <source
           media="(max-width: 700px)"
           srcSet={screenshotSet("phone", theme)}
@@ -93,7 +93,7 @@ function Screens() {
           alt="A site in Sokmo after an automatic rollback: health checks, uptime and the last deploy."
         />
       </picture>
-      <picture className={`phone-inset on-${theme}`}>
+      <picture className={`phone-inset only-${theme}`}>
         <img
           width="1170"
           height="2532"
