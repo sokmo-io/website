@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -8,6 +9,10 @@ const root = "build/client";
 // Cloudflare Pages serves 404.html with a 404 status for unknown paths.
 copyFileSync(join(root, "404/index.html"), join(root, "404.html"));
 rmSync(join(root, "404"), { recursive: true });
+// People run this one as root. It must be whole: its last line is what starts it.
+const installer = join(root, "install.sh");
+execFileSync("bash", ["-n", installer]);
+if (!readFileSync(installer, "utf8").endsWith('\n{ main "$@"; }\n')) throw new Error("install.sh is not complete");
 // Each guide as Markdown beside its page, and the list of them for AI agents.
 for (const guide of guides()) {
   const html = readFileSync(join(root, "docs", guide.slug, "index.html"), "utf8");
