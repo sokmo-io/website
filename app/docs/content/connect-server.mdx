@@ -64,7 +64,7 @@ The droplet belongs to your DigitalOcean account. Removing the server from Sokmo
 
 ### If you can’t run the command
 
-On the page with the command, open **Can’t run commands on it? Add Sokmo’s key by hand**. Enter the server’s IP address and SSH port. This cancels the command.
+On the page with the command, open **Can’t run commands on it?** Enter the server’s IP address and SSH port. This cancels the command.
 
 Sokmo then asks for the server’s fingerprint, so that it knows it is talking to the right machine. Run this in your provider’s console:
 
@@ -76,15 +76,18 @@ Paste the part that starts with `SHA256:` and choose **Verify host key**. Only a
 
 ## Confirm you can log in
 
-If the key from your settings is already on root, setup starts by itself.
+Setup turns off SSH passwords, so Sokmo first makes sure that you can still get in. Setup starts by itself when both are true:
 
-If not, the server page shows **Confirm access** and asks how you get in after setup, because setup turns off SSH passwords. Choose one:
+- The key from your settings is on root.
+- Somebody signed in to the server with that key in the last 7 days. A key that is only on root doesn’t show that you have its private half.
 
-- **A key that is already on root**, if your computer shows the same fingerprint. The page has the command that shows it. Then choose **Use this key**.
-- **Another key**. Choose **Add my SSH key** and paste your public key.
-- **Your provider’s console**. Then choose **Continue setup**.
+If not, the server page shows **Confirm access**. What it asks depends on what Sokmo found:
 
-With a key, sign in once from your computer with the command on the page. Setup then starts by itself.
+- **Sign in once with your key.** The key is on root, but nobody used it yet. Run the command on the page on your computer. Setup then starts by itself.
+- **Which key is yours?** Root has keys that Sokmo doesn’t know. Choose yours only if your computer shows the same fingerprint, then choose **Use this key**.
+- **How do you get in after setup?** Root has no key yet. Choose **Add my SSH key** and add your public key.
+
+You can also choose your provider’s console and then **Continue setup**.
 
 ## Follow the setup
 

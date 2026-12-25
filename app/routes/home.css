@@ -1291,6 +1291,10 @@
   margin: 18px 0 28px;
   max-width: 60ch;
 }
+.home .start-guide {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
 .notice {
   display: flex;
   gap: 12px;

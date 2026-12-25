@@ -546,6 +546,13 @@
   letter-spacing: -0.03em;
   line-height: 1.25;
 }
+.way-intro {
+  margin: -8px 0 8px;
+  color: var(--muted);
+}
+.way-intro svg {
+  margin-left: 4px;
+}
 .way {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

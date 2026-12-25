@@ -11,7 +11,7 @@ You can’t install the panel this way yet. The installer script is written, but
 
 </Callout>
 
-This page describes the installer as it is in the repository now, so you can read it and plan.
+This page describes the installer as it is in the repository now, so you can read it and plan. To see how it fits with the rest, read [From an empty server to your first site](/docs/empty-server-to-first-site).
 
 ## Before you start
 
@@ -104,19 +104,21 @@ Sign in, then [add a passkey or an authenticator app](/docs/teams-and-sign-in#tu
 
 ## Set the panel’s public address
 
-Servers block an address after repeated failed SSH logins. Tell Sokmo its own address so that it is never blocked. Add this to `/home/sokmo-panel/panel/shared/.env`, with your panel’s public IP:
+Most panels don’t need this. Servers block an address after repeated failed SSH logins, but never the panel’s. During its setup, each server learns the address that the panel comes from.
+
+Set the address yourself only if the panel has more than one, or if it changes. Add this to `/home/sokmo-panel/panel/shared/.env`, with every address or network that the panel can come from:
 
 ```ini
-SOKMO_PANEL_IP=203.0.113.10
+SOKMO_PANEL_IP=203.0.113.10,198.51.100.0/24
 ```
 
-If the panel has more than one address, separate them with commas. Then restart the panel:
+Then restart the panel:
 
 ```shell
 sudo systemctl restart sokmo-web sokmo-worker sokmo-maintenance sokmo-background
 ```
 
-Do this before you connect servers. Each server gets the address during its setup.
+Do this before you connect servers. A server that is already set up keeps the address it has.
 
 ## Send email
 

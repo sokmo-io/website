@@ -63,7 +63,9 @@ Sokmo picks Secret for names that look sensitive, such as `APP_KEY` or `MAIL_PAS
 | `SESSION_DRIVER` | `database` |
 | `DATABASE_URL` | Your database, with a random password |
 
-A PHP site also gets `DB_CONNECTION` set to `pgsql`, and `DB_URL` with the same address as `DATABASE_URL`.
+A PHP site also gets `DB_CONNECTION`, which names its database program: `pgsql` for PostgreSQL or `mysql` for MySQL. `DB_URL` has the same address as `DATABASE_URL`.
+
+A PHP site with SQLite gets `DB_CONNECTION` set to `sqlite` and `DB_DATABASE` with the path of its file, and no `DATABASE_URL` or `DB_URL`.
 
 A Rust or Go site with no database doesn’t get the last four. A PHP site with no database gets `file` for the cache and sessions, and `sync` for the queue.
 
