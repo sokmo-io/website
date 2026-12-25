@@ -57,6 +57,7 @@ const paths = {
   list: "M4 6h16M4 12h16M4 18h10",
   down: "m6 9 6 6 6-6",
   up: "M12 19V5m-6 6 6-6 6 6",
+  download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
   grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   flag: "M5 22V4m0 0q4-2 7 0t7 0v10q-4 2-7 0t-7 0",
   file: "M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5",

@@ -8,6 +8,7 @@ export default [
     route(":slug", "routes/article.tsx"),
   ]),
   route("changelog", "routes/changelog.tsx"),
+  route("brand", "routes/brand.tsx"),
   route("privacy", "routes/policy.tsx", { id: "privacy" }),
   route("privacy/ms", "routes/policy.tsx", { id: "privacy-ms" }),
   route("cookies", "routes/policy.tsx", { id: "cookies" }),

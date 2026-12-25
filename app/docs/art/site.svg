@@ -10,7 +10,7 @@
     </g>
     <path d="M0 21H152" stroke="var(--line,#ffffff26)"/>
     <path d="M42 4H137q6 0 6 6V11q0 6-6 6H42q-6 0-6-6V10q0-6 6-6Z" fill="var(--panel,#0e1115)" stroke="var(--line,#ffffff26)"/>
-    <circle cx="46" cy="10.5" r="5.5" fill="var(--brand,#2bcbb4)" opacity="0.18"/>
+    <circle cx="46" cy="10.5" r="5.5" fill="var(--brand,#2bccb4)" opacity="0.18"/>
     <circle cx="46" cy="10.5" r="3.3" fill="var(--accent,#43d6bd)"/>
     <path d="M55 10.5h45" stroke="var(--quiet,#929ca9)" opacity="0.75"/>
     <path d="M16.5 40h35a2.5 2.5 0 0 1 0 5h-35a2.5 2.5 0 0 1 0-5Z" fill="var(--muted,#a6aeb9)"/>
