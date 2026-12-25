@@ -7,7 +7,7 @@ order: 2
 
 <Callout type="warning">
 
-You can’t install the panel this way yet. The installer script is written, but no panel release is published for it to download. The releases on GitHub today are for the server agent only. Until then, [run Sokmo from source](/docs/run-locally).
+You can’t install the panel this way yet. The installer script is written, but no panel release is published for it to download. The releases on GitHub today are for the server agent only. The command below says so too, and changes nothing. Until then, [run Sokmo from source](/docs/run-locally).
 
 </Callout>
 
@@ -17,24 +17,45 @@ This page describes the installer as it is in the repository now, so you can rea
 
 - A separate server for the panel, x86-64, running Ubuntu 24.04 or 26.04 LTS.
 - At least 1 GB RAM and 2 GB free disk.
+- Nothing else on it. A web server or database of your own needs another server.
 - Root access, or a user with `sudo`.
-- A domain for the panel, such as `panel.example.com`, with its DNS pointing at the server.
+- A domain for the panel, such as `panel.example.com`, with its DNS pointing at the server. You can correct the DNS later, but the panel opens only after that.
 
 ## Run the installer
 
-When a panel release is out, choose its tag on the [releases page](https://github.com/sokmo-io/sokmo/releases). Put that tag in place of `vX.Y.Z`.
+Sign in to the server over SSH and run:
 
 ```shell
-tag=vX.Y.Z
-raw=https://raw.githubusercontent.com/sokmo-io/sokmo
-curl -fsSL "$raw/$tag/ops/install.sh" |
-    sudo bash -s -- --version "$tag" \
-        --domain panel.example.com --email you@example.com
+curl -fsSL https://sokmo.io/install.sh | sudo bash
+```
+
+It looks at the server first. Then it asks for:
+
+1. **The domain of the panel.** It looks the domain up at once and tells you when it doesn’t lead to this server yet. You can correct the DNS and look again, or go on and correct it later.
+2. **An email for Let’s Encrypt.** Optional. Press Enter to leave it out.
+3. **The web server.** Press Enter for Nginx, or type `caddy`. You can’t change it later.
+
+Nothing changes on the server until you answer the last question, **Install Sokmo now?** After that you see each part of the work and how long it took. Everything else that the installer prints is in `/var/log/sokmo-install.log`, which only root can read:
+
+```shell
+sudo less /var/log/sokmo-install.log
+```
+
+If a part fails, or your connection breaks, run the same line again. It offers your answers again and goes on from there.
+
+### Install without questions
+
+Give the domain as an option. Then the installer asks nothing. In a Bash script, `set -o pipefail` stops a broken download from looking like a success:
+
+```shell
+set -o pipefail
+curl -fsSL https://sokmo.io/install.sh |
+    sudo bash -s -- --domain panel.example.com --email you@example.com
 ```
 
 | Option | What it is |
 | --- | --- |
-| `--domain` | The panel’s domain. Required. |
+| `--domain` | The panel’s domain. Required when there is no terminal to ask on. |
 | `--email` | Your contact address for Let’s Encrypt. Optional. Let’s Encrypt [no longer warns](https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended) before a certificate expires, and the web server renews it by itself. |
 | `--web-server` | `nginx` or `caddy`. The default is `nginx`. Only the first install can choose. |
 | `--version` | The release tag to install. The default is the newest release. |
@@ -59,7 +80,7 @@ Keep a safe copy of `shared/.env`. Its `APP_KEY` decrypts the secrets in the pan
 
 ## Create the owner account
 
-The installer saves a private link on the server. Only this link can create the first account, so nobody else can take a panel that you just installed. Read it with:
+The installer ends with a private link. Only this link can create the first account, so nobody else can take a panel that you just installed. It is not in the log. To see it again, run:
 
 ```shell
 sudo cat /root/sokmo-setup-link
@@ -109,7 +130,13 @@ An owner can update the panel under **Settings → About**.
 
 The page shows each step. The updater checks the signature, makes a copy of the panel’s database in `/var/backups/sokmo`, runs the migrations and restarts the panel. If the new version doesn’t answer, the previous release comes back. Migrations are not reversed.
 
-If the panel doesn’t open, run the installer again over SSH with the new tag and the same domain and email. It does the same steps and keeps `.env`, the database and storage.
+If the panel doesn’t open, run the same line again over SSH:
+
+```shell
+curl -fsSL https://sokmo.io/install.sh | sudo bash
+```
+
+If you installed with `--repo`, give it again. On a server that has the panel it asks nothing. It installs the newest release with the domain, the email and the web server of the first install, and keeps `.env`, the database and storage.
 
 ## Read the panel’s logs
 

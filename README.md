@@ -50,6 +50,7 @@
 | `app/seo.ts` | Titles, descriptions, canonical URLs, Open Graph, Twitter cards and JSON-LD |
 | `app/app.css`, `app/routes/*.css` | Styles, on top of Tailwind CSS 4 |
 | `public/` | Images, icons, `robots.txt`, the web manifest and Cloudflare `_headers` |
+| `public/install.sh` | What `curl -fsSL https://sokmo.io/install.sh \| sudo bash` runs. It finds the newest panel release and starts the installer of that release. `npm test` tries it |
 | `.github/assets/` | The README banner (not deployed) |
 | `scripts/static.mjs` | Runs after the build: writes `sitemap.xml`, `llms.txt`, the Markdown of each guide and the Content Security Policy hashes |
 
