@@ -32,3 +32,23 @@ export function switchTheme() {
     // The browser keeps nothing here. The choice then holds until the page is loaded again.
   }
 }
+
+/** A page that comes back with Back, or that is open in another tab, gets a choice made meanwhile. */
+export function followChoice() {
+  const read = () => {
+    try {
+      const theme = localStorage.getItem("theme");
+      show(theme === "light" || theme === "dark" ? theme : null);
+    } catch {
+      // Nothing is kept here, so there is nothing to follow.
+    }
+  };
+  const back = (event: PageTransitionEvent) => event.persisted && read();
+  const other = (event: StorageEvent) => (event.key === "theme" || event.key === null) && read();
+  window.addEventListener("pageshow", back);
+  window.addEventListener("storage", other);
+  return () => {
+    window.removeEventListener("pageshow", back);
+    window.removeEventListener("storage", other);
+  };
+}

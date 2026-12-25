@@ -1,9 +1,10 @@
+import { useEffect } from "react";
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
 import type { Route } from "./+types/root";
 import "./app.css";
 import { useSectionLinks } from "./components/anchors";
-import { themeScript } from "./theme";
+import { followChoice, themeScript } from "./theme";
 
 export const meta: Route.MetaFunction = () => [{ title: "Sokmo" }];
 
@@ -35,6 +36,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   useSectionLinks();
+  useEffect(followChoice, []);
   return (
     <>
       <a className="skip" href="#main">
