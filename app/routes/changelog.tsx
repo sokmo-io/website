@@ -5,6 +5,7 @@ import { Footer } from "~/components/sections";
 import entries from "~/changelog.json";
 import { image } from "~/images";
 import { breadcrumbs, pageMeta, repo, roadmap } from "~/seo";
+import { themes } from "~/theme";
 import "./changelog.css";
 
 type Change = [kind: string, text: string, pull?: number];
@@ -41,16 +42,12 @@ const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", ye
 
 function Picture({ name, alt, size, phone }: NonNullable<Entry["image"]>) {
   const file = (theme: string, phone = "") => image(`changelog/${name}${phone}-${theme}.webp`);
-  const light = "(prefers-color-scheme: light)";
-  const small = "(max-width: 600px)";
-  return (
-    <picture>
-      <source media={`${small} and ${light}`} srcSet={file("light", "-phone")} width={phone[0]} height={phone[1]} />
-      <source media={small} srcSet={file("dark", "-phone")} width={phone[0]} height={phone[1]} />
-      <source media={light} srcSet={file("light")} width={size[0]} height={size[1]} />
-      <img src={file("dark")} width={size[0]} height={size[1]} alt={alt} loading="lazy" decoding="async" />
+  return themes.map((theme) => (
+    <picture key={theme} className={"on-" + theme}>
+      <source media="(max-width: 600px)" srcSet={file(theme, "-phone")} width={phone[0]} height={phone[1]} />
+      <img src={file(theme)} width={size[0]} height={size[1]} alt={alt} loading="lazy" decoding="async" />
     </picture>
-  );
+  ));
 }
 
 function Release({ entry }: { entry: Entry }) {

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useParams } from "react-router";
 import { BottomSheet, openSheet } from "~/components/docs/dialog";
 import { SearchButton, SearchProvider, Shortcut } from "~/components/docs/search";
 import { TableOfContents, useCurrentHeading } from "~/components/docs/toc";
+import { ThemeSwitch } from "~/components/header";
 import { Brand, Github, Icon } from "~/components/icons";
 import { Footer } from "~/components/sections";
 import { groups, pages } from "~/docs/library";
@@ -64,6 +65,7 @@ export default function Docs() {
             <span>Search the docs</span>
             <Shortcut />
           </SearchButton>
+          <ThemeSwitch />
           <a href={repo} className="docs-github" aria-label="Sokmo on GitHub">
             <Github />
             <span>GitHub</span>

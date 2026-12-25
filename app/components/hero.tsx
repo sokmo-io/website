@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import { Link } from "react-router";
 import { image } from "~/images";
 import { repo } from "~/seo";
+import { themes } from "~/theme";
 import { Github, Icon } from "./icons";
 
 // Routes terminate on the product frame. Each side uses the same pitch and via sizes.
@@ -68,58 +70,43 @@ export function screenshotSet(device: "phone" | "desktop", theme: "light" | "dar
   return [...widths.map((w) => `${image(`${name}-${w}.webp`)} ${w}w`), `${image(`${name}.webp`)} ${original}w`].join(", ");
 }
 
+// Both themes are in the page, and CSS shows one. A lazy picture that is not shown is not loaded.
 function Screens() {
-  return (
-    <>
-      <picture className="primary-screen">
-        <source
-          media="(max-width: 700px) and (prefers-color-scheme: light)"
-          srcSet={screenshotSet("phone", "light")}
-          sizes={phoneSize}
-          width="1170"
-          height="2532"
-        />
+  return themes.map((theme) => (
+    <Fragment key={theme}>
+      <picture className={`primary-screen on-${theme}`}>
         <source
           media="(max-width: 700px)"
-          srcSet={screenshotSet("phone", "dark")}
+          srcSet={screenshotSet("phone", theme)}
           sizes={phoneSize}
           width="1170"
           height="2532"
-        />
-        <source
-          media="(prefers-color-scheme: light)"
-          srcSet={screenshotSet("desktop", "light")}
-          sizes={desktopSize}
         />
         <img
           width="2880"
           height="1800"
-          src={image("desktop-dark.webp")}
-          srcSet={screenshotSet("desktop", "dark")}
+          src={image(`desktop-${theme}.webp`)}
+          srcSet={screenshotSet("desktop", theme)}
           sizes={desktopSize}
+          loading="lazy"
           fetchPriority="high"
           alt="A site in Sokmo after an automatic rollback: health checks, uptime and the last deploy."
         />
       </picture>
-      <picture className="phone-inset">
-        <source
-          media="(prefers-color-scheme: light)"
-          srcSet={screenshotSet("phone", "light")}
-          sizes={insetSize}
-        />
+      <picture className={`phone-inset on-${theme}`}>
         <img
           width="1170"
           height="2532"
-          src={image("phone-dark.webp")}
-          srcSet={screenshotSet("phone", "dark")}
+          src={image(`phone-${theme}.webp`)}
+          srcSet={screenshotSet("phone", theme)}
           sizes={insetSize}
           loading="lazy"
           decoding="async"
           alt="The list of sites on a phone, with the state and answer time of each one."
         />
       </picture>
-    </>
-  );
+    </Fragment>
+  ));
 }
 
 export function Hero() {

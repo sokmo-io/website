@@ -1,4 +1,5 @@
 import { image } from "./images";
+import { themeColor } from "./theme";
 
 export const site = "https://sokmo.io";
 export const repo = "https://github.com/sokmo-io/sokmo";
@@ -23,8 +24,8 @@ export function pageMeta(path: string, title: string, description: string, data:
     { title },
     { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: url },
-    { name: "theme-color", content: "#080a0c", media: "(prefers-color-scheme: dark)" },
-    { name: "theme-color", content: "#fcfdfd", media: "(prefers-color-scheme: light)" },
+    { name: "theme-color", content: themeColor.dark, media: "(prefers-color-scheme: dark)" },
+    { name: "theme-color", content: themeColor.light, media: "(prefers-color-scheme: light)" },
     { property: "og:type", content: path.startsWith("/docs/") ? "article" : "website" },
     { property: "og:site_name", content: "Sokmo" },
     { property: "og:locale", content: "en_GB" },
