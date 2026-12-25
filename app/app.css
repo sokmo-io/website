@@ -144,8 +144,16 @@ main :focus-visible {
   color: var(--accent);
 }
 .top .wrap {
+  position: relative;
   height: var(--bar-height);
   gap: 18px;
+}
+/* In the middle of the page, however wide the logo and the buttons beside it are. */
+.top .wrap > nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 .brand {
   display: inline-flex;
