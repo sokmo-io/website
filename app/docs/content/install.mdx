@@ -35,7 +35,7 @@ curl -fsSL "$raw/$tag/ops/install.sh" |
 | Option | What it is |
 | --- | --- |
 | `--domain` | The panel’s domain. Required. |
-| `--email` | The address for certificate notices. Optional. |
+| `--email` | Your contact address for Let’s Encrypt. Optional. Let’s Encrypt [no longer warns](https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended) before a certificate expires, and the web server renews it by itself. |
 | `--web-server` | `nginx` or `caddy`. The default is `nginx`. Only the first install can choose. |
 | `--version` | The release tag to install. The default is the newest release. |
 | `--repo` | The GitHub repository to download from. The default is `sokmo-io/sokmo`. |
@@ -59,7 +59,7 @@ Keep a safe copy of `shared/.env`. Its `APP_KEY` decrypts the secrets in the pan
 
 ## Create the owner account
 
-The installer saves a private link on the server. Read it with:
+The installer saves a private link on the server. Only this link can create the first account, so nobody else can take a panel that you just installed. Read it with:
 
 ```shell
 sudo cat /root/sokmo-setup-link
