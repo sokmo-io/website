@@ -1,0 +1,1192 @@
+/* The brand page. Tiles that show a file have the colour of the background that file is for, in
+   both themes; everything else follows the theme. */
+.kit {
+  --dark: #07080a;
+  --yes: var(--accent);
+  --no: #f47c74;
+  --on-no: #2a0705;
+  --card: var(--panel);
+  padding-block: 56px 110px;
+}
+@media (prefers-color-scheme: light) {
+  .kit {
+    --no: #c23a30;
+    --on-no: white;
+    --card: var(--raised);
+  }
+}
+
+/* Opening */
+.kit > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: end;
+}
+.kit h1 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 660;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.kit .lede {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 18.5px;
+  line-height: 1.55;
+}
+.kit-all {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  color: var(--quiet);
+  font-size: 13.5px;
+}
+.kit-stage {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  height: 340px;
+  border-radius: 18px;
+  overflow: clip;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.kit-stage > div {
+  display: grid;
+  place-items: center;
+  background: var(--card);
+}
+.kit picture {
+  display: contents;
+}
+.kit source {
+  display: none;
+}
+.kit-stage img {
+  height: auto;
+}
+.kit-stage > div:first-child img {
+  width: min(527px, 68%);
+}
+.kit-stage .on-teal img {
+  width: min(176px, 48%);
+}
+.kit .on-white {
+  background: #fff;
+}
+.kit .on-dark {
+  background: var(--dark);
+}
+.kit .on-teal {
+  background: #028779;
+}
+
+/* The list of parts on the left, the parts beside it */
+.kit-body {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 72px;
+}
+.kit .toc {
+  position: sticky;
+  top: var(--anchor-offset);
+  align-self: start;
+  display: grid;
+  gap: 2px;
+  margin-left: -12px;
+  font-size: 14.5px;
+}
+.kit .toc a {
+  min-height: 36px;
+  padding-inline: 12px;
+  border-radius: 9px;
+}
+.kit .toc a[aria-current] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: var(--accent);
+}
+.kit-sections {
+  display: grid;
+  gap: 88px;
+}
+.kit-sections > section {
+  display: grid;
+  gap: 20px;
+}
+.kit h2 {
+  font-size: 28px;
+  font-weight: 640;
+  letter-spacing: -0.032em;
+  line-height: 1.25;
+}
+.kit-lede {
+  max-width: 66ch;
+  margin-top: -10px;
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.kit h3 {
+  font-size: 15.5px;
+  font-weight: 620;
+}
+.kit-sections > section > h3 {
+  margin: 20px 0 -6px;
+}
+.kit .kit-lede + h3 {
+  margin-top: 4px;
+}
+.kit-card,
+.kit-tiles > li {
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+/* Tiles with a file to download */
+.kit-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kit-tiles.wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kit-tiles > li {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.kit-art {
+  display: grid;
+  place-items: center;
+  height: 168px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.wide > li > .kit-art {
+  height: 208px;
+}
+.kit-tiles .kit-art {
+  border-radius: 14px 14px 0 0;
+}
+/* A logo gets its width or its height, never both: the other one follows from the file. */
+.wide .kit-art img {
+  width: 62%;
+  height: auto;
+}
+.marks .kit-art img {
+  max-width: none;
+  width: auto;
+  height: 76px;
+}
+.kit-caption {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.marks .kit-caption {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  align-items: stretch;
+}
+.kit-caption p {
+  flex: 1 1 80px;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.kit-caption strong {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.kit-caption p span {
+  color: var(--quiet);
+  font-size: 13.5px;
+}
+.kit-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.marks .kit-files > a {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 4px;
+}
+.kit-file {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding-inline: 13px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.kit-file svg {
+  color: var(--quiet);
+}
+
+/* Rows: the picture, its name and its files on one line. */
+.kit-tiles.rows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rows > li {
+  flex-direction: row;
+}
+.rows .kit-caption {
+  min-width: 0;
+}
+.rows .kit-art {
+  flex: 0 0 156px;
+  height: auto;
+  min-height: 112px;
+  border-radius: 14px 0 0 14px;
+}
+/* Room on every side for the height of the t, which is 0.75 of the logo. */
+.rows .kit-art img {
+  max-width: none;
+  width: auto;
+  height: 42px;
+}
+
+.kit-pair,
+.kit-three {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: 16px;
+}
+.kit-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+figure.kit-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.kit-card > figcaption {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px 17px;
+  border-top: 1px solid var(--edge);
+  color: var(--quiet);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.kit-card > figcaption strong {
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+/* --h is the height of the mark: as large as the card has room for. The logo is 4.39 times as
+   wide, and half of the height is empty on each side of it. */
+.kit-space,
+.kit-sizes {
+  container-type: inline-size;
+}
+.kit-measured {
+  --h: min(80px, (100cqi - 80px) / 5.4);
+  display: grid;
+  grid-template: "side zone beside" auto ". base ." auto / auto auto auto;
+  gap: 12px;
+  justify-content: center;
+  padding: 34px 14px 26px 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+.kit-measured i {
+  font-style: normal;
+}
+.kit-side {
+  grid-area: side;
+  display: grid;
+  grid-template-rows: calc(var(--h) / 2) var(--h) calc(var(--h) / 2);
+}
+.kit-side i {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  width: 32px;
+  padding-right: 9px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+}
+.kit-side i:last-child {
+  border-bottom-width: 1px;
+}
+.kit-zone {
+  grid-area: zone;
+  padding: calc(var(--h) / 2);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
+  outline-offset: -1px;
+}
+.kit-zone > div {
+  background: var(--card);
+}
+.kit-zone img {
+  max-width: none;
+  width: auto;
+  height: var(--h);
+}
+.kit-base {
+  grid-area: base;
+  display: flex;
+  justify-content: space-between;
+}
+.kit-base i {
+  width: calc(var(--h) / 2);
+  padding: 9px 0 4px;
+  border: solid currentColor;
+  border-width: 1px 1px 0;
+  text-align: center;
+}
+/* What stands beside the logo, on a card with room for it: it starts where the empty space ends. */
+.kit-beside {
+  display: none;
+  grid-area: beside;
+  align-content: space-between;
+}
+.kit-beside b {
+  height: 12px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.kit-beside b:first-child {
+  width: 62%;
+  height: 22px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.kit-beside b:last-child {
+  width: 78%;
+}
+@container (min-width: 720px) {
+  .kit-measured {
+    --h: min(104px, (100cqi - 260px) / 5.4);
+    grid-template-columns: auto auto minmax(0, 1fr);
+    padding: 44px 44px 32px 24px;
+  }
+  .kit-beside {
+    display: grid;
+  }
+}
+.kit-sizes ul {
+  display: grid;
+  gap: 24px;
+  padding: 26px 22px;
+}
+.kit-sizes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px 56px;
+  gap: 14px;
+  align-items: center;
+  color: var(--quiet);
+  font-size: 13.5px;
+}
+.kit-sizes picture:nth-child(2) > img {
+  justify-self: center;
+}
+/* Never smaller than the number beside it says. */
+.kit-sizes img {
+  max-width: none;
+}
+.kit-sizes li > span {
+  position: relative;
+  padding-left: 14px;
+  white-space: nowrap;
+}
+/* A measuring line that is as tall as the logo beside it. */
+.kit-sizes li > span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: var(--size);
+  border: solid var(--accent);
+  border-width: 1px 0 1px 1px;
+  translate: 0 -50%;
+}
+@container (min-width: 800px) {
+  .kit-sizes ul {
+    display: flex;
+    justify-content: space-between;
+    padding: 28px 32px;
+  }
+  .kit-sizes li {
+    display: flex;
+    gap: 20px;
+  }
+}
+.size-32 {
+  --size: 32px;
+}
+.size-24 {
+  --size: 24px;
+}
+.size-16 {
+  --size: 16px;
+}
+.kit-sizes .size-16 > span {
+  color: var(--accent);
+  font-weight: 620;
+}
+
+/* Colours */
+.kit-palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: clip;
+}
+/* The edge lies over the colours, so the white one has it too. */
+.kit-palette {
+  position: relative;
+  box-shadow: none;
+}
+.kit-palette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  pointer-events: none;
+}
+.kit-palette > li {
+  display: grid;
+  grid-template: 148px auto / minmax(0, 1fr);
+}
+.kit-palette > li + li {
+  border-left: 1px solid var(--edge);
+}
+.kit-swatch {
+  box-shadow: inset 0 -1px var(--edge);
+}
+.fill-teal {
+  background: #2bccb4;
+}
+.fill-deep {
+  background: #028779;
+}
+.fill-black {
+  background: #171819;
+}
+.fill-white {
+  background: #fff;
+}
+.kit-palette > li > div {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 2px;
+  padding: 16px 16px 12px;
+}
+.kit-palette strong {
+  font-size: 15.5px;
+  font-weight: 620;
+}
+.kit-palette p {
+  margin-bottom: 8px;
+  color: var(--quiet);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.kit-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  margin-inline: -9px;
+  padding-inline: 9px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: 0;
+  text-align: left;
+}
+.kit-value > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kit-value svg {
+  flex: none;
+  color: var(--quiet);
+}
+.kit [data-done],
+.kit [data-done] svg {
+  color: var(--accent);
+}
+
+/* The same teals on the two backgrounds: fixed colours, because the background is the point. */
+.kit-grounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 14px;
+  overflow: clip;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.kit-grounds > .on-white {
+  --ink: #171819;
+  --quiet: #596775;
+  --edge: #1522371c;
+  --yes: #006e61;
+  --accent: #006e61;
+  --no: #c23a30;
+  --on-no: white;
+  --tick: white;
+  color: var(--ink);
+}
+.kit-grounds > .on-dark {
+  --ink: #f4f6f8;
+  --quiet: #929ca9;
+  --edge: #ffffff17;
+  --yes: #5addc7;
+  --accent: #5addc7;
+  --tick: #07080a;
+  color: var(--ink);
+}
+.kit-grounds h4 {
+  padding: 18px 20px 0;
+  color: var(--quiet);
+  font-size: 13.5px;
+  font-weight: 560;
+}
+.kit-grounds ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 22px 20px 26px;
+}
+.kit-grounds li {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  font-size: 14px;
+}
+.kit-grounds li strong {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.kit-mark {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+.kit-grounds .kit-mark {
+  width: 48px;
+  height: 48px;
+}
+.ink-teal .kit-mark {
+  color: #2bccb4;
+}
+.ink-deep .kit-mark {
+  color: #028779;
+}
+.kit-ink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 13px 20px;
+  border-top: 1px solid var(--edge);
+}
+.kit-ink p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 14px;
+}
+.kit-ink p > span:first-child {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 4px;
+}
+.kit-ink .kit-value {
+  min-width: 116px;
+}
+
+/* A tick or a cross, and what it is about */
+.kit-verdict {
+  display: inline-flex;
+  align-items: start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 20px;
+}
+.kit-verdict svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--no);
+  color: var(--on-no);
+  stroke-width: 3.4;
+}
+.kit-verdict.ok svg {
+  background: var(--yes);
+  color: var(--tick, var(--bg));
+}
+
+/* What not to do */
+.kit-dont {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 20px;
+}
+.kit-dont .kit-art {
+  --edge: var(--no);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 138px;
+  margin-bottom: 11px;
+  border-radius: 14px;
+  background: var(--card);
+}
+.kit-dont .kit-art > img,
+.kit-dont picture > img {
+  max-width: 78%;
+}
+.kit-dont .ok > .kit-art {
+  --edge: var(--yes);
+}
+/* The tick or the cross sits on the picture, so nobody takes a wrong logo for a mistake of ours. */
+.kit-dont .kit-art > svg:last-child {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--no);
+  color: var(--on-no);
+  stroke-width: 3.4;
+}
+.kit-dont .ok > .kit-art > svg:last-child {
+  background: var(--yes);
+  color: var(--bg);
+}
+.kit-dont p {
+  padding-inline: 2px;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.45;
+}
+.kit-dont .kit-mark {
+  color: var(--brand);
+}
+.wrong-stretched img {
+  transform: scale(0.95, 2.1);
+}
+.wrong-mirrored img {
+  transform: scaleX(-1);
+}
+.wrong-recoloured .top {
+  fill: #f2743d;
+}
+.wrong-recoloured .bottom {
+  fill: #7a5cf0;
+}
+.wrong-effects .kit-mark {
+  overflow: visible;
+  filter: drop-shadow(0 9px 7px #0009);
+}
+.wrong-effects .kit-mark > path {
+  fill: url("#wrong-shine");
+}
+.wrong-retyped .kit-mark {
+  width: 36px;
+  height: 36px;
+}
+.wrong-retyped b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 7.5vw, 32px);
+  font-weight: 400;
+  white-space: nowrap;
+  letter-spacing: 0;
+  min-width: 0;
+  overflow: clip;
+}
+.kit-dont .wrong-light {
+  background: #fff;
+}
+.kit-dont .wrong-light .kit-mark {
+  color: #2bccb4;
+}
+.wrong-boxed .kit-mark {
+  width: 84px;
+  height: 84px;
+  padding: 19px;
+  border: 2px solid currentColor;
+  border-radius: 20px;
+}
+
+/* The name */
+.kit-names > div {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 4px 20px;
+  align-items: center;
+  padding: 15px 20px;
+}
+.kit-names > div + div {
+  border-top: 1px solid var(--edge);
+}
+.kit-names dt .kit-verdict {
+  align-items: center;
+  gap: 13px;
+  font-size: 21px;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  line-height: 28px;
+}
+.kit-names .kit-verdict svg {
+  margin-top: 0;
+}
+.kit-names .no dt .kit-verdict > span {
+  color: var(--quiet);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.kit-names dd {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.kit-words {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: 10px;
+  padding: 20px;
+}
+.kit-words p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.kit-words button {
+  min-width: 96px;
+  margin-top: 6px;
+}
+
+/* What you may do */
+.kit-may {
+  padding: 20px 20px 22px;
+}
+.kit-may ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.kit-may li {
+  display: flex;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.kit-may li svg {
+  margin-top: 2px;
+  color: var(--quiet);
+}
+.may-check li svg {
+  color: var(--accent);
+}
+.may-close li svg {
+  color: var(--no);
+}
+.kit-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 16px 16px 16px 20px;
+}
+.kit-ask p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.kit-ask p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 4px;
+}
+.kit-ask .button {
+  flex: none;
+}
+
+.kit .text-link {
+  justify-self: start;
+  gap: 7px;
+}
+
+/* Pictures of the panel: both are equally tall. */
+.kit-shots {
+  display: grid;
+  grid-template-columns: 2880fr 832fr;
+  gap: 12px;
+  align-items: start;
+  padding: 18px 18px 2px;
+}
+.kit-shots + .kit-caption {
+  display: grid;
+  justify-content: stretch;
+}
+.kit-shots + .kit-caption > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.kit-shots img {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+@media (max-width: 1080px) {
+  .kit-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 24px;
+  }
+  .kit .toc {
+    position: static;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kit .toc a {
+    min-height: 44px;
+  }
+  /* The list does not move along here, so it marks nothing. */
+  .kit .toc a[aria-current] {
+    background: none;
+    color: inherit;
+    font-weight: inherit;
+  }
+}
+@media (max-width: 1080px) {
+  .rows .kit-file svg {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .kit-file,
+  .kit-value {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .kit {
+    padding-block: 26px 40px;
+  }
+  .kit > header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .kit-all {
+    justify-items: stretch;
+    text-align: center;
+  }
+  .kit-stage {
+    height: 136px;
+  }
+  .kit .toc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kit-body {
+    gap: 32px;
+    margin-top: 8px;
+  }
+  .kit-sections {
+    gap: 34px;
+  }
+  .kit-sections > section {
+    gap: 14px;
+  }
+  .kit h2 {
+    font-size: 25px;
+  }
+  .kit-lede {
+    margin-top: -8px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .kit-sections > section > h3 {
+    margin: 10px 0 -2px;
+  }
+  .kit-dont {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+    padding-top: 6px;
+  }
+  .kit-dont .kit-art {
+    height: 82px;
+    margin-bottom: 6px;
+  }
+  .kit-dont p {
+    font-size: 13.5px;
+  }
+  .wrong-boxed .kit-mark {
+    width: 70px;
+    height: 70px;
+    padding: 15px;
+    border-radius: 17px;
+  }
+  .kit-tiles,
+  .kit-pair,
+  .kit-three {
+    gap: 12px;
+  }
+  .kit-tiles.marks,
+  .kit-tiles.rows,
+  .kit-tiles.shots,
+  .kit-pair,
+  .kit-three,
+  .kit-grounds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kit-caption {
+    padding: 10px 12px;
+  }
+  /* The logo for light and for dark stay beside each other. */
+  .kit-tiles.wide:not(.shots) > li > .kit-art {
+    height: 88px;
+  }
+  .kit-tiles.wide:not(.shots) .kit-art img {
+    width: 74%;
+  }
+  .kit-tiles.wide:not(.shots) .kit-caption {
+    display: grid;
+    grid-template: 1fr auto / minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .kit-tiles.wide:not(.shots) .kit-files > a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  /* The marks and the logos of Pitu are the lines of one card. */
+  .kit-tiles:is(.marks, .rows) {
+    gap: 0;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--edge);
+    overflow: clip;
+  }
+  :is(.marks, .rows) > li {
+    flex-direction: row;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :is(.marks, .rows) > li + li {
+    border-top: 1px solid var(--edge);
+  }
+  .kit-tiles:is(.marks, .rows) .kit-art {
+    flex: 0 0 84px;
+    height: auto;
+    min-height: 68px;
+    border-radius: 0;
+  }
+  .kit-tiles.marks .kit-art img {
+    height: 36px;
+  }
+  .kit-tiles.rows .kit-art {
+    flex-basis: 96px;
+  }
+  .kit-tiles.rows .kit-art img {
+    height: 26px;
+  }
+  .kit-tiles:is(.marks, .rows) .kit-caption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kit-tiles:is(.marks, .rows) .kit-files > a {
+    flex: none;
+    min-width: 48px;
+    padding-inline: 9px;
+  }
+  .kit-tiles:is(.marks, .rows) .kit-file svg {
+    display: none;
+  }
+  .kit-measured {
+    padding-block: 24px 16px;
+  }
+  .kit-card > figcaption {
+    padding-block: 11px 13px;
+  }
+  .kit-sizes ul {
+    gap: 16px;
+    padding-block: 18px;
+  }
+  .kit-grounds h4 {
+    padding: 14px 16px 0;
+  }
+  .kit-grounds ul {
+    column-gap: 2px;
+    padding: 14px 16px 16px;
+  }
+  .kit-grounds li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1px 16px;
+    align-items: center;
+  }
+  .kit-grounds .kit-mark {
+    grid-row: span 2;
+    width: 36px;
+    height: 36px;
+  }
+  .kit-grounds li strong {
+    align-self: end;
+    margin: 0;
+  }
+  .kit-grounds .kit-verdict {
+    align-self: start;
+  }
+  .kit-ink {
+    padding: 4px 16px;
+  }
+  /* The button stands beside the title. */
+  .kit-words {
+    grid-template: auto auto / minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px 14px 16px;
+  }
+  .kit-words p {
+    grid-area: 2 / 1 / auto / -1;
+    padding-right: 6px;
+    line-height: 1.55;
+  }
+  .kit-words button {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+  /* The three groups are the parts of one card. */
+  .kit-three {
+    gap: 0;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+  .kit-may {
+    padding: 13px 16px 15px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kit-may + .kit-may {
+    border-top: 1px solid var(--edge);
+  }
+  .kit-may ul {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .kit-file,
+  .kit-value {
+    min-height: 44px;
+  }
+  /* The colours become rows. */
+  .kit-palette {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kit-palette > li {
+    grid-template: none / 56px minmax(0, 1fr);
+  }
+  .kit-palette > li + li {
+    border: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .kit-swatch {
+    box-shadow: inset -1px 0 var(--edge);
+  }
+  .kit-palette > li > div {
+    grid-template: none / 96px minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: baseline;
+    padding: 11px 16px 2px;
+  }
+  .kit-palette p {
+    margin-bottom: 0;
+  }
+  .kit-names > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 9px 16px;
+  }
+  .kit-names dt .kit-verdict {
+    font-size: 19px;
+    line-height: 26px;
+  }
+  .kit-names dd {
+    padding-left: 31px;
+  }
+  .kit-ask {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+}
+@media (max-width: 359px) {
+  /* Room for the clear space between the logo and the mark. */
+  .kit-sizes ul {
+    padding-inline: 16px;
+  }
+  .kit-sizes li {
+    grid-template-columns: minmax(0, 1fr) 32px 50px;
+  }
+  .kit-grounds ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kit-tiles.rows .kit-art {
+    flex-basis: 84px;
+  }
+  .kit-tiles.rows .kit-art img {
+    height: 23px;
+  }
+  .kit-tiles.wide:not(.shots) .kit-file svg {
+    display: none;
+  }
+}
+@media (max-width: 379px) {
+  .kit-palette > li > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .kit .toc a:not([aria-current]):hover,
+  .kit-value:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .kit-file:hover {
+    background: color-mix(in srgb, var(--ink) 11%, transparent);
+  }
+}

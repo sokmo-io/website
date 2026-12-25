@@ -5,6 +5,7 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
+    "brand": "node scripts/brand.mjs",
     "typecheck": "react-router typegen && tsc",
     "postbuild": "node scripts/static.mjs",
     "test": "node --test scripts/*.test.mjs"

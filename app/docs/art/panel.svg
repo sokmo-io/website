@@ -29,7 +29,7 @@
     <path d="M10 33h7m-7 4h5m-5 14h7m-7 12h7" stroke="var(--quiet,#929ca9)"/>
     <path d="M40 32h28a2 2 0 0 1 0 4h-28a2 2 0 0 1 0-4ZM40 62h38a2 2 0 0 1 0 4h-38a2 2 0 0 1 0-4Z" fill="var(--muted,#a6aeb9)"/>
     <path d="M39 40h16a1 1 0 0 1 0 2h-16a1 1 0 0 1 0-2ZM39 70h22a1 1 0 0 1 0 2h-22a1 1 0 0 1 0-2Z" fill="var(--quiet,#929ca9)" opacity="0.6"/>
-    <circle cx="102" cy="35" r="11" fill="var(--brand,#2bcbb4)" opacity="0.13"/>
+    <circle cx="102" cy="35" r="11" fill="var(--brand,#2bccb4)" opacity="0.13"/>
     <circle cx="102" cy="35" r="8" fill="var(--accent,#43d6bd)"/>
     <path d="M98.5 35l2.5 2.5 4.5-5" stroke="var(--panel,#0e1115)"/>
     <circle cx="102" cy="65" r="4" stroke="var(--quiet,#929ca9)" opacity="0.65"/>

@@ -45,6 +45,8 @@
 | `app/docs/search.ts`, `scripts/docs.mjs` | The search, and what the build reads from the guides for it (`npm test`) |
 | `app/policies/*.mdx` | Privacy (English and Malay), terms and security. Change `updated` with the text |
 | `app/changelog.json` | The entries of `/changelog`, newest first. The RSS feed is made from it |
+| `app/routes/brand.tsx`, `app/brand.ts` | The page `/brand`, and the list of the files it offers |
+| `public/brand/` | The logos, unchanged from `design/logo/` of the sokmo and the pitu repository, and the ZIP of everything. Run `npm run brand` after a change. `npm test` compares them. After new pictures of the panel, make each PNG again first: `dwebp public/images/desktop-light.webp -o x.png`, then `pngquant --quality 90-100 --speed 1 --strip -o public/brand/sokmo-desktop-light.png x.png`, and set `pictureSum` in `app/brand.ts` |
 | `app/snippets/*.mdx` | Code samples used on designed pages, highlighted at build time |
 | `app/components/` | Header, footer, sections, diagrams and the interactive examples |
 | `app/seo.ts` | Titles, descriptions, canonical URLs, Open Graph, Twitter cards and JSON-LD |

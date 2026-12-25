@@ -488,6 +488,7 @@ const columns = [
       ["Roadmap", roadmap],
       ["Discussions", repo + "/discussions"],
       ["Report a problem", repo + "/issues"],
+      ["Brand", "/brand"],
     ],
   },
   {
