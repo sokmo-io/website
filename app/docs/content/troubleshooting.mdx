@@ -16,7 +16,8 @@ The server page lists these under **Connection checks**. The command on the serv
 | Message | Fix |
 | --- | --- |
 | `Run this command as root or use sudo bash.` | Log in as root, or keep `sudo bash` at the end of the command. |
-| `Sokmo supports Ubuntu 24.04 and 26.04 LTS. This server runs ….` | Reinstall the server with one of these versions. |
+| `Sokmo supports Ubuntu 24.04 and 26.04 LTS, and this server runs …. Use a server with one of these versions.` | Create a server with one of them. An empty server can also be reinstalled at your provider. |
+| `Sokmo needs systemd. Use a server that starts Ubuntu with it.` | Choose a virtual or physical server with a normal Ubuntu image. |
 | `Use an x86-64 server.` | ARM servers don’t work. Create an x86-64 one. |
 | `Use a virtual machine instead of a container.` | Choose a plan that gives you a full virtual machine. |
 | `Needs at least 1 GB of RAM (found … MiB)` | Use a bigger server. |
@@ -28,7 +29,9 @@ After a fix, run the same command again while it is still valid.
 
 ### The command doesn’t work any more
 
-It expired after one hour, or it was already used. Choose **Get a new command** on the server page.
+The server prints `The panel did not accept this command.` The command works for one hour, and only until the panel has accepted a report. Open the server page. If the server still waits, choose **Get a new command**.
+
+After `The panel did not confirm that it got the report.`, look at the server page first. The report may have arrived. If the server still waits, run the same command again.
 
 If the panel says `Give this panel an HTTPS address first`, the panel’s own address is wrong. Set `APP_URL` in the panel’s `.env` to its `https://` address and restart it.
 
@@ -66,7 +69,7 @@ If you didn’t change anything, stop. Find out why before you trust the new key
 | Message | Fix |
 | --- | --- |
 | `None of your servers is ready yet. Open Servers to finish setup.` | Finish the setup of a server that can host apps. |
-| `This domain is already taken.` | Another site uses it. Choose another domain or change that site. |
+| `This domain is already in use. Choose another one.` | A site, a status page or the panel has it. Choose another domain, or take it away there first. |
 | `This server has no local PostgreSQL.` | Choose a database server, or create the site without a database. |
 | `No record yet` | Add the DNS record that Sokmo shows, wait, then choose **Check again**. |
 | `The A record points to …. Change it to ….` | Your DNS record has another address. Change it to the one Sokmo shows, wait, then choose **Check again**. |
@@ -85,9 +88,9 @@ The **Domains** card in the site’s **Settings** tab shows the state of each do
 
 ## GitHub and builds
 
-### No successful build of … yet
+### Sokmo found no build of … to deploy
 
-GitHub has no finished build for your branch. Open the **Actions** tab on GitHub. If there is no run, [add the build file](/docs/push-to-deploy#add-the-build-file). If a run failed, fix it there first.
+Sokmo found no finished build of your branch on GitHub that it can use. Open the **Actions** tab on GitHub. If there is no run, [add the build file](/docs/push-to-deploy#add-the-build-file). If a run failed, fix it there first. If the last good run is old, its files may have expired: run it again.
 
 ### I pushed, but nothing happened
 
@@ -126,6 +129,8 @@ The build used a newer PHP version than the site has. Make `PHP_VERSION` in `sok
 
 The site did not pass its health check. The end of the message shows the last answer.
 
+When the message says `The app itself answered on its server, but`, the app worked and the public address did not. Check the DNS record, the certificate and any proxy in front of the site.
+
 - **404:** the health path is wrong, or the app has no such page.
 - **301 or 302:** the page redirects. Use a path that answers directly.
 - **400:** the app doesn’t trust the domain. Add it to the app’s trusted hosts.
@@ -144,6 +149,7 @@ The site did not pass its health check. The end of the message shows the last an
 | `The new release crashed on start` | Open the web and worker logs. A missing setting is a common cause. |
 | `The new release was killed by signal …` | Open the web and worker logs. |
 | `The new release answered 5xx` | Open the web log and find the request that failed. |
+| `The public address answered …` | The app itself answered on its server. Check the DNS record, the web server and any proxy in front of the site. |
 
 ### Not rolled back: the server has a problem
 
@@ -171,6 +177,7 @@ The panel or one of its workers restarted in the middle. Nothing more happens to
 
 | Message | Fix |
 | --- | --- |
+| `The email or password is not right. Check both and try again.` | Check both. The message is the same when no account has this email. |
 | `That code does not match. Check the time on your phone and try the newest code.` | Turn on automatic time on your phone and wait for the next code. |
 | `That recovery code is not valid, or it was used already.` | Each code works once. Use another one. |
 | `Too many login attempts. Please try again in … seconds.` | Wait, then try again. |
