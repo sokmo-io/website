@@ -1,5 +1,41 @@
 [
   {
+    "id": "panel-25-december",
+    "date": "2026-12-25",
+    "part": "Panel",
+    "title": "Safer deploys, and protection for each site",
+    "changes": [
+      ["New", "A new release of a PHP site has to answer before visitors get it. One that fails is never shown.", 711],
+      ["New", "Protection for each site: pages that only scanners look for are refused, and visitors who ask too often are slowed down. It starts Off.", 706],
+      ["New", "Protection also checks the files that visitors send to a PHP site, before the app gets them.", 736],
+      ["New", "The first backup is made and tested as soon as you turn backups on.", 697],
+      ["New", "A site shows how its visitors arrive: straight to the server, through Cloudflare or through your own proxies.", 700],
+      ["Better", "When you confirm that it is you, the same window goes on. No second one opens on top.", 763],
+      ["Better", "Emails have a design that shows at a glance what happened.", 766],
+      ["Better", "A person who is invited to a team confirms the address with a code.", 772],
+      ["Better", "MySQL is suggested for a PHP app that does not say which database it uses.", 743],
+      ["Fixed", "A page that was open during a deploy still finds its scripts and styles.", 703],
+      ["Fixed", "A push goes live also when the message from GitHub was lost.", 735]
+    ]
+  },
+  {
+    "id": "agent-0-16-0",
+    "date": "2026-12-25",
+    "part": "Agent",
+    "version": "0.16.0",
+    "title": "Safer deploys of PHP sites",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["New", "A new release starts beside the live one and goes live only when its page answers three times in a row."],
+      ["New", "Protection for a site, and checks of the files that visitors send. Both are off until you turn them on."],
+      ["New", "Behind Cloudflare or your own proxies, a site gets the real address of each visitor."],
+      ["Better", "The agent waits up to 2 minutes while another program installs packages."],
+      ["Better", "Starting or stopping one site no longer holds up the others."],
+      ["Fixed", "A site without a first deploy no longer fails once a minute after a restart."]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.16.0"
+  },
+  {
     "id": "agent-0-15-0",
     "date": "2026-12-25",
     "part": "Agent",
@@ -93,7 +129,7 @@
     "id": "agent-first",
     "date": "2026-12-21",
     "part": "Agent",
-    "version": "0.4.0 to 0.9.0",
+    "version": "0.4.0 to 0.10.0",
     "title": "The first versions of the agent",
     "text": "The agent does the work on a server, so that the panel no longer needs root over SSH.",
     "changes": [],
