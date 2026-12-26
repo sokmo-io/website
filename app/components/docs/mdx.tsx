@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Link } from "react-router";
 import { Code } from "~/components/code";
-import { Icon } from "~/components/icons";
+import { Icon, type IconName } from "~/components/icons";
 import { image } from "~/images";
 
 function Callout({ type = "note", children }: { type?: "note" | "warning"; children: ReactNode }) {
@@ -62,6 +62,29 @@ function Table(props: ComponentProps<"table">) {
   );
 }
 
+const states: [words: RegExp, icon: IconName][] = [
+  [/^Works$/, "check"],
+  [/^Coming /, "clock"],
+  [/^(An idea for later|Not planned)$/, "minus"],
+];
+
+/** A cell that says whether something works gets an icon, so that the eye finds it. */
+function Cell({ children, ...props }: ComponentProps<"td">) {
+  const icon = typeof children === "string" && states.find(([words]) => words.test(children))?.[1];
+  return (
+    <td {...props}>
+      {icon ? (
+        <span className={"state state-" + icon}>
+          <Icon name={icon} size={16} />
+          {children}
+        </span>
+      ) : (
+        children
+      )}
+    </td>
+  );
+}
+
 function Anchor({ href = "", children, ...props }: ComponentProps<"a">) {
   return href.startsWith("/") ? (
     <Link to={href} {...props}>
@@ -99,6 +122,7 @@ export const components = {
   Screenshot,
   a: Anchor,
   table: Table,
+  td: Cell,
   ol: Steps,
   h2: heading("h2"),
   h3: heading("h3"),

@@ -5,7 +5,7 @@ import panel from "~/docs/art/panel.svg?raw";
 import push from "~/docs/art/push.svg?raw";
 import server from "~/docs/art/server.svg?raw";
 import site from "~/docs/art/site.svg?raw";
-import { groups } from "~/docs/library";
+import { tasks } from "~/docs/tasks";
 import { breadcrumbs, pageMeta, repo } from "~/seo";
 
 const description =
@@ -40,7 +40,7 @@ export default function Guides() {
         <h1>Sokmo documentation</h1>
         <p className="lede">{description}</p>
         <SearchButton className="search-field search-large">
-          <span>What do you want to do?</span>
+          <span>Search the guides</span>
           <Shortcut />
         </SearchButton>
         <p className="docs-often">
@@ -75,21 +75,21 @@ export default function Guides() {
           ))}
         </ol>
       </section>
-      <section aria-labelledby="all-guides">
-        <h2 id="all-guides">All guides</h2>
+      <section aria-labelledby="tasks">
+        <h2 id="tasks">What do you want to do?</h2>
         <div className="guide-cards">
-          {groups.map((group) => (
-            <section key={group.id} className="guide-card" aria-labelledby={group.id}>
-              <h3 id={group.id}>
+          {tasks.map(({ title, icon, links }) => (
+            <section key={title} className="guide-card" aria-label={title}>
+              <h3>
                 <span>
-                  <Icon name={group.icon} size={18} />
+                  <Icon name={icon} size={18} />
                 </span>
-                {group.section}
+                {title}
               </h3>
-              {group.pages.map((page) => (
-                <Link key={page.slug} to={page.path}>
-                  <strong>{page.title}</strong>
-                  <span>{page.description}</span>
+              {links.map(([to, task, about]) => (
+                <Link key={to} to={to}>
+                  <strong>{task}</strong>
+                  <span>{about}</span>
                   <Icon name="chevron" size={16} />
                 </Link>
               ))}

@@ -81,7 +81,7 @@ export default function Article({ params }: Route.ComponentProps) {
           <p className="crumbs">
             <Link to="/docs">Docs</Link>
             <Icon name="chevron" size={14} />
-            <Link to={"/docs#" + section.toLowerCase().replaceAll(" ", "-")}>{section}</Link>
+            <span>{section}</span>
           </p>
           <h1>{title}</h1>
           <p className="lede">{description}</p>

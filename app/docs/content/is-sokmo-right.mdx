@@ -1,0 +1,77 @@
+---
+title: Is Sokmo right for my app?
+description: See what Sokmo runs today, what is coming and what it is not made for, before you set up a server.
+section: Getting started
+order: 1.2
+---
+
+Sokmo runs Laravel apps on Ubuntu servers of your own. If your app is something else, look at the tables first.
+
+<Callout type="warning">
+
+There is no release of the panel yet, so “Works” means: it is built, and it comes with the first release, v0.2. “Coming with agent 0.17.0” also waits for the next version of the [agent](/docs/introduction#how-the-pieces-fit-together).
+
+</Callout>
+
+## In short
+
+- **A good fit:** a Laravel app on GitHub that keeps its data in PostgreSQL or MySQL and runs on one server, with or without a database server beside it.
+- **Wait a little:** your app needs Redis, Horizon, Octane, Reverb or a Node.js process, or its code is not on GitHub.
+- **Not for you:** you want containers, email hosting or a server without root access.
+
+## Your app
+
+| You have | Today | Good to know |
+| --- | --- | --- |
+| Laravel PHP | Works | PHP 8.3 to 8.6, with the version and the [extensions](/docs/laravel-php#add-an-extension) of each site |
+| Laravel for Rust or Go | Works | It runs as one program behind the web server |
+| Blade, Livewire, Inertia with React or Vue | Works | GitHub Actions builds the frontend |
+| Queue workers and the scheduler | Works | 1 to 8 [workers](/docs/queues-and-scheduler) for each site |
+| Horizon | Coming in v0.3 | It needs Redis, see below |
+| Inertia pages made on the server (SSR) | Coming in v0.3.5 | [#236](https://github.com/sokmo-io/sokmo/issues/236). The app works without it |
+| Octane | Coming in v0.3.5 | [#329](https://github.com/sokmo-io/sokmo/issues/329). PHP-FPM runs the app until then |
+| WebSockets with Reverb | Coming in v0.3.5 | [#330](https://github.com/sokmo-io/sokmo/issues/330) |
+| Node.js apps, or only a frontend | Coming in v0.3.5 | [#757](https://github.com/sokmo-io/sokmo/issues/757) and [#756](https://github.com/sokmo-io/sokmo/issues/756) |
+| Another web app, or a container | An idea for later | [#205](https://github.com/sokmo-io/sokmo/issues/205) and [#51](https://github.com/sokmo-io/sokmo/issues/51) |
+| PHP older than 8.3 | Not planned | Update the app first |
+
+## Your data
+
+| You need | Today | Good to know |
+| --- | --- | --- |
+| PostgreSQL 15 to 19 | Works | On the same server or on one of its own |
+| MySQL 9.7 or 8.4 | Works | A server has MySQL or MariaDB, not both |
+| MariaDB 12.3 or 11.8 | Coming with agent 0.17.0 | Until then, choose MySQL |
+| SQLite | Works | Sokmo doesn’t back it up yet ([#742](https://github.com/sokmo-io/sokmo/issues/742)) |
+| Backups of the database | Works | To [your own bucket](/docs/backups), encrypted |
+| Backups of uploaded files | Coming in v0.3 | [#265](https://github.com/sokmo-io/sokmo/issues/265). Copy them yourself until then |
+| Redis | Coming in v0.3 | [#49](https://github.com/sokmo-io/sokmo/issues/49). Laravel can keep queue, cache and sessions in the database |
+| MongoDB | An idea for later | [#471](https://github.com/sokmo-io/sokmo/issues/471) |
+
+## Your code and your servers
+
+| You have | Today | Good to know |
+| --- | --- | --- |
+| Code on GitHub, private or public | Works | A push [goes live](/docs/push-to-deploy) after the build |
+| Builds on your own server | Coming with agent 0.17.0 | For PHP apps without a frontend build |
+| Code at another Git address | Coming in v0.3 | [#287](https://github.com/sokmo-io/sokmo/issues/287). More for GitLab, Bitbucket and Gitea in v0.3.5 |
+| Several apps in one repository | Coming in v0.3.5 | [#402](https://github.com/sokmo-io/sokmo/issues/402) |
+| Ubuntu 24.04 or 26.04, x86-64 | Works | Rented or your own, with at least 1 GB of memory |
+| An ARM server | Coming in v0.4 | [#344](https://github.com/sokmo-io/sokmo/issues/344) |
+| One server for the panel and your sites | Coming in v0.3 | [#493](https://github.com/sokmo-io/sokmo/issues/493). Give the panel a server of its own until then |
+| One site on several servers | Coming in v0.4 | [#10](https://github.com/sokmo-io/sokmo/issues/10) |
+| Another Linux, or a container as the server | Not planned | The setup checks this before it changes anything |
+| Hosting without root access | Not planned | Sokmo sets up the whole server |
+| Mailboxes | Not planned | Your app sends its email through a mail service |
+
+## If you already run the app somewhere
+
+A guided way to move an app in is coming in v0.3 ([#454](https://github.com/sokmo-io/sokmo/issues/454)). Until then, you create the site and bring the database and the uploaded files over yourself.
+
+Use a new, empty server for it. On a machine that already runs something, setup waits and shows you what would happen to each program. Sites on a web server that Sokmo takes over stop.
+
+## If you change your mind
+
+Your apps run as normal services of Ubuntu, and visitors never go through the panel. [Leave Sokmo](/docs/leave-sokmo) says what stays on the server and how you go on.
+
+Next: [from an empty server to your first site](/docs/empty-server-to-first-site).

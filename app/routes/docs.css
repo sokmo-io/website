@@ -240,8 +240,7 @@
   color: var(--quiet);
   font-size: 14px;
 }
-.crumbs a:last-child {
-  color: var(--accent);
+.crumbs :last-child {
   font-weight: 540;
 }
 .page-actions {
@@ -318,9 +317,6 @@
   text-decoration: none;
   color: inherit;
 }
-.docs-layout article .crumbs a:last-child {
-  color: var(--accent);
-}
 .docs-layout article ul {
   padding-left: 1.35em;
   list-style: disc;
@@ -394,6 +390,19 @@
 }
 .table-scroll td {
   border-top: 1px solid var(--edge);
+}
+.state {
+  display: flex;
+  gap: 7px;
+  overflow-wrap: normal;
+}
+.state svg {
+  flex: none;
+  margin-top: 0.22em;
+  color: var(--quiet);
+}
+.state-check svg {
+  color: var(--accent);
 }
 .screenshot img {
   display: block;
@@ -597,12 +606,12 @@
   font-weight: 580;
 }
 .guide-cards {
-  columns: 2;
-  column-gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
 }
 .guide-card {
-  break-inside: avoid;
-  margin-bottom: 14px;
   padding: 6px;
   border: 1px solid var(--edge);
   border-radius: 14px;
@@ -1195,8 +1204,15 @@
   .way-text {
     padding: 13px 14px;
   }
+  .table-scroll table {
+    font-size: 14.5px;
+  }
+  .table-scroll :is(th, td) {
+    min-width: 9ch;
+    padding-inline: 10px;
+  }
   .guide-cards {
-    columns: auto;
+    grid-template-columns: minmax(0, 1fr);
   }
   .guide-card a {
     padding-block: 11px;
