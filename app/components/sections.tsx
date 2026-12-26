@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { TwoServers } from "./diagrams";
 import { Brand, Github, Icon } from "./icons";
 import { repo, roadmap } from "~/seo";
 
@@ -86,8 +87,9 @@ export function Steps() {
   return (
     <section id="how" className="wrap how">
       <h2 className="duo">
-        From a fresh server to a live release. <span>Three steps, all in the panel.</span>
+        Two servers, three steps. <span>One for the panel, one for your apps.</span>
       </h2>
+      <TwoServers />
       <ol className="steps">
         {steps.map((step, i) => (
           <li key={step.title}>
@@ -393,7 +395,7 @@ const faqs = [
   ],
   [
     "Which servers can I use?",
-    "Any x86-64 server running Ubuntu 24.04 or 26.04 LTS with at least 1 GB of memory, from DigitalOcean, Hetzner, AWS or your own hardware.",
+    "Any x86-64 server running Ubuntu 24.04 or 26.04 LTS with at least 1 GB of memory, from DigitalOcean, Hetzner, AWS or your own hardware. It has to be a full machine with a public address. Containers don’t work.",
   ],
   [
     "Do I need Docker?",

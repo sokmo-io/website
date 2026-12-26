@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { Code } from "~/components/code";
+import { OwnComputer, TwoServers } from "~/components/diagrams";
 import RunPanel from "~/snippets/run-panel.mdx";
 import Push from "~/snippets/push.mdx";
 import { Icon } from "~/components/icons";
@@ -36,10 +37,25 @@ export default function GetStarted() {
               <Link to="/docs/install">see what the installer does</Link>.
             </p>
           </aside>
-          <p className="start-guide">
-            Want to see the whole way first?{" "}
-            <Link to="/docs/empty-server-to-first-site">From an empty server to your first site</Link>
-          </p>
+        </section>
+
+        <section className="wrap ways" aria-label="Two ways to start">
+          <article>
+            <OwnComputer />
+            <h2>Look around</h2>
+            <p>Try the panel with demo data. You rent nothing.</p>
+            <Link className="text-link" to="/docs/run-locally">
+              Run Sokmo locally <Icon name="arrow" size={16} />
+            </Link>
+          </article>
+          <article>
+            <TwoServers />
+            <h2>Put an app online</h2>
+            <p>One server runs the panel. The other runs your apps and their database.</p>
+            <Link className="text-link" to="/docs/empty-server-to-first-site">
+              See the whole way <Icon name="arrow" size={16} />
+            </Link>
+          </article>
         </section>
 
         <ol className="wrap start-steps">
@@ -47,23 +63,30 @@ export default function GetStarted() {
             <div className="start-copy">
               <span className="step-number mono">01</span>
               <h2>Check what you need</h2>
-              <p>One machine for the panel, one server for your apps and a repository to deploy.</p>
+              <p>These five steps put an app online. To look around, do only the first two.</p>
             </div>
             <ul className="needs">
               <li>
-                <strong>The panel</strong>
-                <span>Rust 1.99 or later, Node.js with npm, and PostgreSQL.</span>
+                <strong>
+                  To run the panel <small>Step 2</small>
+                </strong>
+                <span>Rust 1.99 or later, PostgreSQL, and Node.js 22.18+, 24.11+ or 26+.</span>
               </li>
               <li>
-                <strong>A server</strong>
+                <strong>
+                  To connect a server <small>Step 3</small>
+                </strong>
                 <span>
-                  x86-64, Ubuntu 24.04 or 26.04 LTS with systemd, at least 1 GB of memory and 2 GB of
-                  free disk. Start with a fresh one.
+                  A new x86-64 server with Ubuntu 24.04 or 26.04 LTS, at least 1 GB of memory and 2 GB of
+                  free disk. A full machine with a public address, not a container. You sign in as root with
+                  an SSH key.
                 </span>
               </li>
               <li>
-                <strong>An app</strong>
-                <span>A Laravel app in PHP, Rust or Go in a GitHub repository.</span>
+                <strong>
+                  To deploy <small>Step 4</small>
+                </strong>
+                <span>A GitHub repository with a Laravel app in PHP, Rust or Go.</span>
               </li>
             </ul>
           </li>
@@ -73,15 +96,25 @@ export default function GetStarted() {
               <span className="step-number mono">02</span>
               <h2>Run the panel</h2>
               <p>
-                Set <code>DATABASE_URL</code> in <code>.env</code> to your PostgreSQL database. Make your
-                account with <code>sokmo:install</code>: it asks for your name, email, team and password. Then
-                open <code>http://localhost:8000</code> and sign in.
+                Set <code>DATABASE_URL</code> in <code>.env</code> to your PostgreSQL database.{" "}
+                <code>sokmo:install</code> makes your account. For the demo data, run <code>db:seed</code> in
+                its place. Then open <code>http://localhost:8000</code> and sign in.
               </p>
               <Link className="text-link" to="/docs/run-locally">
                 Run Sokmo locally <Icon name="arrow" size={16} />
               </Link>
             </div>
-            <RunPanel components={{ pre: Code }} />
+            <div className="start-side">
+              <aside className="notice" aria-label="For real servers">
+                <Icon name="info" />
+                <p>
+                  <strong>For real servers, start with the address.</strong> They have to reach the panel, so
+                  set <code>APP_URL</code> to a public <code>https://</code> address. A computer at home
+                  usually has none. From v0.2 on, the installer sets it up on your first server.
+                </p>
+              </aside>
+              <RunPanel components={{ pre: Code }} />
+            </div>
           </li>
 
           <li>
@@ -89,14 +122,14 @@ export default function GetStarted() {
               <span className="step-number mono">03</span>
               <h2>Connect a server</h2>
               <p>
+                First add your public SSH key under <strong>Settings → SSH keys</strong>. If you sign in to the
+                server with this key, the setup starts by itself.
+              </p>
+              <p>
                 Open <strong>Servers</strong>, choose <strong>Add a server</strong> and pick a role.
                 Run the one-time command Sokmo gives you on the server. Setup checks the machine,
                 switches SSH to keys only and installs PostgreSQL, Nginx or Caddy, and the signed agent.
                 You can add MySQL later, on the server’s <strong>Databases</strong> tab or with a new site.
-              </p>
-              <p>
-                The server has to reach your panel, so <code>APP_URL</code> must be a public{" "}
-                <code>https://</code> address. Without one, look around with the demo data first.
               </p>
               <Link className="text-link" to="/docs/connect-server">
                 Connect a server <Icon name="arrow" size={16} />
