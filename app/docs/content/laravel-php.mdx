@@ -35,11 +35,11 @@ You can choose PHP 8.3, 8.4, 8.5 or 8.6. The list shows how long each one gets f
   phone={[700, 1354]}
 />
 
-5. Set `PHP_VERSION` in the build file to the same version and push.
+5. If GitHub Actions builds the app, set `PHP_VERSION` in the build file to the same version and push. If its server builds it, choose **Deploy now**.
 
 Sokmo starts the new version beside the running site. The site moves only when its health page answers. If it doesn’t, the site stays on the old version. Workers finish their current job first, and deploys wait until the change is done.
 
-If you go to an older version, change the build file first.
+If you go to an older version and GitHub Actions builds the app, change the build file first.
 
 ## Change limits
 
@@ -103,6 +103,6 @@ If you run `config:cache` by hand, the site uses it after the next deploy or res
 
 ## What it does not do
 
-- Sokmo sets up databases in PostgreSQL and MySQL. For another one, choose **Somewhere else, or none** for the database when you create the site, and enter your own server in the [environment](/docs/environment).
+- Sokmo sets up databases in PostgreSQL, MySQL, MariaDB and SQLite. For another one, open **A database somewhere else, or none** when you create the site, choose **Somewhere else, or none**, and enter your own server in the [environment](/docs/environment).
 - Sokmo runs your web pages, queue workers and scheduler. It doesn’t run Horizon, Octane, Reverb or an Inertia SSR server yet.
 - The web server never runs or shows a PHP file by its name, such as `/info.php`. All pages go through Laravel.

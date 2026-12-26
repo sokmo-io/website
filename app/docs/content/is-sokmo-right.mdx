@@ -9,13 +9,13 @@ Sokmo runs Laravel apps on Ubuntu servers of your own. If your app is something 
 
 <Callout type="warning">
 
-There is no release of the panel yet, so “Works” means: it is built, and it comes with the first release, v0.2. “Coming with agent 0.17.0” also waits for the next version of the [agent](/docs/introduction#how-the-pieces-fit-together).
+There is no release of the panel yet, so “Works” means: it is built, and it comes with the first release, v0.2.
 
 </Callout>
 
 ## In short
 
-- **A good fit:** a Laravel app on GitHub that keeps its data in PostgreSQL or MySQL and runs on one server, with or without a database server beside it.
+- **A good fit:** a Laravel app on GitHub that keeps its data in PostgreSQL, MySQL or MariaDB and runs on one server, with or without a database server beside it.
 - **Wait a little:** your app needs Redis, Horizon, Octane, Reverb or a Node.js process, or its code is not on GitHub.
 - **Not for you:** you want containers, email hosting or a server without root access.
 
@@ -41,7 +41,7 @@ There is no release of the panel yet, so “Works” means: it is built, and it 
 | --- | --- | --- |
 | PostgreSQL 15 to 19 | Works | On the same server or on one of its own |
 | MySQL 9.7 or 8.4 | Works | A server has MySQL or MariaDB, not both |
-| MariaDB 12.3 or 11.8 | Coming with agent 0.17.0 | Until then, choose MySQL |
+| MariaDB 12.3 or 11.8 | Works | It needs [agent 0.17.0](/docs/introduction#what-needs-a-newer-agent) |
 | SQLite | Works | Sokmo doesn’t back it up yet ([#742](https://github.com/sokmo-io/sokmo/issues/742)) |
 | Backups of the database | Works | To [your own bucket](/docs/backups), encrypted |
 | Backups of uploaded files | Coming in v0.3 | [#265](https://github.com/sokmo-io/sokmo/issues/265). Copy them yourself until then |
@@ -53,7 +53,7 @@ There is no release of the panel yet, so “Works” means: it is built, and it 
 | You have | Today | Good to know |
 | --- | --- | --- |
 | Code on GitHub, private or public | Works | A push [goes live](/docs/push-to-deploy) after the build |
-| Builds on your own server | Coming with agent 0.17.0 | For PHP apps without a frontend build |
+| Builds on your own server | Works | For PHP apps [without a frontend build](/docs/push-to-deploy#build-on-your-own-server) |
 | Code at another Git address | Coming in v0.3 | [#287](https://github.com/sokmo-io/sokmo/issues/287). More for GitLab, Bitbucket and Gitea in v0.3.5 |
 | Several apps in one repository | Coming in v0.3.5 | [#402](https://github.com/sokmo-io/sokmo/issues/402) |
 | Ubuntu 24.04 or 26.04, x86-64 | Works | Rented or your own, with at least 1 GB of memory |

@@ -31,7 +31,7 @@ Sokmo saves each server’s SSH host key during setup. If the server ever shows 
 ## What keeps sites apart
 
 - **Files.** A site’s services see only their own home folder under `/home`.
-- **Database.** Each site has its own PostgreSQL user, database and random password.
+- **Database.** Each site has its own database, database user and random password. SQLite is a file in the site’s folder.
 - **Memory.** Services have memory and process limits, so one broken app is less likely to stop the server.
 - **Network.** A site’s user can’t open the local ports of other sites.
 - **Cloud metadata.** Site users can’t reach the addresses where cloud providers offer server credentials.
@@ -50,7 +50,9 @@ Access tokens and recovery codes are saved as hashes. Sokmo can check them but c
 
 ## What Sokmo checks before a deploy
 
-Sokmo deploys a build only if GitHub signed the message, the build succeeded, and it came from a push or manual run on the site’s own repository and branch. It compares the download with the SHA-256 checksum from the build.
+Sokmo deploys only if GitHub signed the message and it came from the site’s own repository and branch. With GitHub Actions, the build must have succeeded after a push or a manual run, and Sokmo compares the download with the SHA-256 checksum from the build.
+
+An app can also be built on its own server. That build runs as a user of its own, which can’t read your sites, their secrets or their databases, and can’t connect to the server or to private networks. It can reach the internet, because packages come from there.
 
 This doesn’t check your code. Anyone who can push to that branch can put code on your server. Protect the branch on GitHub.
 

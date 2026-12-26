@@ -3,8 +3,8 @@ import { Icon } from "./icons";
 
 const steps = [
   ["Push", "branch", "GitHub receives a new commit."],
-  ["Build", "build", "GitHub Actions builds the release."],
-  ["Verify", "shield", "Sokmo checks the download against its digest."],
+  ["Build", "build", "GitHub Actions or your own server builds the release."],
+  ["Verify", "shield", "Sokmo checks that the release is whole."],
   ["Migrate", "database", "Running database migrations."],
   ["Switch", "switch", "Switching releases and restarting services."],
   ["/up", "pulse", "Checking the new release."],

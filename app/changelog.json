@@ -1,5 +1,69 @@
 [
   {
+    "id": "agent-0-17-0",
+    "date": "2026-12-27",
+    "part": "Agent",
+    "version": "0.17.0",
+    "title": "Builds on your own server, and MariaDB",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["New", "A Laravel PHP app can be built on its own server. A build has limits for memory, disk and time, so your sites come first."],
+      ["New", "MariaDB 12.3 and 11.8, with backups that are tested like those of PostgreSQL and MySQL."],
+      ["New", "The server says why a domain has no certificate yet."],
+      ["New", "With Nginx, a certificate is also renewed when Cloudflare sends every visitor to HTTPS."],
+      ["Better", "Waiting updates of Nginx and Caddy are counted, and the keys of the package sources are renewed before they end."],
+      ["Better", "While a Rust or Go app restarts behind Caddy, new requests wait for up to 30 seconds instead of 10."],
+      ["Better", "A new PostgreSQL database is always in UTF-8."],
+      ["Better", "Composer comes with the first build and stays up to date by itself."],
+      ["Fixed", "An installation of MySQL or MariaDB that was cut off is finished by the next try."],
+      ["Fixed", "A PHP site that restarts right after a deploy no longer hangs for 30 seconds."]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.17.0"
+  },
+  {
+    "id": "panel-27-december",
+    "date": "2026-12-27",
+    "part": "Panel",
+    "title": "Themes, recovery files and pages that say what is wrong",
+    "text": "Failed jobs of MySQL and MariaDB, queue names with more than 64 characters and the PHP repair need sokmo-agent 0.17.0.",
+    "changes": [
+      ["New", "Five themes, and your own: choose the colours and the corners, and share a theme as a file.", 893],
+      ["New", "Sokmo copies its own data every night. A recovery file brings the panel back on a new server.", 919],
+      ["New", "The owner can download the app key of a site, which a restored database may need.", 973],
+      ["New", "The Queue page works with every queue connection, such as Amazon SQS and Redis, and says why jobs fail.", 971],
+      ["New", "Pages where you may be stuck lead to the right guide.", 973],
+      ["Better", "The Backups page says in one sentence whether your data is safe, and what to do if not.", 975],
+      ["Better", "Before the first deploy, Sokmo names a missing build file, a wrong DNS record and keys that only you know.", 942],
+      ["Better", "Sokmo names the setting at Cloudflare that keeps visitors away.", 964],
+      ["Better", "A new version stays live when only the way to it is broken, and going back would repair nothing.", 972],
+      ["Better", "The sign-in belongs to the exact address of the panel. Everybody signs in once more after the update.", 971],
+      ["Fixed", "An app key that the server already has is never replaced without asking.", 967],
+      ["Fixed", "A pasted .env no longer takes the log of a site away.", 920]
+    ]
+  },
+  {
+    "id": "panel-26-december",
+    "date": "2026-12-26",
+    "part": "Panel",
+    "title": "Push without a build file",
+    "text": "Builds on a server, MariaDB, the reason for a missing certificate, the new counts of updates and the list of copies need sokmo-agent 0.17.0.",
+    "changes": [
+      ["New", "A Laravel PHP app without a build script can be built on its own server. You push, and Sokmo puts it live.", 793],
+      ["New", "MariaDB for a server and for a site.", 783],
+      ["New", "A domain without a certificate says why, and what to do.", 847],
+      ["New", "A release of the panel that closes a security problem shows at once, and as urgent.", 848],
+      ["Better", "The Updates page also counts what waits for Nginx and Caddy, and says which updates you have to install yourself.", 859],
+      ["Better", "When you delete a site with its database, the page names every copy of it on the server.", 867],
+      ["Better", "Composer on your servers stays up to date by itself, and you can go back to the version before.", 829],
+      ["Better", "Error messages say what happened and what to do next.", 832],
+      ["Better", "A server whose agent is newer than the panel no longer looks broken.", 850],
+      ["Fixed", "A push that comes while you deploy by hand is no longer lost.", 811],
+      ["Fixed", "After a rollback, a late message from GitHub no longer brings the old code back.", 834],
+      ["Fixed", "Restoring a backup by hand stops when a database with that name exists. For MySQL and MariaDB, it could replace its tables.", 836],
+      ["Fixed", "A restore test that makes way for a deploy runs again later.", 844]
+    ]
+  },
+  {
     "id": "panel-25-december",
     "date": "2026-12-25",
     "part": "Panel",
@@ -75,12 +139,7 @@
     "part": "Panel",
     "title": "Laravel in PHP",
     "text": "Sites in PHP stand beside those in Rust and Go, with a page that shows what their settings mean for the memory of the server.",
-    "image": {
-      "name": "php",
-      "alt": "The PHP page of a site: version 8.5, and a bar that shows how much of the server’s memory the site can use.",
-      "size": [1964, 940],
-      "phone": [1170, 1410]
-    },
+    "image": {"name": "php", "alt": "The PHP page of a site: version 8.5, and a bar that shows how much of the server’s memory the site can use.", "size": [1964, 940], "phone": [1170, 1410]},
     "changes": [
       ["New", "Create, deploy and run Laravel PHP sites.", 310],
       ["New", "Values and extensions for each site, with the effect on the server.", 386],
@@ -96,12 +155,7 @@
     "date": "2026-12-22",
     "part": "Panel",
     "title": "Backups, alerts and status pages",
-    "image": {
-      "name": "status",
-      "alt": "A new status page: its name, and the sites that visitors will see on it.",
-      "size": [2048, 1320],
-      "phone": [1170, 1980]
-    },
+    "image": {"name": "status", "alt": "A new status page: its name, and the sites that visitors will see on it.", "size": [2048, 1320], "phone": [1170, 1980]},
     "changes": [
       ["New", "Backups on a schedule, encrypted, in your own storage.", 239],
       ["New", "Restore a backup beside the live database.", 303],
@@ -132,7 +186,9 @@
     "version": "0.4.0 to 0.10.0",
     "title": "The first versions of the agent",
     "text": "The agent does the work on a server, so that the panel no longer needs root over SSH.",
-    "changes": [],
+    "changes": [
+
+    ],
     "link": "https://github.com/sokmo-io/sokmo/blob/main/CHANGELOG.md#sokmo-agent"
   }
 ]

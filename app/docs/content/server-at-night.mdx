@@ -125,7 +125,8 @@ There is no message only for this. A certificate that ended makes the health che
 
 1. Open the site’s **Settings** tab and look at **Domains**.
 2. If a domain says **Waiting for DNS** or **Leads somewhere else**, its record is wrong. [Correct it](/docs/troubleshooting#a-domain-is-not-live).
-3. Check that ports 80 and 443 are open, also in the firewall at your provider.
+3. If it says **No certificate yet**, read the reason below it. It names one thing to do.
+4. Check that ports 80 and 443 are open, also in the firewall at your provider.
 
 The server asks for a new certificate again by itself. On a server with Nginx, this lists the certificates and their dates:
 
@@ -164,6 +165,6 @@ sudo journalctl -u sokmo-web -n 50 --no-pager
 
 <Callout>
 
-**Where it stops**, **Start MySQL** and the **Security** tab need agent 0.15.0 on the server. See [what needs a newer agent](/docs/introduction#what-needs-a-newer-agent).
+**Where it stops**, **Start MySQL** and the **Security** tab need agent 0.15.0 on the server. For MariaDB and for the reason under **No certificate yet**, it is 0.17.0. See [what needs a newer agent](/docs/introduction#what-needs-a-newer-agent).
 
 </Callout>

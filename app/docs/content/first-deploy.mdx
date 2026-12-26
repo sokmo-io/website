@@ -17,7 +17,7 @@ Is this your first time with Sokmo? [From an empty server to your first site](/d
 
 ### Laravel PHP
 
-Your app needs no change for the web server. Commit `composer.lock`, and `package-lock.json` if you build with npm. Sokmo sets up its database in PostgreSQL, or in MySQL when the server has it.
+Your app needs no change for the web server. Commit `composer.lock`, and `package-lock.json` if you build with npm. Sokmo sets up its database in MySQL, MariaDB, PostgreSQL or SQLite. MariaDB needs Laravel 11 or later.
 
 ### Laravel for Rust and Laravel for Go
 
@@ -65,19 +65,36 @@ The app can only read your code, your Actions builds and basic repository detail
   phone={[700, 1338]}
 />
 
-3. If the repository has no build file, the page shows [**Add the build file**](/docs/push-to-deploy#add-the-build-file). You can also do that after you create the site.
-4. Under **Site details**, choose the **Server** and enter the **Web address**.
-5. Add the DNS record that Sokmo shows. No domain yet? Choose **Use a temporary address**.
-6. Check the site name. It also names the folder and services on the server, and those stay the same if you rename the site later.
-7. Choose the **Database**: **This server**, **A database server** or **None**.
-8. Choose **Create site**.
+3. Under **Site details**, choose the **Server** and enter the **Web address**.
+4. Add the DNS record that Sokmo shows. No domain yet? Choose **Use a temporary address**.
+5. Check the site name. It also names the folder and services on the server, and those stay the same if you rename the site later.
 
 <Screenshot
   name="site-details"
-  alt="The card Site details. The web address is marked 4, Use a temporary address 5, the name 6, the choice of database 7 and Create site 8."
-  size={[1532, 1636]}
-  phone={[700, 1886]}
+  alt="The card Site details. The web address is marked 3, Use a temporary address 4 and the name 5."
+  size={[1532, 1110]}
+  phone={[700, 1362]}
 />
+
+6. For a PHP app, choose **Where it is built**. **On this server** needs nothing else, but it isn’t possible for [every app](/docs/push-to-deploy#how-it-works). With **GitHub Actions**, the repository needs a build file. If it has none, the page shows [**Add the build file**](/docs/push-to-deploy#add-the-build-file). Rust and Go apps always need that file. You can also add it after you create the site.
+
+<Screenshot
+  name="site-build"
+  alt="The card Where it is built, with On this server and GitHub Actions. On this server is suggested, chosen and marked 6."
+  size={[1532, 666]}
+  phone={[700, 716]}
+/>
+
+7. Under **Database**, choose **MySQL**, **MariaDB**, **PostgreSQL** or **SQLite**. Sokmo suggests the one that your app uses, and installs it if the server doesn’t have it. A server can have MySQL or MariaDB, not both. For a separate database server, your own database or none, open **A database somewhere else, or none**.
+
+<Screenshot
+  name="site-database"
+  alt="The card Database with MySQL, MariaDB, PostgreSQL and SQLite. PostgreSQL is suggested, because the app uses it. It is chosen and marked 7."
+  size={[1532, 1256]}
+  phone={[700, 1580]}
+/>
+
+8. Choose **Create site**.
 
 If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If the app is in a folder of the repository, Sokmo can’t build it yet. You can choose **Use my own workflow** and write a build that packs only that folder.
 
@@ -108,7 +125,7 @@ Sokmo creates a Linux user, the database, the services and the web server’s se
   phone={[700, 678]}
 />
 
-3. **First deploy.** Choose **Deploy now** if GitHub has a finished build. If not, [add the build file](/docs/push-to-deploy) and push. The first successful build then goes live by itself.
+3. **First deploy.** Choose **Deploy now**. If the server builds the app, it now builds the newest commit. With GitHub Actions, you need a finished build first. If there is none, [add the build file](/docs/push-to-deploy#add-the-build-file) and push. The first successful build then goes live by itself.
 
 <Callout>
 
@@ -127,12 +144,12 @@ When the site works, its page says **Up · 200**. Use the tabs to find its logs,
 
 ## Change the domain later
 
-Open the site’s **Settings** tab. Under **Domains**, choose **Add domain** and add the DNS record that Sokmo shows. Each domain shows its state, such as **Live** or **Waiting for DNS**. Another domain can show the same site or redirect to the main one. Choose **Make main** to change the main domain.
+Open the site’s **Settings** tab. Under **Domains**, choose **Add domain** and add the DNS record that Sokmo shows. Each domain shows its state, such as **Live** or **Waiting for DNS**. If its certificate doesn’t come, you read why and what to do. Another domain can show the same site or redirect to the main one. Choose **Make main** to change the main domain.
 
 ## Delete a site
 
 1. Open the site’s **Settings** tab and choose **Delete site**.
-2. Read what is deleted for good. This includes uploaded files and `.env`. A PostgreSQL or MySQL database stays, unless you tick **Also delete the database**. A SQLite database is a file of the site and is deleted with it, so copy it first. Choose **Continue**.
+2. Read what is deleted for good. This includes uploaded files and `.env`. A PostgreSQL, MySQL or MariaDB database stays, unless you tick **Also delete the database**. A SQLite database is a file of the site and is deleted with it, so copy it first. Choose **Continue**.
 3. Type the site’s name and choose **Delete site**.
 
 Sokmo doesn’t make a backup first. Backups you already have stay. Only owners and admins can delete a site.

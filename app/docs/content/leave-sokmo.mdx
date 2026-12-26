@@ -92,6 +92,7 @@ Run these as root:
 | Restart a site and its workers | `systemctl restart shop-web 'shop-worker@*'` |
 | Copy a PostgreSQL database | `sudo -u postgres pg_dump -Fc shop > shop.dump` |
 | Copy a MySQL database | `mysqldump --single-transaction --set-gtid-purged=OFF shop > shop.sql` |
+| Copy a MariaDB database | `mariadb-dump --single-transaction shop > shop.sql` |
 | See the certificates, with Nginx | `certbot certificates` |
 | Add or change a domain | Edit the site’s file of Nginx or Caddy, then `systemctl reload nginx` or `systemctl reload caddy` |
 

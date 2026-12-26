@@ -63,7 +63,7 @@ Sokmo picks Secret for names that look sensitive, such as `APP_KEY` or `MAIL_PAS
 | `SESSION_DRIVER` | `database` |
 | `DATABASE_URL` | Your database, with a random password |
 
-A PHP site also gets `DB_CONNECTION`, which names its database program: `pgsql` for PostgreSQL or `mysql` for MySQL. `DB_URL` has the same address as `DATABASE_URL`.
+A PHP site also gets `DB_CONNECTION`, which names its database program: `pgsql` for PostgreSQL, `mysql` for MySQL or `mariadb` for MariaDB. `DB_URL` has the same address as `DATABASE_URL`.
 
 A PHP site with SQLite gets `DB_CONNECTION` set to `sqlite` and `DB_DATABASE` with the path of its file, and no `DATABASE_URL` or `DB_URL`.
 
@@ -103,14 +103,16 @@ You reach the database through SSH. It is never open to the internet for this.
   phone={[700, 412]}
 />
 
-3. Open the **Database** tab and copy the **SSH tunnel** command. Run it and keep it open.
-4. Point your database app at the **Connection URL** on the same page.
+3. Open the **Database** tab. Under **Look inside from your computer**, copy the command that opens the tunnel. Run it in a terminal and leave it open.
+4. Choose **Copy connection** and paste it into your database app. It has host, port, name, user and password.
 
 <Screenshot
   name="database-connect"
-  alt="The card Connect from your computer. Copy SSH tunnel is marked 3, and Copy Connection URL is marked 4."
-  size={[1476, 476]}
-  phone={[700, 600]}
+  alt="The card Look inside from your computer. Copy, next to the tunnel command, is marked 3, and Copy connection is marked 4."
+  size={[1476, 536]}
+  phone={[700, 640]}
 />
 
-The password is the one inside `DATABASE_URL`. That value is a Secret, so the panel can’t show it. Someone with SSH access to the site can read it from the site’s `shared/.env` file.
+Only owners and admins see **Copy connection**. They can also choose **Show password**. Anyone else with SSH access to the site can read the password in the site’s `shared/.env` file.
+
+The tunnel uses port 5433 on your computer for PostgreSQL and 3307 for MySQL and MariaDB.

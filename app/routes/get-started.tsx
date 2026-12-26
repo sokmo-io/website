@@ -129,7 +129,8 @@ export default function GetStarted() {
                 Open <strong>Servers</strong>, choose <strong>Add a server</strong> and pick a role.
                 Run the one-time command Sokmo gives you on the server. Setup checks the machine,
                 switches SSH to keys only and installs PostgreSQL, Nginx or Caddy, and the signed agent.
-                You can add MySQL later, on the server’s <strong>Databases</strong> tab or with a new site.
+                You can add MySQL or MariaDB later, on the server’s <strong>Databases</strong> tab or with a new
+                site.
               </p>
               <Link className="text-link" to="/docs/connect-server">
                 Connect a server <Icon name="arrow" size={16} />
@@ -149,9 +150,13 @@ export default function GetStarted() {
               <span className="step-number mono">04</span>
               <h2>Create a site</h2>
               <p>
-                Pick a repository and branch from GitHub. Sokmo reads what the app is, fills in the
-                form and writes the build workflow for it. Add that file to the repository as{" "}
-                <code>.github/workflows/sokmo.yml</code>. These are the templates.
+                Pick a repository and branch from GitHub. Sokmo reads what the app is and fills in the
+                form. A Laravel PHP app without a <code>build</code> script in <code>package.json</code> can
+                be built on its own server, with nothing to add.
+              </p>
+              <p>
+                For any other app, Sokmo writes a build file for GitHub Actions. Add it to the repository
+                as <code>.github/workflows/sokmo.yml</code>. These are the templates.
               </p>
               <Link className="text-link" to="/docs/first-deploy">
                 Your first site and deploy <Icon name="arrow" size={16} />
@@ -187,8 +192,8 @@ export default function GetStarted() {
               <span className="step-number mono">05</span>
               <h2>Push</h2>
               <p>
-                GitHub Actions builds the release. Sokmo verifies it, runs migrations, switches traffic
-                and checks <code>/up</code>. If the check fails, the last good release goes back
+                GitHub Actions or your own server builds the release. Sokmo verifies it, runs migrations,
+                switches traffic and checks <code>/up</code>. If the check fails, the last good release goes back
                 automatically, and the Diary says why.
               </p>
               <Link className="text-link" to="/docs/rollbacks">

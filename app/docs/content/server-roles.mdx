@@ -35,7 +35,7 @@ Version 18 is the default. A server keeps the major version it was added with. U
 
 ## Separate the database
 
-Connect one server as **Database only** and one or more as **App only**, in the same project. When you create a site on an app server, choose **A database server** for its database. Sokmo then:
+Connect one server as **Database only** and one or more as **App only**, in the same project. When you create a site on an app server, choose its database, such as **PostgreSQL**. It goes to the database server by itself. Sokmo then:
 
 - creates the site’s database and role on the database server through the agent, with a random password;
 - allows PostgreSQL on port `5432` only from that app server’s address, in the firewall and in a Sokmo block of `pg_hba.conf` with `scram-sha-256`;
