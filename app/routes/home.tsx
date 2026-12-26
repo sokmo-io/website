@@ -75,7 +75,8 @@ export default function Home() {
         <section id="deploy" className="wrap deploy">
           <h2>What happens when you push?</h2>
           <p>
-            GitHub Actions builds your release. Sokmo verifies it, runs migrations and switches traffic.
+            GitHub Actions or your own server builds the release. Sokmo verifies it, runs migrations and
+            switches traffic.
             Try both releases to see how the <code>/up</code> check decides which one stays live.
           </p>
           <Pipeline />
@@ -162,15 +163,14 @@ export default function Home() {
               v0.2 <span>First public release, in development</span>
             </h3>
             <p>
-              Laravel in PHP, Rust and Go, PostgreSQL, MySQL or MariaDB, Nginx or Caddy, backups with
-              restore, status pages, a one-line installer and one-click updates.
+              Laravel in PHP, Rust and Go, PostgreSQL, MySQL or MariaDB, Nginx or Caddy, builds on your
+              own server, backups with restore, status pages, a one-line installer and one-click updates.
             </p>
             <h3>
               v0.3 <span>Move your app in</span>
             </h3>
             <p>
-              Uploads in the backups, code from any Git address, builds on your own server and help to
-              bring an existing app in.
+              Uploads in the backups, code from any Git address and help to bring an existing app in.
             </p>
           </div>
         </section>

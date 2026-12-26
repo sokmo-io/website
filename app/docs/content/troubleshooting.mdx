@@ -70,7 +70,7 @@ If you didn’t change anything, stop. Find out why before you trust the new key
 | --- | --- |
 | `None of your servers is ready yet. Open Servers to finish setup.` | Finish the setup of a server that can host apps. |
 | `This domain is already in use. Choose another one.` | A site, a status page or the panel has it. Choose another domain, or take it away there first. |
-| `This server has no local PostgreSQL.` | Choose a database server, or create the site without a database. |
+| `This server has no local PostgreSQL.` | Choose a database server, or create the site without a database. The message can also name MySQL or MariaDB. |
 | `No record yet` | Add the DNS record that Sokmo shows, wait, then choose **Check again**. |
 | `The A record points to …. Change it to ….` | Your DNS record has another address. Change it to the one Sokmo shows, wait, then choose **Check again**. |
 | `Sokmo cannot deploy from a folder yet` | The app is not at the top of the repository. Choose another repository, or write your own workflow. |
@@ -83,7 +83,8 @@ The **Domains** card in the site’s **Settings** tab shows the state of each do
 | --- | --- |
 | `Waiting for DNS` | Add the record that Sokmo shows at the company where you bought the domain. |
 | `Leads somewhere else` | Change the record. If the domain is behind a proxy, turn the proxy off until it is live. |
-| `Certificate on its way` | Wait a minute. If it takes longer, check that ports 80 and 443 are open. |
+| `Certificate on its way` | Wait a minute. If the server still waits before it asks for one, the text below says why. |
+| `No certificate yet` | The text below says what stopped it and what to do. For example, a `CAA` record forbids it, port 80 or 443 is closed, or there were too many certificates for the domain. You also see the last try and the next one. |
 | `The app refuses it` | The app answers only the domain in `APP_URL`. Let this domain redirect, or make it the main one. |
 
 ## GitHub and builds
@@ -96,8 +97,8 @@ Sokmo found no finished build of your branch on GitHub that it can use. Open the
 
 Check these in order:
 
-1. The build succeeded on GitHub.
-2. The branch in `sokmo.yml` is the same as the site’s branch.
+1. You pushed to the site’s branch.
+2. If GitHub Actions builds the app, the build succeeded on GitHub, and `sokmo.yml` names the same branch.
 3. The GitHub App is installed on this repository. Look in **Connections → GitHub**.
 4. GitHub can reach your panel over HTTPS.
 
@@ -115,6 +116,19 @@ The build on GitHub says `target/release/… not found. Set BINARY_NAME to the b
 
 The full message ends with `at its top level.` The site’s binary name is different from `BINARY_NAME` in `sokmo.yml`. Make them the same.
 
+### The server did not build the app
+
+The page of the deploy says why, and has a button for what helps.
+
+| What stopped it | Fix |
+| --- | --- |
+| It needed more memory | Choose the button that allows more and builds again. |
+| Too little free memory or disk space | Free some space, wait until the server is quieter, or build with GitHub Actions. |
+| A package needs a sign-in | Add it under **Settings → Build → Sign-in for private packages**. |
+| `composer.lock does not fit composer.json` | Run `composer update` on your computer and push both files. |
+
+An app with a `build` script in `package.json` can’t be built on its server yet. Choose **GitHub Actions** under **Settings → Build**.
+
 ## Deploys
 
 ### This release needs PHP extensions that PHP … on this server does not have
@@ -123,7 +137,7 @@ The full message names them. Open the deploy and choose the button that adds the
 
 ### Your Composer dependencies require a PHP version …
 
-The build used a newer PHP version than the site has. Make `PHP_VERSION` in `sokmo.yml` and the version on the site’s **PHP** tab the same.
+The build used a newer PHP version than the site has. Make `PHP_VERSION` in `sokmo.yml` and the version on the site’s **PHP** tab the same. If the server builds the app, it uses the version of the site: choose **Deploy now**.
 
 ### … did not answer 200 within 30 seconds
 

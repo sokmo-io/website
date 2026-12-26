@@ -60,7 +60,7 @@ const steps = [
   },
   {
     title: "Link a repository",
-    text: "Pick a repository and branch. Sokmo reads what the app is and what it uses, fills in the form and writes the build workflow.",
+    text: "Pick a repository and branch. Sokmo reads what the app is and what it uses, fills in the form and writes a build file if the app needs one.",
     visual: (
       <div className="step-visual">
         <Github />
@@ -71,7 +71,7 @@ const steps = [
   },
   {
     title: "Push to deploy",
-    text: "GitHub Actions builds the release. Sokmo verifies it, migrates, switches traffic and checks /up, or puts the last good release back.",
+    text: "GitHub Actions or your own server builds the release. Sokmo verifies it, migrates, switches traffic and checks /up, or puts the last good release back.",
     visual: (
       <div className="step-visual">
         <span className="pill live">
