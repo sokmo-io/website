@@ -19,7 +19,9 @@ Sokmo supports three kinds of Laravel app:
 - **Laravel for Rust**.
 - **Laravel for Go**.
 
-Your apps run as systemd services behind Caddy or Nginx, with HTTPS. Sokmo can set up PostgreSQL 15 to 19 for them. You don’t need Docker.
+Your apps run as systemd services behind Caddy or Nginx, with HTTPS. Sokmo can set up PostgreSQL 15 to 19 or MySQL for them. You don’t need Docker.
+
+[Is Sokmo right for my app?](/docs/is-sokmo-right) lists what works today, what is coming and what is not planned.
 
 Use an x86-64 server running Ubuntu 24.04 or 26.04 LTS, rented or your own.
 
@@ -29,14 +31,14 @@ The agent is the small program that Sokmo installs on each server. Servers updat
 
 - Laravel PHP sites.
 - Nginx as the web server of a server.
-- PostgreSQL 15 and 16.
+- PostgreSQL 15 and 16, and MySQL.
 - Restoring a backup, and testing one.
 - Live logs, and the logs of a server.
 
 ## How the pieces fit together
 
 - The **panel** manages teams, servers and sites. Its Diary records changes made by people, coding agents and Sokmo itself.
-- A **server** runs your apps, PostgreSQL or both. After setup, a small signed agent does the work that needs root.
+- A **server** runs your apps, their databases or both. After setup, a small signed agent does the work that needs root.
 - A **site** ties a GitHub repository and branch to a server. It has its own web service, queue workers and scheduler.
 - A **release** is a build of one commit. Sokmo checks the site after each switch and can put the last good release back.
 

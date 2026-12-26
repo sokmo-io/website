@@ -2,12 +2,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createSearch, mark } from "../app/docs/search.ts";
+import { tasks } from "../app/docs/tasks.ts";
 import { guides, llms, markdown, searchPages } from "./docs.mjs";
 
 const search = createSearch(searchPages());
 const first = (query, count = 3) => search(query).slice(0, count).map((hit) => hit.to);
 
 for (const [query, to] of [
+  ["is it right for my app", "/docs/is-sokmo-right"],
+  ["redis", "/docs/is-sokmo-right#your-data"],
+  ["disk full", "/docs/server-at-night#the-disk-is-full"],
+  ["site is down", "/docs/server-at-night#a-site-is-down"],
+  ["out of memory", "/docs/server-at-night#the-memory-runs-out"],
+  ["certificate expired", "/docs/server-at-night#the-certificate-ended"],
+  ["leave", "/docs/leave-sokmo"],
+  ["uninstall", "/docs/leave-sokmo"],
   ["backup", "/docs/backups"],
   ["restore a backup", "/docs/backups#restore-a-backup"],
   ["install", "/docs/install"],
@@ -43,6 +52,13 @@ test("the found letters are marked and no letter is lost", () => {
   const parts = mark("Don’t restore a backup twice", "restore back");
   assert.equal(parts.map(([text]) => text).join(""), "Don’t restore a backup twice");
   assert.deepEqual(parts.filter(([, on]) => on).map(([text]) => text), ["restore", "back"]);
+});
+
+test("the first page leads to every guide, and to headings that are there", () => {
+  const known = guides().flatMap(({ path, sections }) => sections.map(({ id }) => path + (id && "#" + id)));
+  const links = tasks.flatMap((group) => group.links.map(([to]) => to));
+  assert.deepEqual(links.filter((to) => !known.includes(to)), []);
+  assert.deepEqual(guides().map((guide) => guide.path).filter((path) => !links.includes(path)), []);
 });
 
 test("the Markdown of a guide has no components left", () => {

@@ -1,0 +1,169 @@
+---
+title: Your server at night
+description: A site is down, the disk is full or the queue stands still. See what Sokmo tells you, what to press and what to run.
+section: Help
+order: 16.5
+---
+
+Find the message you got, open its part, and do the steps in order.
+
+| The message says | Go to |
+| --- | --- |
+| `shop is down` | [A site is down](#a-site-is-down) |
+| `fra-1 is unreachable` | [The server does not answer](#the-server-does-not-answer) |
+| `MySQL does not run on fra-1` | [The database stopped](#the-database-stopped) |
+| `Disk low on fra-1` | [The disk is full](#the-disk-is-full) |
+| `High memory use on fra-1` | [The memory runs out](#the-memory-runs-out) |
+| `Scheduler stopped on shop` | [The queue or the scheduler stands still](#the-queue-or-the-scheduler-stands-still) |
+| The browser warns about the certificate | [The certificate ended](#the-certificate-ended) |
+
+`shop` is a site and `fra-1` is a server. In the commands, `shop` is the name of the site’s folder. The site’s **Settings** tab shows it.
+
+If you work in a team, choose **I am on it** first. The button is on the page of the site or server that is down. Sokmo then doesn’t call the second person.
+
+## Before the first night
+
+- Add a channel under **Notifications** and choose **Send test**. Without a channel, nobody hears anything. Email needs a mail server for the panel. The other kinds work at once.
+- Sign in to each server once with your own SSH key.
+- Set up **Sign of life** on the same page. Sokmo can’t warn you when the panel’s own server is down, so another service has to. Only the owner of the panel can do this.
+
+## A site is down
+
+Sokmo opens the health path of each site every minute, usually `/up`. After three failed checks in a row, it sends the message.
+
+1. Open the site. The top of the page says what Sokmo knows, and the button beside it is the next step. It is, for example, **Roll back to …**, **Restart the web server**, **View server** or **Open the app’s logs**.
+2. Look at **Where it stops**. It shows the way from the visitor to the web server, the app and the database, with a cross where it ends.
+3. Did it begin right after a deploy? [Go back to the release before it](/docs/rollbacks#roll-back-by-hand) and look for the mistake in the morning.
+
+<Screenshot
+  name="site-stops"
+  alt="The page of a site that is down. A red frame with the number 1 is around the message: This site is down. The database refuses the login of the app. Beside it is the button Open the app’s logs. The number 2 marks a cross between App and Database in the card Where it stops, with the words Login refused."
+  size={[1496, 1178]}
+  phone={[700, 1070]}
+/>
+
+On the server, this shows the last lines of the app:
+
+```shell
+sudo journalctl -u shop-web -n 50 --no-pager
+```
+
+An app that crashed is started again by itself. The page says at once when the site answers. The message that it is back comes after three good checks in a row.
+
+## The server does not answer
+
+You get one message for the server and all its sites. It means that Sokmo can’t sign in over SSH.
+
+1. Open one of its sites in a browser. If it works, the server runs and only SSH is blocked.
+2. Look at your provider’s page whether the server runs. If it hangs, restart it there.
+3. If it runs, check that its firewall lets the panel in on the SSH port. [More about this](/docs/troubleshooting#couldnt-reach-your-server-over-ssh).
+
+After a restart, the web server, the database and your sites start by themselves.
+
+## The database stopped
+
+A site can be up while its database is not, because `/up` often needs no data. All other pages then fail.
+
+1. Open the server. The top names the program and the sites that need it.
+2. If it says that the disk is full too, [make room](#the-disk-is-full) first.
+3. Choose **Start MySQL**, or the name that stands there. If it doesn’t start, the page shows the last lines of its log.
+
+This shows what else stopped on the server:
+
+```shell
+systemctl --failed
+```
+
+After a crash, a database starts again by itself. It gives up after about five tries, because each start can repair data.
+
+## The disk is full
+
+The message comes when a disk is 85% full or has less than 2 GB left. You can change the 85% in the server’s **Settings** tab.
+
+1. Open the server. If its disk is almost full, choose **Get the disk usage command**.
+2. Run the command. It lists the 25 largest folders and changes nothing:
+
+```shell
+sudo du -xh --max-depth=3 / /home 2>/dev/null | sort -rh | head -25
+```
+
+3. Delete what you don’t need, or get a bigger disk at your provider. Start the database again if it stopped.
+
+These often grow:
+
+- **Uploaded files and the app’s own files**, in `/home/…/shop/shared/storage`. Look for a large `laravel.log` there.
+- **A second copy of a database** after a restore. If the site is right, choose **Remove the old one** on its **Backups** tab.
+- **Old packages.** `sudo apt-get clean` removes the downloaded files, and nothing needs them.
+
+Sokmo keeps the newest five releases of a site and at most 500 MB of system logs, so those don’t grow for ever.
+
+<Callout type="warning">
+
+Never delete files in `/var/lib/postgresql` or `/var/lib/mysql`. They are your databases.
+
+</Callout>
+
+## The memory runs out
+
+The message comes when 90% of the memory is used for about ten minutes. When nothing is left, Linux ends a program, and a site’s program goes before the database. That site is away for some seconds and starts again.
+
+1. Open the server and look at **Memory** under **Usage**. Did it jump, or did it grow for days?
+2. If it jumped after a deploy, [go back to the release before it](/docs/rollbacks#roll-back-by-hand).
+3. If there are many queue workers, use fewer. They are in the site’s **Settings** tab, in the card **Site settings**. For a PHP site you can also [lower the number of processes](/docs/laravel-php).
+4. If all of it is needed, get a bigger server.
+
+These show the largest programs, and whether Linux ended one:
+
+```shell
+ps aux --sort=-rss | head -15
+sudo journalctl -k --since "1 hour ago" | grep -i "killed process"
+```
+
+## The certificate ended
+
+There is no message only for this. A certificate that ended makes the health check fail, so you hear that the site is down. The server’s **Security** tab shows it weeks earlier.
+
+1. Open the site’s **Settings** tab and look at **Domains**.
+2. If a domain says **Waiting for DNS** or **Leads somewhere else**, its record is wrong. [Correct it](/docs/troubleshooting#a-domain-is-not-live).
+3. Check that ports 80 and 443 are open, also in the firewall at your provider.
+
+The server asks for a new certificate again by itself. On a server with Nginx, this lists the certificates and their dates:
+
+```shell
+sudo certbot certificates
+```
+
+Caddy stops asking after many days without success. This makes it ask again:
+
+```shell
+sudo systemctl restart caddy
+```
+
+## The queue or the scheduler stands still
+
+Sokmo tells you when the scheduler stops. For jobs that wait there is no message yet ([planned for v0.3](https://github.com/sokmo-io/sokmo/issues/299)). You notice it when emails don’t arrive.
+
+1. Open the site’s **Queue** tab. **Oldest** shows how long the first job waits.
+2. Read the errors under **Failed jobs**. Correct the cause, then choose **Retry** or **Retry all**.
+3. If jobs wait and none runs, open **Overview**. Under **Processes**, choose **Restart** beside the queue worker.
+4. For the scheduler, open **Logs → Scheduler** and read the last run.
+
+On the server, this shows what the workers said last:
+
+```shell
+sudo journalctl -t shop-worker -n 50 --no-pager
+```
+
+## The panel itself is down
+
+Your sites go on without the panel. You can’t deploy, and nobody gets messages until it is back. On the panel’s server, this says why it stopped:
+
+```shell
+sudo journalctl -u sokmo-web -n 50 --no-pager
+```
+
+<Callout>
+
+**Where it stops**, **Start MySQL** and the **Security** tab need agent 0.15.0 on the server. See [what needs a newer agent](/docs/introduction#what-needs-a-newer-agent).
+
+</Callout>

@@ -1,0 +1,174 @@
+---
+title: Leave Sokmo
+description: See what stays on your servers without Sokmo, cut the connection in a few steps and go on by hand.
+section: Help
+order: 18
+---
+
+Your sites don’t need Sokmo to run. They are normal services of Ubuntu, and their files and databases are on your own server. You can stop using the panel, and visitors notice nothing.
+
+A button for this is planned for v0.4 ([#269](https://github.com/sokmo-io/sokmo/issues/269)). Until then, these are the steps by hand.
+
+## What goes on and what ends
+
+| Goes on | Ends |
+| --- | --- |
+| Your sites, their queue workers and scheduled tasks | Deploys. GitHub still builds, but nobody fetches the release |
+| Databases, uploaded files and `.env` | New backups and restore tests. Your old copies stay in the bucket |
+| HTTPS certificates. The server renews them itself | Health checks, messages and status pages |
+| The firewall and security updates | Changes in the panel, such as settings, domains and access |
+
+<Callout type="warning">
+
+Don’t delete your sites in the panel. **Delete site** also removes their files, workers and users from the server.
+
+</Callout>
+
+## Before you begin
+
+1. Sign in to each server as root with your own SSH key. Afterwards this is your way in.
+2. Under **Backups**, choose **Download the key**. Without this file, nobody can open your copies.
+3. Open the **Backups** tab of each site and choose **Back up now**. Copy uploaded files and SQLite databases yourself, because they are not in it.
+4. Wait until no deploy, backup or restore runs.
+
+## Cut the connection
+
+1. On each server, put the panel’s key away:
+
+```shell
+sudo mv /etc/ssh/sokmo/authorized_keys/sokmo /root/sokmo-panel-key
+```
+
+The panel can’t sign in from now on. If you change your mind, [move the file back](#if-you-come-back).
+
+2. Look for a key that was left from the setup. This prints nothing on a server that is ready:
+
+```shell
+sudo grep -n 'sokmo@bootstrap' /root/.ssh/authorized_keys
+```
+
+If it prints a line, delete that line from the file.
+
+3. Open your sites in a browser. They work as before.
+4. If you don’t need the panel any more, switch off its server.
+
+### If you keep the panel for other servers
+
+After some minutes, the panel says that the server doesn’t answer. Then open its **Settings** tab, choose **Remove server** and type its name. The sites leave the panel with it, and nothing changes on the machine.
+
+<Callout type="warning">
+
+Does a site keep its database on another server? Then put the key away on **both** servers first. Otherwise Sokmo closes the site’s login there, and the site stops working. Remove the server with the sites first, and the one with the databases after it.
+
+</Callout>
+
+## Where everything is
+
+In this table, `shop` is the site and also its user. The site’s **Settings** tab in the panel shows both names, so write them down before you leave.
+
+| What | Where |
+| --- | --- |
+| The live release | `/home/shop/shop/current`, a link into `releases` |
+| Settings of the app | `/home/shop/shop/shared/.env` |
+| Uploaded files | `/home/shop/shop/shared/storage` |
+| The web service | `/etc/systemd/system/shop-web.service` and, for PHP, `shop-web.conf` |
+| Queue workers | `/etc/systemd/system/shop-worker@.service` |
+| Scheduled tasks | `/etc/systemd/system/shop-scheduler.timer` |
+| Nginx | `/etc/nginx/nginx.conf` and `/etc/nginx/sites/shop.conf` |
+| Caddy | `/etc/caddy/Caddyfile` and `/etc/caddy/sites/shop.caddy` |
+| SSH keys of your team, if somebody has access | `/etc/ssh/sokmo/authorized_keys/shop` |
+
+Some of these files say that edits are overwritten. An update of the agent can still do that with the main file of the web server, so put your own changes in the site’s file. That one stays as you leave it. The panel then refuses to change this site, in case you come back.
+
+The people in the last row can still sign in to the site. Delete the lines of those who should not.
+
+## Go on by hand
+
+Run these as root:
+
+| To do this | Run |
+| --- | --- |
+| Read the log of a site | `journalctl -u shop-web -n 100` |
+| Restart a site and its workers | `systemctl restart shop-web 'shop-worker@*'` |
+| Copy a PostgreSQL database | `sudo -u postgres pg_dump -Fc shop > shop.dump` |
+| Copy a MySQL database | `mysqldump --single-transaction --set-gtid-purged=OFF shop > shop.sql` |
+| See the certificates, with Nginx | `certbot certificates` |
+| Add or change a domain | Edit the site’s file of Nginx or Caddy, then `systemctl reload nginx` or `systemctl reload caddy` |
+
+`DATABASE_URL` in the site’s `.env` has the name of its database, and the address of the server it is on. Copy the database on that server.
+
+For a PHP site, run `artisan` as the site’s user in its folder. After a change in `.env`, Laravel has to read it again:
+
+```shell
+cd /home/shop/shop/current
+sudo -u shop php artisan optimize
+systemctl restart shop-web 'shop-worker@*'
+```
+
+### Put a new release live
+
+Download the build from the **Actions** tab of your repository on GitHub and unpack the zip. It has a file `release.tar.gz`. Copy that file to `/tmp` on the server. Then run this as root for a PHP site, with your names in the first two lines. With Caddy, write `caddy` in place of `nginx`.
+
+```shell
+set -e
+site=shop user=shop web=nginx
+new=releases/$(date +%Y%m%d-%H%M%S)
+cd "/home/$user/$site"
+as() { sudo -u "$user" "$@"; }
+
+# Unpack it, and link the settings and the uploaded files.
+as mkdir "$new"
+as tar -xzf - -C "$new" < /tmp/release.tar.gz
+as rm -rf "$new/.env" "$new/storage"
+as ln -s "$PWD/shared/.env" "$new/.env"
+as ln -s "$PWD/shared/storage" "$new/storage"
+as mkdir -p "$new/bootstrap/cache"
+as setfacl -m "u:$web:x" "$new"
+as setfacl -R -m "u:$web:rX,d:u:$web:rx" "$new/public"
+
+# Prepare it. If a line fails, the old release stays live.
+cd "$new"
+as php artisan migrate --force
+as php artisan optimize
+as php artisan storage:link --force
+cd ../..
+
+# Switch to it.
+as ln -sfn "$new" current.new
+as mv -T current.new current
+systemctl reload "$site-web"
+systemctl restart "$site-worker@*"
+```
+
+Put it in a file and run it with `bash`, so that it stops at the first error. To go back, link `current` to the older folder in `releases` and run the last two lines again. Nobody deletes old releases now, so look at the disk from time to time.
+
+An app in Rust or Go needs no `setfacl` and no `artisan`. In place of the `artisan` lines, write `as ./your-app migrate --force`, and at the end use `systemctl restart` for the web service too.
+
+### If you come back
+
+Move the key to its old place. The panel reaches the server again within some minutes. This works as long as you didn’t choose **Remove server**.
+
+```shell
+sudo mv /root/sokmo-panel-key /etc/ssh/sokmo/authorized_keys/sokmo
+```
+
+Sokmo doesn’t know a release that you made by hand. The panel goes on showing its own last one, so deploy once from the panel. That deploy can’t go back to your release by itself, and Sokmo never deletes your folder.
+
+## The agent can stay
+
+The agent is the small program that Sokmo installed. The panel starts it over SSH, and it opens no port. Without the panel’s key, nobody gives it orders. It still does useful work: it keeps the sources of your updates in order and gets its own updates.
+
+If you want it gone too, know this first:
+
+- **SSH keys of your team stop working.** Only root and users that you made can sign in.
+- **Sites are kept apart less.** The rules that stop one site from reaching the local ports of another go away.
+- **`php` in the terminal** is then the newest version on the server. Write the full name, such as `php8.4`, for a site with an older one.
+- **One timer stays behind** on servers with PHP extensions of a site, and fails every minute ([#613](https://github.com/sokmo-io/sokmo/issues/613)). The second line below turns it off. Remove Xdebug and PCOV in the panel before you leave.
+- **A database that sites reach over the internet** has a certificate for two years. Only the agent renews it. After that, those sites can’t connect.
+
+```shell
+sudo apt-get purge sokmo-agent
+sudo systemctl disable --now sokmo-php-extensions.timer
+```
+
+Leave the folder `/var/lib/sokmo` where it is. The web server can use a file in it. `sudo apt-get install sokmo-agent` brings the agent back.
