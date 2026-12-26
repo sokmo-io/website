@@ -39,16 +39,17 @@ Your servers look for a new agent every day and install it by themselves. A fix 
 
 ## Check a download
 
-One key signs the packages on `apt.sokmo.io` and the list of checksums of each release. The installer has this key inside and refuses a download that it did not sign. This is its fingerprint:
+Two keys sign what you download:
 
-```text
-8597 670E 8529 2A56 A2DA FC9F 4B46 6E8D F9B5 96A7
-```
+| Key | Signs | Fingerprint |
+| --- | --- | --- |
+| Sokmo Release Signing Key | The checksums of each release on GitHub | `2223 066F 7B88 79D6 8763 1262 4025 2410 55F7 D0F7` |
+| Sokmo APT Signing Key | The agent's packages on `apt.sokmo.io` | `8597 670E 8529 2A56 A2DA FC9F 4B46 6E8D F9B5 96A7` |
 
-To compare it yourself, take the key from the [Sokmo repository](https://github.com/sokmo-io/sokmo/blob/main/ops/provision/sokmo-archive-keyring.asc) and run:
+The installer has the first key inside and refuses a release that it did not sign. To compare them yourself, take the [release key](https://github.com/sokmo-io/sokmo/blob/main/ops/sokmo-release-key.asc) and the [package key](https://github.com/sokmo-io/sokmo/blob/main/ops/provision/sokmo-archive-keyring.asc) from the Sokmo repository and run:
 
 ```shell
-gpg --show-keys --with-fingerprint sokmo-archive-keyring.asc
+gpg --show-keys --with-fingerprint sokmo-release-key.asc sokmo-archive-keyring.asc
 ```
 
 The steps for a whole release are in the [security policy](https://github.com/sokmo-io/sokmo/blob/main/SECURITY.md#panel-release-signatures).
