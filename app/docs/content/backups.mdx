@@ -52,6 +52,19 @@ The panel has a copy of the key. If you lose both the panel and your file, nobod
 
 </Callout>
 
+## The files in your bucket
+
+The names of your backups end with `.age`. This means that the file is locked with [age](https://age-encryption.org), a free and open program for encryption. A backup has the data of your app in it. Because it is locked, your storage provider can’t read it, and neither can anyone else who gets the file.
+
+The file doesn’t open with a double click. Only your key opens it.
+
+| File | Where it is | What it is |
+| --- | --- | --- |
+| `….dump.age` or `….sql.gz.age` | In your bucket | The locked backup |
+| `sokmo-backup-key.txt` | With you | The key that opens it |
+
+Never put the key in the bucket. To restore in the panel, you need neither of the two files. To open a backup yourself, see [Restore by hand](#restore-by-hand).
+
 ## Turn on a schedule
 
 Open the site’s **Backups** tab and choose **Turn on daily backups**. Sokmo then makes one every day and keeps each for 14 days. Choose **Choose** instead to pick your own:
