@@ -76,7 +76,7 @@ curl -fsSL https://sokmo.io/install.sh |
 ## What the installer does
 
 1. Downloads the release and checks its signature and SHA-256 checksum. It stops if either is wrong.
-2. Installs base packages, PostgreSQL 18, the firewall with fail2ban, and the web server you chose.
+2. Installs base packages, PostgreSQL 18, the firewall with fail2ban, and the web server you chose. PostgreSQL holds Sokmo’s own data, and Sokmo looks after it. Your sites can use MySQL, MariaDB or PostgreSQL.
 3. Creates the `sokmo-panel` user and puts the panel in `/home/sokmo-panel/panel`.
 4. Creates the `sokmo` database and writes the settings to `/home/sokmo-panel/panel/shared/.env`. Only that user and root can read the file.
 5. Runs the migrations, starts the services and waits up to 30 seconds for the panel to answer.
