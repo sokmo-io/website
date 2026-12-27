@@ -25,7 +25,50 @@ If you work in a team, choose **I am on it** first. The button is on the page of
 
 - Add a channel under **Notifications** and choose **Send test**. Without a channel, nobody hears anything. Email needs a mail server for the panel. The other kinds work at once.
 - Sign in to each server once with your own SSH key.
-- Set up **Sign of life** on the same page. Sokmo can’t warn you when the panel’s own server is down, so another service has to. Only the owner of the panel can do this.
+- [Get told when Sokmo is down](#get-told-when-sokmo-is-down). It takes a few minutes, once.
+
+## Get told when Sokmo is down
+
+Sokmo tells you when a site is down. But when the server of Sokmo is down, it can’t tell you anything. Your sites go on, and nobody checks them.
+
+So let another service look after Sokmo. **Sokmo pings that service every minute.** A ping is a short call that says “I’m up”. When the pings stop, the service sends you a message.
+
+These steps use [Healthchecks.io](https://healthchecks.io), which has a free plan. Other services work the same way.
+
+**At Healthchecks.io**
+
+1. Open [healthchecks.io](https://healthchecks.io) and create an account with your email address.
+2. Create a check and name it `Sokmo`. A check is one thing that the service waits for.
+3. Change its schedule. Set **Period** to 5 minutes and **Grace Time** to 5 minutes. You then get the message about 10 minutes after the last ping.
+4. Copy the check’s **ping URL**. It begins with `https://hc-ping.com/`. Keep it to yourself, like a password.
+
+**In Sokmo**
+
+5. Open **Notifications**. Beside **Get told when Sokmo is down**, choose **Set up**. Only the owner of the panel sees this.
+
+<Screenshot
+  name="ping-row"
+  alt="The row Get told when Sokmo is down on the Notifications page. The button Set up has a red frame."
+  size={[1720, 198]}
+  phone={[700, 208]}
+/>
+
+6. Paste the ping URL (2) and choose **Turn on** (3). The link to Healthchecks.io is there too (1).
+
+<Screenshot
+  name="ping-dialog"
+  alt="The dialog Get told when Sokmo is down. A picture shows a ping every minute, and a warning when the pings stop. Red frames are around the link to Healthchecks.io with the number 1, the field Ping URL with the number 2, and the button Turn on with the number 3."
+  size={[1232, 1230]}
+  phone={[700, 1122]}
+/>
+
+**See that it works**
+
+- In Sokmo, the row says **Works**.
+- At Healthchecks.io, the check is **up**.
+- Look there which ways the check can reach you, such as email. Sokmo can’t see whether that message arrives.
+
+You don’t want it anymore? Choose **Turn off** in Sokmo and pause the check at the service. Otherwise it warns you.
 
 ## A site is down
 
