@@ -47,9 +47,11 @@ After each deploy, Sokmo opens `/up` on your domain. The page must return HTTP 2
 
 An owner or admin does this once for each team.
 
-1. Open **Connections → GitHub**. For repositories that belong to an organization, enter its name under **An organization’s repos?** first and choose **Use this organization**. You must be an owner of it.
-2. Choose **Register on GitHub**, then **Create GitHub App** on GitHub.
-3. Choose **Install on repositories** and pick the ones you want to deploy.
+1. Open **Connections → GitHub** and choose whose repositories they are: **An organization**, with its name, or **My own account**. You must be an owner of the organization.
+2. Choose **Continue on GitHub**, then **Create GitHub App** on GitHub.
+3. Choose **Choose repositories** and pick the ones you want to deploy.
+
+The page then lists the repositories that Sokmo reads. To add one later, choose **Change repositories**. If the app is deleted on GitHub, the page says so and you can connect again. Your sites stay online.
 
 The app can only read your code, your Actions builds and basic repository details. It can’t change anything.
 
