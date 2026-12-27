@@ -155,6 +155,32 @@ export function createSearch(pages: SearchPage[]) {
   };
 }
 
+interface Titled {
+  title: string;
+  headings: { label: string; id: string }[];
+}
+
+/** Finds guides by title, and the headings in them by name. Every word has to be there, in any order. */
+export function createTitleSearch<Page extends Titled>(pages: Page[]) {
+  return function find(query: string): { page: Page; headings: Page["headings"] }[] {
+    const typed = words(query);
+    const useful = typed.filter((word) => !small.has(word));
+    const wanted = (useful.length ? useful : typed).map((word) => [word, ...(meanings[word] ?? [])]);
+    if (!wanted.length) return [];
+    const named = (name: string) => {
+      const text = plain(name);
+      return wanted.every((ways) => ways.some((letters) => startOf(text, letters) >= 0));
+    };
+    const found = pages.map((page) => ({
+      page,
+      inTitle: named(page.title),
+      headings: page.headings.filter((heading) => named(heading.label)),
+    }));
+    // Guides with the name themselves come first.
+    return [...found.filter((one) => one.inTitle), ...found.filter((one) => !one.inTitle && one.headings.length)];
+  };
+}
+
 /** About a line and a half of the text, from a little before the first word that was found. */
 function snippet(text: string, lower: string, letters: string[]): string {
   const places = letters.map((word) => startOf(lower, word)).filter((at) => at >= 0);

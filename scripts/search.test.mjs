@@ -1,7 +1,7 @@
 // What people type and the guide they should land on. Run with `npm test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createSearch, mark } from "../app/docs/search.ts";
+import { createSearch, createTitleSearch, mark } from "../app/docs/search.ts";
 import { tasks } from "../app/docs/tasks.ts";
 import { guides, llms, markdown, searchPages } from "./docs.mjs";
 
@@ -67,4 +67,28 @@ test("the Markdown of a guide has no components left", () => {
     assert.doesNotMatch(text, /<\/?(Callout|Screenshot)|\]\(\//, guide.slug);
     assert.ok(llms().includes(`/docs/${guide.slug}.md`));
   }
+});
+
+test("the menu finds guides by title and headings by name", () => {
+  const find = createTitleSearch([
+    { title: "Backups and restore", headings: [{ label: "Restore a backup", id: "restore" }, { label: "The key", id: "key" }] },
+    { title: "Your server at night", headings: [{ label: "Get told when Sokmo is down", id: "told" }] },
+    { title: "Teams and sign-in", headings: [] },
+  ]);
+  const names = (query) => find(query).map(({ page, headings }) => [page.title, ...headings.map((one) => one.id)]);
+  assert.deepEqual(names("backup"), [["Backups and restore", "restore"]]);
+  assert.deepEqual(names("SOKMO down"), [["Your server at night", "told"]]);
+  assert.deepEqual(names("night serv"), [["Your server at night"]]);
+  assert.deepEqual(names("login"), [["Teams and sign-in"]]);
+  assert.deepEqual(names("key backup"), []);
+  assert.deepEqual(names("nothing like it"), []);
+  assert.deepEqual(names("  ?! "), []);
+});
+
+test("a guide with the name in its title comes before one with the name in a heading", () => {
+  const find = createTitleSearch([
+    { title: "Troubleshooting", headings: [{ label: "The backup failed", id: "failed" }] },
+    { title: "Backups", headings: [] },
+  ]);
+  assert.deepEqual(find("backup").map(({ page }) => page.title), ["Backups", "Troubleshooting"]);
 });
