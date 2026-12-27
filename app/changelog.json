@@ -1,5 +1,17 @@
 [
   {
+    "id": "agent-0-18-0",
+    "date": "2026-12-27",
+    "part": "Agent",
+    "version": "0.18.0",
+    "title": "A security repair",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["Fixed", "The key of the panel could be used to write files on a server as root, through the command that gets the code of a build. That command no longer runs as root."]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.18.0"
+  },
+  {
     "id": "agent-0-17-0",
     "date": "2026-12-27",
     "part": "Agent",
