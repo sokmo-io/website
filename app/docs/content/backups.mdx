@@ -138,31 +138,36 @@ mysql -e 'CREATE DATABASE `shop_restored` CHARACTER SET utf8mb4' &&
     gunzip -c restore.sql.gz | mysql --binary-mode shop_restored
 ```
 
-This makes a new database and leaves the old one alone. Keep the `&&`: if the name is taken, the command stops there and changes nothing. Delete the decrypted file afterwards. It is not encrypted.
+This makes a new database and leaves the old one alone. Keep the `&&`: if the name is taken, the command stops there and changes nothing. Delete the decrypted file when you no longer need it. It is not encrypted.
 
 ### Put the data back into your app
 
 For MySQL and MariaDB. Your app still uses the old database, and so do its backups. Don’t point the app at the new one: Sokmo would go on with backups of the old. Put the data back under the old name instead.
 
-Check `shop_restored` first. Then run this on the server of the database, as `root`, with the names of your site in place of `shop`. It stops the app and saves what is there now:
+Check `shop_restored` first, and keep `restore.sql.gz`. Then open a `root` shell on the server, with the file in `/root`, and write the names of your site in place of `shop`. This stops the app and saves what is there now:
 
 ```shell
-sudo -u shop php /home/shop/shop/current/artisan down
-mysqldump --single-transaction --routines --triggers --events \
-    --no-tablespaces --set-gtid-purged=OFF shop | gzip > before-restore.sql.gz
+set -o pipefail
+cd /home/shop/shop/current && sudo -u shop php artisan down &&
+    mysqldump --single-transaction --routines --triggers --events \
+        --no-tablespaces --set-gtid-purged=OFF shop | gzip > /root/before.part &&
+    mv /root/before.part /root/before-restore.sql.gz && echo SAVED
 ```
 
-Go on only if there was no error, because this deletes the database before it reads the backup:
+Go on only if the last line is `SAVED`. The next step deletes the database and reads the backup in its place. If something fails, the app stays off:
 
 ```shell
-mysql -e 'DROP DATABASE `shop`; CREATE DATABASE `shop` CHARACTER SET utf8mb4' &&
-    gunzip -c restore.sql.gz | mysql --binary-mode shop
-sudo -u shop php /home/shop/shop/current/artisan up
+set -o pipefail
+cd /home/shop/shop/current &&
+    gzip -t /root/before-restore.sql.gz /root/restore.sql.gz &&
+    mysql -e 'DROP DATABASE `shop`; CREATE DATABASE `shop` CHARACTER SET utf8mb4' &&
+    gunzip -c /root/restore.sql.gz | mysql --binary-mode shop &&
+    sudo -u shop php artisan up
 ```
 
-The app keeps its login and its rights. What was written after the backup is only in `before-restore.sql.gz`. To go back, run the last block again with that file. Delete both files when all is well.
+The app keeps its login and its rights. What was written after the backup is only in `before-restore.sql.gz`. To go back, run the last block again with that file in place of `restore.sql.gz`. Delete both files when all is well.
 
-For MariaDB, write `mariadb-dump` without `--set-gtid-purged=OFF`, and `mariadb` in place of `mysql`.
+For MariaDB, write `mariadb-dump` without `--set-gtid-purged=OFF`, and `mariadb` in place of `mysql`. If the database is on another server than the app, run `artisan` on the server of the app.
 
 ## When you delete a site
 
