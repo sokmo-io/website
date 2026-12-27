@@ -40,15 +40,15 @@ Start with **Read**. Each level includes the one before it.
 
 | Level | What the agent can do |
 | --- | --- |
-| Read | See servers, their measurements, sites, logs, queues, DNS, team members, repositories and the names of environment keys. |
+| Read | See servers, their measurements, tuning and security checks, sites with their build and protection settings, logs, queues, DNS, team members, repositories and the names of environment keys. |
 | Deploy | Deploy, roll back, restart, retry a failed job, and run one of two fixed app commands. |
-| Admin | Create sites and a missing database, get a server connect command, read Config values and set keys. |
+| Admin | Create sites and a missing database, get a server connect command, read Config values and set keys, tune a server, and change how a site is built and protected. |
 
 These are the tools at each level:
 
-- **Read:** `list_servers`, `list_sites`, `site_status`, `deploy_log`, `app_log`, `queue_status`, `list_env`, `list_repositories`, `list_branches`, `inspect_repository`, `dns_status`, `server_metrics`, `list_members`
+- **Read:** `list_servers`, `list_sites`, `site_status`, `deploy_log`, `app_log`, `queue_status`, `list_env`, `list_repositories`, `list_branches`, `inspect_repository`, `dns_status`, `server_metrics`, `server_security`, `server_tuning`, `get_build`, `get_protection`, `list_members`
 - **Deploy:** `deploy_site`, `rollback_site`, `restart_daemon`, `retry_failed_job`, `run_command`
-- **Admin:** `create_site`, `create_connect_command`, `get_env`, `set_env`, `create_database`
+- **Admin:** `create_site`, `create_connect_command`, `get_env`, `set_env`, `create_database`, `apply_server_tuning`, `set_visitors`, `set_arrival`, `set_build`, `set_protection`
 
 `create_site` needs only a repository and a domain. Sokmo reads the rest from the repository, and the tool asks when a person must choose.
 

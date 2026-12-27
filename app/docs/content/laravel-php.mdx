@@ -7,7 +7,7 @@ order: 9
 
 ## What a PHP site is
 
-Each PHP site has its own PHP-FPM service and Linux user, with its own version, limits and extensions. Sites on one server can use different versions. The **PHP** tab of the site has all of this. Only owners and admins can change it.
+Each PHP site has its own PHP-FPM service, with its own version, limits and extensions. It also has its own Linux user, unless you choose to [share one](/docs/security#what-keeps-sites-apart). Sites on one server can use different versions. The **PHP** tab of the site has all of this. Only owners and admins can change it.
 
 [Create the site](/docs/first-deploy) like any other. Sokmo reads `composer.json` and fills in the PHP version. If the server doesn’t have that version, setup installs it.
 

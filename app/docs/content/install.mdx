@@ -100,7 +100,7 @@ sudo cat /root/sokmo-setup-link
 
 Open the link within 24 hours. Enter your name, email, a password of 12 characters or more, and a team name. If the link expires, run the installer again to get a new one.
 
-Sign in, then [add a passkey or an authenticator app](/docs/teams-and-sign-in#turn-on-two-factor-sign-in). The panel asks owners for one before anything else.
+You are signed in at once. The page **One more step** then asks for [a passkey or an authenticator app](/docs/teams-and-sign-in#turn-on-two-factor-sign-in), before anything else opens.
 
 ## Set the panel’s public address
 
@@ -137,9 +137,9 @@ Then restart the panel with the command above. Sokmo has no other way to send em
 
 ## Update the panel
 
-An owner can update the panel under **Settings → About**.
+The owner of the first team, the one made at the installation, can update the panel under **Settings → About**.
 
-1. Choose **Check now**, or turn on **Look for a new version every day**.
+1. Choose **Check now**, or turn on **Look for a new version every three hours**.
 2. When a newer release is out, choose **Update now** and confirm.
 
 The page shows each step. The updater checks the signature, makes a copy of the panel’s database in `/var/backups/sokmo`, runs the migrations and restarts the panel. If the new version doesn’t answer, the previous release comes back. Migrations are not reversed.

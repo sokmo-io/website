@@ -16,7 +16,7 @@ A team holds its own servers, sites, access tokens, GitHub App and alerts. The p
 | Viewer | Look at servers, sites, deploys and logs. |
 | Deployer | Also deploy, roll back, restart processes, make a backup, and retry or delete failed jobs. |
 | Admin | Also add and change servers and sites, settings, SSH access, alerts, restores, the GitHub App and access tokens. Admins can invite deployers and viewers. |
-| Owner | Also manage owners and admins, SSH host keys and root SSH keys, download the backup key and update the panel. |
+| Owner | Also manage owners and admins, SSH host keys and root SSH keys, and download the backup key. The owner of the first team, the one made at the installation, also updates the panel. |
 
 Open **Settings → Team** to see who is in the team and what your role is.
 
@@ -40,13 +40,13 @@ The link is shown once. It works once, for seven days, and only for an account w
 
 Use **Settings → Team** to change a role or remove a person. Admins can do this for deployers and viewers, owners for everyone.
 
-Someone you remove loses access to the panel at once, with their access tokens and connected apps. Their SSH keys on the team’s sites go as soon as each server answers. **Settings → Team** names the sites that still wait. Root SSH keys on servers stay, so remove those on each server.
+Someone you remove loses access to this team at once, with their access tokens and connected apps for it. Their account and their other teams stay. Their SSH keys on the team’s sites go as soon as each server answers. **Settings → Team** names the sites that still wait. Root SSH keys on servers stay, so remove those on each server.
 
 To go yourself, choose **Leave team**. The last owner can’t leave.
 
 ## Turn on two-factor sign-in
 
-Owners and admins need a second factor. Until you add one, the panel shows one page that asks for it: choose a passkey or an authenticator app, and save the recovery codes. Then the panel opens the page you asked for. You can use both later.
+Owners and admins need a second factor, unless the person who runs the panel turned that off with `SOKMO_REQUIRE_TWO_FACTOR=false`. Until you add one, the panel shows one page that asks for it: choose a passkey or an authenticator app, and save the recovery codes. Then the panel opens the page you asked for. You can use both later.
 
 ### Add a passkey
 
@@ -69,7 +69,7 @@ You get eight codes with your first factor. The panel shows them once. Each code
 
 ## Change or remove a factor
 
-You need your password to remove a passkey or an authenticator app. You can’t remove your last factor. Add another one first.
+You need your password to remove a passkey or an authenticator app. While your role needs a second factor, you can’t remove the last one. Add another one first.
 
 If you remove the app and still have a passkey, you get new recovery codes. The old ones stop working.
 
