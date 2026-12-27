@@ -21,6 +21,8 @@ Making backups needs agent 0.12.0. Restoring one and testing one need agent 0.15
 
 You need a bucket at a provider that works with the S3 protocol, and an access key for it. The key must be able to add, read and delete objects, and to list and stop multipart uploads.
 
+At DigitalOcean, this is **Read/Write/Delete** for your Space. A key with only **Read** is refused.
+
 1. Open **Connections → Storage** and choose **Connect a bucket**.
 2. Enter the name, endpoint, region, bucket and keys. A folder is optional.
 3. Choose **Connect and test**.
