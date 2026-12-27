@@ -141,33 +141,33 @@ More: [what Sokmo changes on a server](/docs/connect-server#what-sokmo-changes).
 
 Sokmo makes a small GitHub App of your own. It can read your code and your builds, and it can’t change anything.
 
-1. Open **Connections → GitHub** and choose **Register on GitHub**.
+1. Open **Connections → GitHub** and choose **My own account**.
+2. Choose **Continue on GitHub**, then **Create GitHub App** on GitHub. GitHub brings you back to the panel.
 
 <Screenshot
   name="start-github"
-  alt="The card Connect GitHub with its two steps, Register and Install. The button Register on GitHub has a red frame."
-  size={[1532, 504]}
-  phone={[700, 590]}
+  alt="The card Connect GitHub. The choice My own account is marked 1 and the button Continue on GitHub is marked 2."
+  size={[1532, 512]}
+  phone={[700, 676]}
 />
 
-2. On GitHub, choose **Create GitHub App**. GitHub brings you back to the panel.
-3. Choose **Install on repositories**, pick your copy of `laravel-example` and confirm.
+3. Choose **Choose repositories**, pick your copy of `laravel-example` and confirm.
 
 <Screenshot
   name="start-github-install"
-  alt="The card GitHub App says that the app is not installed yet. The button Install on repositories has a red frame."
-  size={[1532, 420]}
-  phone={[700, 454]}
+  alt="The card Choose the repositories says that the app is ready. The button Choose repositories has a red frame."
+  size={[1532, 322]}
+  phone={[700, 384]}
 />
 
-**It worked when** the GitHub page in the panel says **connected**.
+**It worked when** the GitHub page in the panel says **GitHub is connected** and lists your repository.
 
 More: [connect GitHub, also for an organization](/docs/first-deploy#connect-github).
 
 ## 7. Create the site
 
 1. Open **Sites** and choose **Create a site**.
-2. Pick `laravel-example`. Sokmo reads it and fills in the form. If it isn’t in the list, open **Connections → GitHub** and add it with **Choose repositories**.
+2. Pick `laravel-example`. Sokmo reads it and fills in the form. If it isn’t in the list, open **Connections → GitHub** and add it with **Change repositories**.
 3. Under **Web address**, choose **Use a temporary address**. If you have a domain, type it instead and add the DNS record that Sokmo shows.
 
 <Screenshot
@@ -235,7 +235,7 @@ More: [push to deploy](/docs/push-to-deploy).
 
 ## Use your own app
 
-Open **Connections → GitHub**, choose **Choose repositories** and add your own repository. Then do steps 7 to 9 with it. One thing can be different: how the app is built. GitHub Actions builds the example app, because it has a build file.
+Open **Connections → GitHub**, choose **Change repositories** and add your own repository. Then do steps 7 to 9 with it. One thing can be different: how the app is built. GitHub Actions builds the example app, because it has a build file.
 
 - **Your app has a `build` script in `package.json`.** Every new Laravel app has one. It makes the CSS and JavaScript, and only GitHub Actions can run it for now. Your app needs a build file too. Sokmo writes it for you and shows it when you create the site: see [Add the build file](/docs/push-to-deploy#add-the-build-file). Commit `composer.lock` and `package-lock.json`.
 - **Your PHP app has no such script.** Then it can be built on your own server, without a build file. Keep **On this server** under **Where it is built**, and commit `composer.lock`.
