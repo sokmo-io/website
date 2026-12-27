@@ -37,10 +37,43 @@ These steps use [Healthchecks.io](https://healthchecks.io), which has a free pla
 
 **At Healthchecks.io**
 
-1. Open [healthchecks.io](https://healthchecks.io) and create an account with your email address.
-2. Create a check and name it `Sokmo`. A check is one thing that the service waits for.
-3. Change its schedule. Set **Period** to 5 minutes and **Grace Time** to 5 minutes. You then get the message about 10 minutes after the last ping.
-4. Copy the check’s **ping URL**. It begins with `https://hc-ping.com/`. Keep it to yourself, like a password.
+1. Open [healthchecks.io](https://healthchecks.io) and choose **Sign Up**. Fill in your email address (1) and choose **Email Me a Link** (2). Use an address that you read, because the warning goes there. Then open the link in that email.
+
+<Screenshot
+  name="hc-sign-up"
+  alt="The form Create Your Account at Healthchecks.io. A red frame with the number 1 is around the email address, and one with the number 2 is around the button Email Me a Link."
+  size={[1312, 880]}
+  phone={[700, 746]}
+/>
+
+2. You see a list of checks. A check is one thing that the service waits for. Choose **Add Check**.
+
+<Screenshot
+  name="hc-add-check"
+  alt="The list of checks at Healthchecks.io. The button Add Check has a red frame."
+  size={[1568, 254]}
+  phone={[700, 238]}
+/>
+
+3. Name it `Sokmo` (1). Set **Period** to 5 minutes (2) and **Grace Time** to 5 minutes (3). Choose **Save** (4). Leave the other fields as they are.
+
+<Screenshot
+  name="hc-form"
+  alt="The form Add Check. Red frames are around the name Sokmo, the period of 5 minutes, the grace time of 5 minutes and the button Save, with the numbers 1 to 4."
+  size={[1092, 1112]}
+  phone={[700, 714]}
+/>
+
+4. Click the address beside **Sokmo** to copy it. This is the **ping URL**. Keep it to yourself, like a password.
+
+<Screenshot
+  name="hc-ping-url"
+  alt="The list of checks. The ping URL beside the check Sokmo has a red frame, and a note says Click to copy."
+  size={[1568, 266]}
+  phone={[700, 264]}
+/>
+
+You get the message about 10 minutes after the last ping: 5 minutes of period and 5 minutes of grace.
 
 **In Sokmo**
 
@@ -66,7 +99,7 @@ These steps use [Healthchecks.io](https://healthchecks.io), which has a free pla
 
 - In Sokmo, the row says **Works**.
 - At Healthchecks.io, the check is **up**.
-- Look there which ways the check can reach you, such as email. Sokmo can’t see whether that message arrives.
+- The warning goes to the email address of your account. To get it somewhere else too, open **Integrations** at Healthchecks.io.
 
 You don’t want it anymore? Choose **Turn off** in Sokmo and pause the check at the service. Otherwise it warns you.
 
