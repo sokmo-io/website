@@ -116,7 +116,7 @@ For a PHP site, Sokmo also checks the PHP version and extensions before the swit
 
 If a step before the switch fails, your live release keeps running. Migrations that already ran are not reversed. See [Health checks and rollbacks](/docs/rollbacks) for what happens after the switch.
 
-While a Rust or Go app restarts, the web server holds new requests for up to 30 seconds. If the app takes longer to start, visitors see an error 502. A PHP site reloads PHP instead. New requests wait, and running ones get 10 seconds to finish.
+While a Rust or Go app restarts, the web server holds new requests for up to 30 seconds. If the app takes longer to start, visitors see an error 502. A PHP site reloads PHP instead, after the check. New requests wait, and running ones get 10 seconds to finish.
 
 ## Two pushes close together
 

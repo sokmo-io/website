@@ -25,12 +25,13 @@ You can try a good and a broken release in the [deploy simulator](/#deploy).
 
 ## When the check fails
 
-Sokmo looks at the server to find the cause, then does one of three things.
+Sokmo looks at the server to find the cause, then does one of four things.
 
 | What Sokmo finds | What it does |
 | --- | --- |
 | The new release is the likely cause | Puts the last good release back and checks it again. |
 | The server has a problem, such as a full disk | Leaves the new release in place. The old one would fail too. |
+| The new release works, but visitors don’t reach it, for example because DNS leads to another server | Leaves the new release in place and says what to repair. |
 | There is no earlier release | Leaves the new release in place. This is normal on a first deploy. |
 
 The deploy page shows the cause when Sokmo finds one, with what to do next. Here the new release did not pass its health check, so Sokmo put the old one back:
