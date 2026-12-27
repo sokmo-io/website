@@ -21,6 +21,8 @@ order: 10
 
 The app reads its settings when it starts. After a restart, Sokmo checks the health path again. If you save without a restart, use **Restart to apply** later.
 
+One change always restarts the site: another `DATABASE_URL` for a site whose database Sokmo made on another server. When the site answers with the new one, Sokmo closes the login to the old database.
+
 Only owners and admins can change settings.
 
 ### Paste a .env file
@@ -41,7 +43,7 @@ You can paste up to 200 keys. If a key is there twice, the last one counts. The 
 ### Config or Secret
 
 - **Config** values can be shown again. A look at one is recorded in the Diary, except for plain settings such as `APP_ENV`.
-- **Secret** values are never shown again, not even to you. You can only replace them.
+- **Secret** values are never shown again on this page, not even to you. You can only replace them. An owner can save the `APP_KEY` of a site with PostgreSQL, MySQL or MariaDB [as a file](/docs/backups#when-you-delete-a-site).
 
 Sokmo picks Secret for names that look sensitive, such as `APP_KEY` or `MAIL_PASSWORD`. Check the choice before you save.
 
@@ -81,7 +83,7 @@ Don’t leave `APP_DEBUG` on. It shows error details to every visitor.
 
 ## Keep uploads in a bucket
 
-If your team has a storage bucket under **Connections → Storage**, choose **Use storage** on the **Environment** tab. Sokmo writes the bucket’s keys to the site’s settings. Your app needs S3 support. Anyone who can log in to the site can read these keys.
+If your team has a storage bucket under **Connections → Storage**, choose **Use storage** on the **Environment** tab. Sokmo writes the bucket’s keys to the site’s settings. Your app needs S3 support. Anyone who can log in to the site can read these keys, so use another bucket and another key than for your backups. Sokmo refuses the ones of your backups.
 
 ## Look at the database
 
@@ -116,3 +118,7 @@ You reach the database through SSH. It is never open to the internet for this.
 Only owners and admins see **Copy connection**. They can also choose **Show password**. Anyone else with SSH access to the site can read the password in the site’s `shared/.env` file.
 
 The tunnel uses port 5433 on your computer for PostgreSQL and 3307 for MySQL and MariaDB.
+
+### Give a person or a tool its own login
+
+This works for PostgreSQL. On the **Database** tab, under **Logins for people and tools**, choose **Add login**. **Read only** suits reports and support. **Read and write** can change rows too. Each login has its own password, and you can remove one without changing the others.

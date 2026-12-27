@@ -13,7 +13,7 @@ A button for this is planned for v0.4 ([#269](https://github.com/sokmo-io/sokmo/
 
 | Goes on | Ends |
 | --- | --- |
-| Your sites, their queue workers and scheduled tasks | Deploys. GitHub still builds, but nobody fetches the release |
+| Your sites, their queue workers and scheduled tasks | Deploys. GitHub still builds, but nobody fetches the release. Builds on your own server end |
 | Databases, uploaded files and `.env` | New backups and restore tests. Your old copies stay in the bucket |
 | HTTPS certificates. The server renews them itself | Health checks, messages and status pages |
 | The firewall and security updates | Changes in the panel, such as settings, domains and access |
@@ -27,7 +27,7 @@ Don’t delete your sites in the panel. **Delete site** also removes their files
 ## Before you begin
 
 1. Sign in to each server as root with your own SSH key. Afterwards this is your way in.
-2. Under **Backups**, choose **Download the key**. Without this file, nobody can open your copies.
+2. Under **Backups**, choose **Download the key**, or **Download the file** if you own the panel and it copies itself every night. Without this file, nobody can open your copies.
 3. Open the **Backups** tab of each site and choose **Back up now**. Copy uploaded files and SQLite databases yourself, because they are not in it.
 4. Wait until no deploy, backup or restore runs.
 
@@ -92,7 +92,7 @@ Run these as root:
 | Restart a site and its workers | `systemctl restart shop-web 'shop-worker@*'` |
 | Copy a PostgreSQL database | `sudo -u postgres pg_dump -Fc shop > shop.dump` |
 | Copy a MySQL database | `mysqldump --single-transaction --set-gtid-purged=OFF shop > shop.sql` |
-| Copy a MariaDB database | `mariadb-dump --single-transaction shop > shop.sql` |
+| Copy a MariaDB database | `mariadb-dump --single-transaction --dump-history shop > shop.sql` |
 | See the certificates, with Nginx | `certbot certificates` |
 | Add or change a domain | Edit the site’s file of Nginx or Caddy, then `systemctl reload nginx` or `systemctl reload caddy` |
 
@@ -107,6 +107,8 @@ systemctl restart shop-web 'shop-worker@*'
 ```
 
 ### Put a new release live
+
+This needs a build from GitHub Actions. If your own server built the app until now, [add the build file](/docs/push-to-deploy#add-the-build-file) while you still have the panel.
 
 Download the build from the **Actions** tab of your repository on GitHub and unpack the zip. It has a file `release.tar.gz`. Copy that file to `/tmp` on the server. Then run this as root for a PHP site, with your names in the first two lines. With Caddy, write `caddy` in place of `nginx`.
 

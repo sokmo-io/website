@@ -175,7 +175,7 @@ Wait for it to finish. Only one can run at a time.
 
 ### The panel stopped while this was running
 
-The panel or one of its workers restarted in the middle. Nothing more happens to that deploy. Start it again.
+The panel or one of its workers restarted in the middle. Nothing more happens to that deploy. Sokmo asks the server which release is live, and the site page shows it. Look there first, then start the deploy again.
 
 ## Environment and queue
 
@@ -185,7 +185,6 @@ The panel or one of its workers restarted in the middle. Nothing more happens to
 | `Deploy the site before restarting it.` | Save without a restart. The first deploy uses the new values. |
 | `Saved .env but the unit restart failed. Check the site logs and retry.` | The values are saved. Read the web log, fix the cause and choose **Retry**. |
 | `This app has no queue tables. Run its migrations.` | Add the queue tables to your app’s migrations and deploy. |
-| `Sokmo can show jobs only for the database queue driver. Check QUEUE_CONNECTION in Environment.` | Set `QUEUE_CONNECTION` to `database`, or ignore it if you use another queue on purpose. |
 
 ## Sign in
 

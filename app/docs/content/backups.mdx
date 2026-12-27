@@ -13,13 +13,15 @@ Uploaded files, `.env` and SQLite databases are not in a backup. Keep your own c
 
 <Callout>
 
-Making backups needs agent 0.12.0. Restoring one and testing one need agent 0.15.0, and MariaDB needs 0.17.0. The panel restores PostgreSQL. For MySQL and MariaDB, [restore by hand](#restore-by-hand).
+Making backups of PostgreSQL needs agent 0.12.0. MySQL, restoring and testing need 0.15.0, and MariaDB needs 0.17.0. The panel restores PostgreSQL. For MySQL and MariaDB, [restore by hand](#restore-by-hand).
 
 </Callout>
 
 ## Connect a bucket
 
 You need a bucket at a provider that works with the S3 protocol, and an access key for it. The key must be able to add, read and delete objects, and to list and stop multipart uploads.
+
+Use a bucket and a key only for backups. Sokmo refuses a bucket or a key that a site uses for its files.
 
 At DigitalOcean, this is **Read/Write/Delete** for your Space. A key with only **Read** is refused.
 
@@ -40,6 +42,8 @@ Sokmo encrypts every backup with your team’s key. It makes no backup until a t
 
 1. Open **Backups** and choose **Download the key**.
 2. Keep the file somewhere safe, away from the panel and the bucket.
+
+If you own the panel and turned on **Copy Sokmo every night**, choose **Download the file** on that card instead. This recovery file has the key of your backups in it too.
 
 <Screenshot
   name="backup-key"
@@ -109,12 +113,12 @@ Only owners and admins can restore. This works for PostgreSQL.
 
 2. Wait. The server makes a new database beside the one your site uses and fills it. The site works on as before.
 3. Compare the two databases, then choose **Switch the site** and type its name. The site has no database for a few seconds.
-4. Look at the site. If it is right, choose **Remove the old one**. If not, choose **Go back to the old data**.
+4. If you deployed after the backup, deploy again so that newer migrations run.
+5. Look at the site. If something is wrong, choose **Go back to the old data**. If all is well, choose **Remove the old one**. After that you can’t go back.
 
 After a switch:
 
 - The site no longer sees data it saved after the backup. That data is in the old database until you remove it.
-- If you deployed after the backup, deploy again so that newer migrations run.
 - Jobs that waited when the backup was made run again, for example emails.
 
 The server needs free disk space for the second copy. The backup must come from the same PostgreSQL version or an older one.
@@ -146,7 +150,9 @@ This makes a new database and leaves the old one alone. Keep the `&&`: if the na
 
 For MySQL and MariaDB. Your app still uses the old database, and so do its backups. Don’t point the app at the new one: Sokmo would go on with backups of the old. Put the data back under the old name instead.
 
-Check `shop_restored` first, and keep `restore.sql.gz`. Then open a `root` shell on the server, with the file in `/root`, and write the names of your site in place of `shop`. This stops the app and saves what is there now:
+Check `shop_restored` first, and keep `restore.sql.gz`. Then open a `root` shell on the server, with the file in `/root`. `shop` stands for three names here, and they can differ: the site’s Linux user, the site itself (its folder is `/home/shop/shop`) and the database. The database is the last part of `DATABASE_URL` in the site’s `shared/.env`.
+
+This stops the app and saves what is there now:
 
 ```shell
 set -o pipefail
@@ -169,8 +175,10 @@ cd /home/shop/shop/current &&
 
 The app keeps its login and its rights. What was written after the backup is only in `before-restore.sql.gz`. To go back, run the last block again with that file in place of `restore.sql.gz`. Delete both files when all is well.
 
-For MariaDB, write `mariadb-dump` without `--set-gtid-purged=OFF`, and `mariadb` in place of `mysql`. If the database is on another server than the app, run `artisan` on the server of the app.
+For MariaDB, write `mariadb-dump` with `--dump-history` in place of `--set-gtid-purged=OFF`, and `mariadb` in place of `mysql`. Without `--dump-history`, tables that keep their earlier rows lose them. If the database is on another server than the app, run `artisan` on the server of the app.
 
 ## When you delete a site
 
 Backups stay after you delete a site. You find them under **Backups** until you delete them. Sokmo doesn’t make a last backup for you.
+
+**Save the app key first.** Laravel encrypts some data with the site’s `APP_KEY`, and a restored database needs the same key. An owner opens the site’s **Backups** tab, then **Recovery keys**, and chooses **Download app key**. The key is deleted with the site. For a site with SQLite, copy `APP_KEY` from `shared/.env` on the server.

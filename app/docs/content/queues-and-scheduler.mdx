@@ -31,7 +31,7 @@ A deploy restarts the workers, so new jobs run the new code. The workers of a PH
 
 The **Queue** tab shows waiting, running and failed jobs. It updates every 15 seconds.
 
-It works only with the database queue, which is the default. With another `QUEUE_CONNECTION`, the workers still run but the tab can’t show jobs.
+It reads the site’s database, so it shows all jobs of the database queue, which is the default. With another `QUEUE_CONNECTION`, the workers still run, but the tab can’t show the jobs that wait there. It then shows only what is in the database: failed jobs that the app records there, and jobs left from before.
 
 If you see `This app has no queue tables. Run its migrations.`, add the queue tables to your app’s migrations and deploy.
 
