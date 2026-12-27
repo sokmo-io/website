@@ -1,39 +1,15 @@
 import { useEffect, useRef } from "react";
-import { Link, NavLink, Outlet, useParams } from "react-router";
+import { Link, Outlet, useParams } from "react-router";
 import { BottomSheet, openSheet } from "~/components/docs/dialog";
+import { GuideMenu, Guides } from "~/components/docs/guides";
 import { SearchButton, SearchProvider, Shortcut } from "~/components/docs/search";
 import { TableOfContents, useCurrentHeading } from "~/components/docs/toc";
 import { ThemeSwitch } from "~/components/header";
 import { Brand, Github, Icon } from "~/components/icons";
 import { Footer } from "~/components/sections";
-import { groups, pages } from "~/docs/library";
+import { pages } from "~/docs/library";
 import { repo } from "~/seo";
 import "./docs.css";
-
-function Guides({ label }: { label: string }) {
-  const { slug } = useParams();
-  return (
-    <nav className="guide-list" aria-label={label}>
-      <Link to="/docs" className="guide-home" aria-current={slug ? undefined : "page"}>
-        <Icon name="grid" size={17} />
-        All guides
-      </Link>
-      {groups.map((group) => (
-        <div key={group.id}>
-          <strong>
-            <Icon name={group.icon} size={17} />
-            {group.section}
-          </strong>
-          {group.pages.map((page) => (
-            <NavLink key={page.slug} to={page.path}>
-              {page.title}
-            </NavLink>
-          ))}
-        </div>
-      ))}
-    </nav>
-  );
-}
 
 const noHeadings: never[] = [];
 
@@ -119,19 +95,7 @@ export default function Docs() {
           </div>
         )}
       </div>
-      <BottomSheet ref={menu} title="Documentation">
-        <Guides label="Documentation menu" />
-        <div className="docs-sheet-links">
-          <Link to="/">
-            <Icon name="panel" size={18} />
-            About Sokmo
-          </Link>
-          <a href={repo}>
-            <Github />
-            GitHub
-          </a>
-        </div>
-      </BottomSheet>
+      <GuideMenu ref={menu} />
       <BottomSheet ref={contents} title="On this page">
         <TableOfContents headings={headings} current={current} label="On this page, compact" />
       </BottomSheet>

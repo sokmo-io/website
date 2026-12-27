@@ -28,10 +28,15 @@ function leave(dialog: HTMLDialogElement) {
 export function BottomSheet({
   ref,
   title,
+  top,
+  onClose,
   children,
 }: {
   ref: RefObject<HTMLDialogElement | null>;
   title: string;
+  /** What stays in place above the part that scrolls. */
+  top?: ReactNode;
+  onClose?: () => void;
   children: ReactNode;
 }) {
   const pull = useRef<{ y: number; at: number; id: number } | null>(null);
@@ -48,6 +53,7 @@ export function BottomSheet({
       ref={ref}
       className="docs-sheet"
       aria-label={title}
+      onClose={onClose}
       onCancel={(event) => {
         event.preventDefault();
         leave(event.currentTarget);
@@ -95,6 +101,7 @@ export function BottomSheet({
             <Icon name="close" size={16} />
           </button>
         </div>
+        {top}
         <div className="docs-sheet-scroll">{children}</div>
       </div>
     </dialog>

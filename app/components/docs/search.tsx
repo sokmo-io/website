@@ -20,7 +20,10 @@ function load() {
   ));
 }
 
-const Open = createContext<() => void>(() => {});
+const Open = createContext<(text?: string) => void>(() => {});
+
+/** Opens the search in the text of all guides, with these words in its field. */
+export const useOpenSearch = () => use(Open);
 
 /** A button that looks like a search field and opens the search. */
 export function SearchButton({ className, children }: { className: string; children: ReactNode }) {
@@ -34,7 +37,7 @@ export function SearchButton({ className, children }: { className: string; child
       aria-haspopup="dialog"
       onPointerEnter={warm}
       onFocus={warm}
-      onClick={open}
+      onClick={() => open()}
     >
       <Icon name="search" size={18} />
       {children}
@@ -52,7 +55,7 @@ const starts = ["empty-server-to-first-site", "install", "connect-server", "firs
   (slug) => pages.find((page) => page.slug === slug)!,
 );
 
-function Marked({ text, query }: { text: string; query: string }) {
+export function Marked({ text, query }: { text: string; query: string }) {
   return mark(text, query).map(([part, found], index) => (found ? <mark key={index}>{part}</mark> : part));
 }
 
@@ -99,8 +102,12 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   const [failed, setFailed] = useState(false);
   useCloseOnVisit(dialog);
 
-  function open() {
+  function open(text?: string) {
     if (dialog.current!.open) return;
+    if (text !== undefined) {
+      setQuery(text);
+      setChosen(0);
+    }
     setFailed(false);
     load().then(
       (ready) => setSearch(() => ready),
