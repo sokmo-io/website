@@ -29,14 +29,6 @@ export default function GetStarted() {
         <section className="wrap start-head">
           <h1>Get started with Sokmo</h1>
           <p className="lede">{description}</p>
-          <aside className="notice" aria-label="Status">
-            <Icon name="info" />
-            <p>
-              Sokmo is in development and isn’t ready for production. No release of the panel is out
-              yet, so today you run it from source. From v0.2 on, step 2 is one line on a server:{" "}
-              <Link to="/docs/install">see what the installer does</Link>.
-            </p>
-          </aside>
         </section>
 
         <section className="wrap ways" aria-label="Two ways to start">
@@ -63,14 +55,17 @@ export default function GetStarted() {
             <div className="start-copy">
               <span className="step-number mono">01</span>
               <h2>Check what you need</h2>
-              <p>These five steps put an app online. To look around, do only the first two.</p>
+              <p>These five steps put an app online.</p>
             </div>
             <ul className="needs">
               <li>
                 <strong>
                   To run the panel <small>Step 2</small>
                 </strong>
-                <span>Rust 1.99 or later, PostgreSQL, and Node.js 22.18+, 24.11+ or 26+.</span>
+                <span>
+                  A new x86-64 server of its own with Ubuntu 24.04 or 26.04 LTS, at least 1 GB of memory and 2 GB
+                  of free disk, and a domain that leads to it.
+                </span>
               </li>
               <li>
                 <strong>
@@ -94,25 +89,16 @@ export default function GetStarted() {
           <li>
             <div className="start-copy">
               <span className="step-number mono">02</span>
-              <h2>Run the panel</h2>
+              <h2>Install the panel</h2>
               <p>
-                Set <code>DATABASE_URL</code> in <code>.env</code> to your PostgreSQL database.{" "}
-                <code>sokmo:install</code> makes your account. For the demo data, run <code>db:seed</code> in
-                its place. Then open <code>http://localhost:8000</code> and sign in.
+                Run this line on the server for the panel. It asks for the domain and the web server, sets up
+                the database and HTTPS, and prints a private link. With that link you make your account.
               </p>
-              <Link className="text-link" to="/docs/run-locally">
-                Run Sokmo locally <Icon name="arrow" size={16} />
+              <Link className="text-link" to="/docs/install">
+                What the installer does <Icon name="arrow" size={16} />
               </Link>
             </div>
             <div className="start-side">
-              <aside className="notice" aria-label="For real servers">
-                <Icon name="info" />
-                <p>
-                  <strong>For real servers, start with the address.</strong> They have to reach the panel, so
-                  set <code>APP_URL</code> to a public <code>https://</code> address. A computer at home
-                  usually has none. From v0.2 on, the installer sets it up on your first server.
-                </p>
-              </aside>
               <RunPanel components={{ pre: Code }} />
             </div>
           </li>

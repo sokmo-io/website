@@ -160,7 +160,7 @@ export default function Home() {
           </div>
           <div className="timeline">
             <h3>
-              v0.2 <span>First public release, in development</span>
+              v0.2 <span>First public release</span>
             </h3>
             <p>
               Laravel in PHP, Rust and Go, PostgreSQL, MySQL or MariaDB, Nginx or Caddy, builds on your
