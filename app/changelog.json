@@ -1,5 +1,23 @@
 [
   {
+    "id": "agent-0-19-0",
+    "date": "2026-12-28",
+    "part": "Agent",
+    "version": "0.19.0",
+    "title": "Redis for each site, Laravel Horizon and frontend builds",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["New", "A site can have its own Redis for the cache, the queue and sessions. Only that site can reach it, and it opens no port."],
+      ["New", "Laravel Horizon can run in place of the usual queue workers. If the live release has no Horizon, a usual worker does the jobs."],
+      ["New", "A build on the server can also build a React, Vue or Svelte frontend, with npm, pnpm, Yarn or Bun. The agent gets the Node.js version that the app asks for."],
+      ["Better", "A PHP site gets its new release ready before visitors reach it, so they wait much less after a deploy."],
+      ["Better", "When the packages did not change, a build does not install them again."],
+      ["Better", "The build script of a frontend needs less memory on a server with 2 GB or less."],
+      ["Better", "Database packages that the nightly updates leave alone are listed by name, so you know what to install yourself."]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.19.0"
+  },
+  {
     "id": "agent-0-18-0",
     "date": "2026-12-27",
     "part": "Agent",
