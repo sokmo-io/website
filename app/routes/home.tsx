@@ -163,8 +163,8 @@ export default function Home() {
               v0.2 <span>First public release, in development</span>
             </h3>
             <p>
-              Laravel in PHP, Rust and Go, PostgreSQL, MySQL or MariaDB, Nginx or Caddy, builds on your
-              own server, backups with restore, status pages, a one-line installer and one-click updates.
+              Laravel in PHP, Rust and Go, PostgreSQL, MySQL or MariaDB, Nginx or Caddy, Redis and
+              Laravel Horizon, builds on your own server, backups with restore, status pages, a one-line installer and one-click updates.
             </p>
             <h3>
               v0.3 <span>Move your app in</span>

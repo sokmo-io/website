@@ -31,9 +31,21 @@ A deploy restarts the workers, so new jobs run the new code. The workers of a PH
 
 The **Queue** tab shows waiting, running and failed jobs. It updates every 15 seconds.
 
-It reads the site’s database, so it shows all jobs of the database queue, which is the default. With another `QUEUE_CONNECTION`, the workers still run, but the tab can’t show the jobs that wait there. It then shows only what is in the database: failed jobs that the app records there, and jobs left from before.
+It reads the site’s database, so it shows all jobs of the database queue, which is the default. With another `QUEUE_CONNECTION`, the workers still run, but the tab can’t show the jobs that wait there. It then shows only what is in the database: failed jobs that the app records there, and jobs left from before. If the queue is in the site’s own Redis, choose **Open Redis** to see how many jobs wait.
 
 If you see `This app has no queue tables. Run its migrations.`, add the queue tables to your app’s migrations and deploy.
+
+## Use Laravel Horizon
+
+Horizon is a part of Laravel that runs the workers for you. It starts more of them when many jobs wait. You don’t need it: the usual workers do the same jobs.
+
+Horizon needs sokmo-agent 0.19.0, Redis for the site, and the queue in that Redis.
+
+1. Add `laravel/horizon` to your app and deploy.
+2. Open **Settings** and choose **Laravel Horizon** under **Who does the jobs**. The page leads you to what is missing.
+3. Check that `config/horizon.php` has a part for your `APP_ENV`, such as `production`. Without it, Horizon runs but does no jobs.
+
+Horizon takes about 90 MB of memory, and 40 MB more for each process. On a small server, lower `maxProcesses` in `config/horizon.php`.
 
 ## Retry a failed job
 

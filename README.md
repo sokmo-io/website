@@ -103,6 +103,7 @@ No route, sitemap or navigation edits are needed: the build picks up every guide
 
 ```sh
 npm run typecheck
+npm test
 npm run build
 npx --yes html-validate@11.29.0 "build/client/**/*.html"
 python3 .github/check_links.py build/client

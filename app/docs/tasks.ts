@@ -27,7 +27,7 @@ export const tasks: { title: string; icon: IconName; links: [to: string, task: s
     icon: "branch",
     links: [
       ["/docs/first-deploy", "Create a site", "From a repository to the first release."],
-      ["/docs/push-to-deploy", "Go live with every push", "Add the build file to your repository."],
+      ["/docs/push-to-deploy", "Go live with every push", "Build on your own server or with GitHub Actions."],
       ["/docs/laravel-php", "Change the PHP version or an extension", "For one site, without touching the others."],
     ],
   },

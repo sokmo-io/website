@@ -237,9 +237,8 @@ More: [push to deploy](/docs/push-to-deploy).
 
 Open **Connections → GitHub**, choose **Change repositories** and add your own repository. Then do steps 7 to 9 with it. One thing can be different: how the app is built. GitHub Actions builds the example app, because it has a build file.
 
-- **Your app has a `build` script in `package.json`.** Every new Laravel app has one. It makes the CSS and JavaScript, and only GitHub Actions can run it for now. Your app needs a build file too. Sokmo writes it for you and shows it when you create the site: see [Add the build file](/docs/push-to-deploy#add-the-build-file). Commit `composer.lock` and `package-lock.json`.
-- **Your PHP app has no such script.** Then it can be built on your own server, without a build file. Keep **On this server** under **Where it is built**, and commit `composer.lock`.
-- **Your app is in Rust or Go.** It needs a build file.
+- **Your app is in PHP.** It can be built on your own server, without a build file. Keep **On this server** under **Where it is built**. Commit `composer.lock`, and the lock file of your JavaScript packages, such as `package-lock.json`. An app with Vue or Svelte needs a server with 2 GB of memory.
+- **Your app is in Rust or Go.** It needs a build file. Sokmo writes it for you and shows it when you create the site: see [Add the build file](/docs/push-to-deploy#add-the-build-file).
 
 ## What to do next
 

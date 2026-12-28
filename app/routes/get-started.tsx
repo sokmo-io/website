@@ -151,11 +151,10 @@ export default function GetStarted() {
               <h2>Create a site</h2>
               <p>
                 Pick a repository and branch from GitHub. Sokmo reads what the app is and fills in the
-                form. A Laravel PHP app without a <code>build</code> script in <code>package.json</code> can
-                be built on its own server, with nothing to add.
+                form. A Laravel PHP app can be built on its own server, with nothing to add.
               </p>
               <p>
-                For any other app, Sokmo writes a build file for GitHub Actions. Add it to the repository
+                For an app in Rust or Go, or if you prefer GitHub Actions, Sokmo writes a build file. Add it to the repository
                 as <code>.github/workflows/sokmo.yml</code>. These are the templates.
               </p>
               <Link className="text-link" to="/docs/first-deploy">

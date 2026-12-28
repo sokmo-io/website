@@ -14,7 +14,7 @@ A team holds its own servers, sites, access tokens, GitHub App and alerts. The p
 | Role | Can do |
 | --- | --- |
 | Viewer | Look at servers, sites, deploys and logs. |
-| Deployer | Also deploy, roll back, restart processes, make a backup, and retry or delete failed jobs. |
+| Deployer | Also deploy, roll back, restart processes, make and plan backups, and retry or delete failed jobs. |
 | Admin | Also add and change servers and sites, settings, SSH access, alerts, restores, the GitHub App and access tokens. Admins can invite deployers and viewers. |
 | Owner | Also manage owners and admins, SSH host keys and root SSH keys, and download the backup key. The owner of the first team, the one made at the installation, also updates the panel. |
 
@@ -70,6 +70,26 @@ With two passkeys, either one is enough. Your browser and your password manager 
 ## Recovery codes
 
 You get eight codes with your first factor. The panel shows them once. Each code works once, after your password, when you can’t use your passkey or app. Keep them somewhere other than your phone.
+
+## Get back in
+
+If you lost your password, passkey or phone, and your recovery codes too, you can still open your account. You need `root` on the server of the panel.
+
+1. Sign in to that server with SSH and run this with your own email address:
+
+   ```bash
+   sudo sokmo-rescue alex@example.com
+   ```
+
+2. If the passkey or the phone is lost too, add `--second-factor`:
+
+   ```bash
+   sudo sokmo-rescue alex@example.com --second-factor
+   ```
+
+3. Open the link that it prints and choose a new password. The link works once, for 15 minutes.
+
+Every browser that was signed in to this account is then signed out. Access tokens and connected AI clients go on working.
 
 ## Change or remove a factor
 

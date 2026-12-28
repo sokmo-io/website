@@ -327,8 +327,8 @@ export function Features() {
         </article>
         <article className="cell">
           <h3>
-            <strong>Built for a phone too.</strong> Deploy, roll back or restart from anywhere, in light,
-            dark, dim or black.
+            <strong>Built for a phone too.</strong> Deploy, roll back or restart from anywhere, in a
+            light or dark theme, or in your own colours.
           </h3>
           <figure className="cell-visual">
             <figcaption>Example · a site on a phone</figcaption>
@@ -364,7 +364,7 @@ const guards = [
   ["One small, signed agent", "The panel's only root access. It accepts a fixed list of actions."],
   ["Keys only, checked first", "Sokmo confirms your key works before it turns password login off."],
   ["Passkeys and second factors", "Owners and admins sign in with a passkey or an authenticator code."],
-  ["Encrypted database links", "Remote PostgreSQL over a private network or TLS with verify-full."],
+  ["Encrypted database links", "A database on another server is reached over a private network or a checked TLS connection."],
   ["Every action recorded", "People, agents and Sokmo itself, in the Diary."],
 ] as const;
 

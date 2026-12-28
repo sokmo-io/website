@@ -124,10 +124,10 @@ The page of the deploy says why, and has a button for what helps.
 | --- | --- |
 | It needed more memory | Choose the button that allows more and builds again. |
 | Too little free memory or disk space | Free some space, wait until the server is quieter, or build with GitHub Actions. |
-| A package needs a sign-in | Add it under **Settings → Build → Sign-in for private packages**. |
+| A package needs a sign-in | Add it under **Settings → Build → Private packages**. |
 | `composer.lock does not fit composer.json` | Run `composer update` on your computer and push both files. |
 
-An app with a `build` script in `package.json` can’t be built on its server yet. Choose **GitHub Actions** under **Settings → Build**.
+An app with a frontend needs sokmo-agent 0.19.0 and more memory. If the server is too small, choose **GitHub Actions** under **Settings → Build**.
 
 ## Deploys
 
@@ -194,6 +194,7 @@ The panel or one of its workers restarted in the middle. Nothing more happens to
 | `That code does not match. Check the time on your phone and try the newest code.` | Turn on automatic time on your phone and wait for the next code. |
 | `That recovery code is not valid, or it was used already.` | Each code works once. Use another one. |
 | `Too many login attempts. Please try again in … seconds.` | Wait, then try again. |
+| You lost the password, the passkey or the phone | See [Get back in](/docs/teams-and-sign-in#get-back-in). |
 | `Your role in this team doesn't allow that.` | Ask an owner or admin of the team. |
 
 ## Still stuck
