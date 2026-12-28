@@ -69,6 +69,8 @@ A PHP site also gets `DB_CONNECTION`, which names its database program: `pgsql` 
 
 A PHP site with SQLite gets `DB_CONNECTION` set to `sqlite` and `DB_DATABASE` with the path of its file, and no `DATABASE_URL` or `DB_URL`.
 
+If you choose Redis for the site, the cache and the queue go to `redis`. Sessions stay in the database.
+
 A Rust or Go site with no database doesn’t get the last four. A PHP site with no database gets `file` for the cache and sessions, and `sync` for the queue.
 
 The first deploy creates `APP_KEY` if you haven’t set one.
@@ -80,6 +82,14 @@ Keep `LOG_CHANNEL` at `stderr`, so your logs show in the **Logs** tab. Don’t s
 Don’t leave `APP_DEBUG` on. It shows error details to every visitor.
 
 </Callout>
+
+## Values for the frontend
+
+A value whose name begins with `VITE_` goes into the JavaScript of your app when it is built. **Every visitor can read it**, so never put a password or a secret key there.
+
+If your own server builds the app, it takes these values from the **Environment** tab. Save them as **Config**: a value saved as **Secret** stays out of the build. With GitHub Actions, set them in your build file instead.
+
+After a change, deploy again. Visitors have the old value until the next build.
 
 ## Keep uploads in a bucket
 

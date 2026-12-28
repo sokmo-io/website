@@ -96,7 +96,8 @@ The app can only read your code, your Actions builds and basic repository detail
   phone={[700, 1580]}
 />
 
-8. Choose **Create site**.
+8. Under **Redis**, keep what Sokmo suggests. It suggests Redis when your code asks for it. You can add it later.
+9. Choose **Create site**.
 
 If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If the app is in a folder of the repository, Sokmo can’t build it yet. You can choose **Use my own workflow** and write a build that packs only that folder.
 
@@ -117,7 +118,7 @@ A Rust or Go app answers only the domain in `APP_URL` and its subdomains. If an 
 
 Sokmo creates a Linux user, the database, the services and the web server’s settings. For a PHP site it also installs the PHP version if the server doesn’t have it. The site page shows each step, then what is left to do:
 
-1. **Environment.** Choose **Open environment** and add the keys your app needs. You can [paste a whole `.env`](/docs/environment#paste-a-env-file).
+1. **Environment.** Choose **Open environment** and add the keys your app needs. Choose **What is filled in?** to see what Sokmo did and what you may have to add. You can [paste a whole `.env`](/docs/environment#paste-a-env-file).
 2. **Domain.** Wait until the DNS record points at the server. Choose **Check again** after a change.
 
 <Screenshot

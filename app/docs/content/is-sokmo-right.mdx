@@ -16,7 +16,7 @@ There is no release of the panel yet, so “Works” means: it is built, and it 
 ## In short
 
 - **A good fit:** a Laravel app on GitHub that keeps its data in PostgreSQL, MySQL or MariaDB and runs on one server, with or without a database server beside it.
-- **Wait a little:** your app needs Redis, Horizon, Octane, Reverb or a Node.js process, or its code is not on GitHub.
+- **Wait a little:** your app needs Octane, Reverb or a Node.js process, or its code is not on GitHub.
 - **Not for you:** you want containers, email hosting or a server without root access.
 
 ## Your app
@@ -25,9 +25,9 @@ There is no release of the panel yet, so “Works” means: it is built, and it 
 | --- | --- | --- |
 | Laravel PHP | Works | PHP 8.3 to 8.6, with the version and the [extensions](/docs/laravel-php#add-an-extension) of each site |
 | Laravel for Rust or Go | Works | It runs as one program behind the web server |
-| Blade, Livewire, Inertia with React or Vue | Works | GitHub Actions builds the frontend |
+| Blade, Livewire, Inertia with React or Vue | Works | Your own server or GitHub Actions [builds the frontend](/docs/push-to-deploy#how-it-works) |
 | Queue workers and the scheduler | Works | 1 to 8 [workers](/docs/queues-and-scheduler) for each site |
-| Horizon | Coming in v0.3 | It needs Redis, see below |
+| Horizon | Works | It needs Redis for the site, see [Use Laravel Horizon](/docs/queues-and-scheduler#use-laravel-horizon) |
 | Inertia pages made on the server (SSR) | Coming in v0.3.5 | [#236](https://github.com/sokmo-io/sokmo/issues/236). The app works without it |
 | Octane | Coming in v0.3.5 | [#329](https://github.com/sokmo-io/sokmo/issues/329). PHP-FPM runs the app until then |
 | WebSockets with Reverb | Coming in v0.3.5 | [#330](https://github.com/sokmo-io/sokmo/issues/330) |
@@ -45,7 +45,7 @@ There is no release of the panel yet, so “Works” means: it is built, and it 
 | SQLite | Works | Sokmo doesn’t back it up yet ([#742](https://github.com/sokmo-io/sokmo/issues/742)) |
 | Backups of the database | Works | To [your own bucket](/docs/backups), encrypted |
 | Backups of uploaded files | Coming in v0.3 | [#265](https://github.com/sokmo-io/sokmo/issues/265). Copy them yourself until then |
-| Redis | Coming in v0.3 | [#49](https://github.com/sokmo-io/sokmo/issues/49). Laravel can keep queue, cache and sessions in the database |
+| Redis | Works | Each site can have its own. It needs [agent 0.19.0](/docs/introduction#what-needs-a-newer-agent). Without it, Laravel keeps queue, cache and sessions in the database |
 | MongoDB | An idea for later | [#471](https://github.com/sokmo-io/sokmo/issues/471) |
 
 ## Your code and your servers
@@ -53,7 +53,7 @@ There is no release of the panel yet, so “Works” means: it is built, and it 
 | You have | Today | Good to know |
 | --- | --- | --- |
 | Code on GitHub, private or public | Works | A push [goes live](/docs/push-to-deploy) after the build |
-| Builds on your own server | Works | For PHP apps [without a frontend build](/docs/push-to-deploy#build-on-your-own-server) |
+| Builds on your own server | Works | For [Laravel PHP apps](/docs/push-to-deploy#build-on-your-own-server), with or without a frontend |
 | Code at another Git address | Coming in v0.3 | [#287](https://github.com/sokmo-io/sokmo/issues/287). More for GitLab, Bitbucket and Gitea in v0.3.5 |
 | Several apps in one repository | Coming in v0.3.5 | [#402](https://github.com/sokmo-io/sokmo/issues/402) |
 | Ubuntu 24.04 or 26.04, x86-64 | Works | Rented or your own, with at least 1 GB of memory |

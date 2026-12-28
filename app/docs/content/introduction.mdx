@@ -27,7 +27,12 @@ Use an x86-64 server running Ubuntu 24.04 or 26.04 LTS, rented or your own.
 
 ## What needs a newer agent
 
-The agent is the small program that Sokmo installs on each server. Servers update it by themselves within a day. The newest version is 0.19.0. These features need 0.17.0 or later:
+The agent is the small program that Sokmo installs on each server. Servers update it by themselves within a day. The newest version is 0.19.0. These features need it:
+
+- [Building an app with a React, Vue or Svelte frontend](/docs/push-to-deploy#build-on-your-own-server) on its own server.
+- Redis for a site, and [Laravel Horizon](/docs/queues-and-scheduler#use-laravel-horizon).
+
+These need 0.17.0 or later:
 
 - [Building a Laravel PHP app on its own server](/docs/push-to-deploy#build-on-your-own-server).
 - MariaDB.
