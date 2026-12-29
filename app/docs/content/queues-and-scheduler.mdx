@@ -39,7 +39,7 @@ If you see `This app has no queue tables. Run its migrations.`, add the queue ta
 
 Horizon is a part of Laravel that runs the workers for you. It starts more of them when many jobs wait. You don’t need it: the usual workers do the same jobs.
 
-Horizon needs sokmo-agent 0.19.0, Redis for the site, and the queue in that Redis.
+Horizon needs sokmo-agent 0.19.0, [Redis for the site](/docs/redis), and the queue in that Redis.
 
 1. Add `laravel/horizon` to your app and deploy.
 2. Open **Settings** and choose **Laravel Horizon** under **Who does the jobs**. The page leads you to what is missing.

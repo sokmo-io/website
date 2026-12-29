@@ -37,6 +37,8 @@ export const tasks: { title: string; icon: IconName; links: [to: string, task: s
     links: [
       ["/docs/environment", "Change a setting or open the database", "Edit the .env, or connect from your computer."],
       ["/docs/queues-and-scheduler", "Run jobs and scheduled tasks", "Add workers and retry what failed."],
+      ["/docs/redis", "Add a fast cache or queue", "Give one site a Redis, and know when it helps."],
+      ["/docs/protection", "Turn scanners away", "Refuse them and endless password tries, for each site."],
       ["/docs/backups", "Make backups", "Encrypted copies in your own bucket, every day."],
       ["/docs/status-pages", "Show visitors that all is well", "A public page with uptime and incidents."],
     ],

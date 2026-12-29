@@ -1,0 +1,76 @@
+---
+title: Redis for a site
+description: Give a site a fast memory for its cache and its queue, and know when you don’t need it.
+section: Run your app
+order: 12.3
+---
+
+Redis is a very fast memory beside your app. A database keeps things on the disk. Redis keeps them in memory, so reading them again takes almost no time.
+
+**Your site works without it.** Add it when your code asks for it, or when your pages work out the same thing again and again.
+
+An online shop can keep in Redis:
+
+- the list of best sellers, so the shop works it out once and not for each visitor. This is a **cache**.
+- the emails that still have to go out, so the visitor doesn’t wait for them. This is a **queue**.
+
+## Add Redis
+
+Your server needs sokmo-agent 0.19.0, which it installs by itself.
+
+1. Open the site and choose the **Redis** tab.
+2. Choose **Add Redis**. There is nothing to type.
+
+<Screenshot
+  name="redis-add"
+  alt="The Redis page of a site. It shows where the site keeps its data now and after the setup. The button Add Redis is marked 2."
+  size={[1628, 814]}
+  phone={[700, 588]}
+/>
+
+Sokmo installs Redis, fills in the settings and restarts the app. If the site doesn’t answer afterwards, the old settings go back by themselves.
+
+The cache moves at once. It starts empty and fills by itself.
+
+If your code asks for Redis, the form of a new site suggests it too. There, the cache and the queue both start in Redis.
+
+## Move the queue
+
+The queue stays in your database at first. Jobs that wait there would be left behind, so Sokmo moves the queue only when no job is waiting.
+
+1. On the **Redis** tab, choose **Move to Redis** next to **Queue**.
+
+<Screenshot
+  name="redis-queue"
+  alt="The card Where shop keeps data. The cache is in Redis, and sign-ins are in PostgreSQL. The button Move to Redis next to Queue is marked 1."
+  size={[822, 620]}
+  phone={[700, 548]}
+/>
+
+Leave the sign-ins in the database. They are faster in Redis, but people can be signed out when Redis is full.
+
+Do you want Laravel Horizon? Move the queue first, then see [Use Laravel Horizon](/docs/queues-and-scheduler#use-laravel-horizon).
+
+## When Redis is full
+
+Redis has a memory limit. You can change it on the **Redis** tab at any time, without a restart.
+
+- **Saved answers go first.** Redis removes what has an end time, such as the cache.
+- **Jobs stay.** If nothing can be removed, Redis takes no new jobs, and your app sees an error.
+
+The page turns amber at 80%. Sokmo sends no alert for this yet, so look at the page from time to time.
+
+All Redis on one server together can use an eighth of its memory. That is 256 MB on a server with 2 GB.
+
+## Is my data safe there?
+
+- **Nothing on the internet can reach it.** It has no port, and only the site itself can open it. Sites that share a Linux user can open each other’s Redis. The page names them.
+- **A restart keeps the data.** At most, the last second is lost.
+- **It is not in your backups.** Keep what you can’t lose in the database.
+
+## Remove Redis
+
+1. Wait until Redis has no jobs left. If Horizon does the jobs, choose **Usual workers** in **Settings** first.
+2. Choose **Remove Redis** and confirm.
+
+Everything in it is deleted, also what your code keeps there itself. Sokmo writes the old settings back first, so your app doesn’t look for a Redis that is gone.
