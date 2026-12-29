@@ -1094,6 +1094,35 @@
 .found svg {
   color: var(--accent);
 }
+.guarded {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.guarded li {
+  display: grid;
+  grid-template-columns: auto 1fr 110px 80px;
+  align-items: center;
+  gap: 10px;
+}
+.guarded svg {
+  color: var(--accent);
+}
+.guarded [data-refused] svg {
+  color: var(--quiet);
+}
+.guarded li > :last-child {
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .guarded li {
+    grid-template-columns: auto 1fr auto;
+  }
+  .guarded .mono {
+    display: none;
+  }
+}
 .versions li {
   display: grid;
   grid-template-columns: max-content 1fr max-content;
