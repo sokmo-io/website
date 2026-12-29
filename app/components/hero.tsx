@@ -90,7 +90,7 @@ function Screens() {
           sizes={desktopSize}
           loading="lazy"
           fetchPriority="high"
-          alt="A site in Sokmo after an automatic rollback: health checks, uptime and the last deploy."
+          alt="A site in Sokmo after an automatic rollback: answer times, uptime, the last deploy and the releases."
         />
       </picture>
       <picture className={`phone-inset only-${theme}`}>

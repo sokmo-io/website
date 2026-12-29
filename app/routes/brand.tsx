@@ -352,7 +352,7 @@ function Shots({ theme }: { theme: "light" | "dark" }) {
           src={image(`desktop-${theme}-960.webp`)}
           width={desktop.size[0]}
           height={desktop.size[1]}
-          alt={`A site in Sokmo on a desktop, ${theme} theme: its health, its uptime and its last deploy.`}
+          alt={`A site in Sokmo on a desktop, ${theme} theme: its answer times, its uptime and its last deploy.`}
           loading="lazy"
           decoding="async"
         />

@@ -41,9 +41,9 @@ export const pictures = {
  * The PNG of each picture is made from the WebP that the home page shows. This is a sum of those four
  * WebP files; a test compares it, so the page never offers an older panel than the home page.
  */
-export const pictureSum = "03f5c7a89d";
+export const pictureSum = "e02489648b";
 
-export const zip = { file: "sokmo-brand.zip", size: "1.8 MB" };
+export const zip = { file: "sokmo-brand.zip", size: "1.7 MB" };
 
 /** Every file of the ZIP: its name in there, and where it is in this repository. */
 export const files: [name: string, from: string][] = [
