@@ -84,9 +84,9 @@ export default function Home() {
         <Features />
         <section id="servers" className="wrap split">
           <div>
-            <h2>Where should PostgreSQL run?</h2>
+            <h2>Where should the database run?</h2>
             <p>
-              Keep your app and database on one machine or give PostgreSQL its own server on a private
+              Keep your app and database on one machine or give the database its own server on a private
               network. Sokmo runs on x86-64 servers with Ubuntu 24.04 or 26.04 LTS.
             </p>
             <Link className="text-link" to="/docs/server-roles">

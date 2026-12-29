@@ -47,7 +47,7 @@ export function Platforms() {
 const steps = [
   {
     title: "Connect a server",
-    text: "Run one command on a fresh Ubuntu server. Sokmo checks it, switches SSH to keys only and installs PostgreSQL, Caddy or Nginx, and its signed agent.",
+    text: "Run one command on a fresh Ubuntu server. Sokmo checks it, switches SSH to keys only and installs a database, Nginx or Caddy, and its signed agent.",
     visual: (
       <div className="step-visual">
         <Icon name="server" size={17} />
@@ -111,9 +111,9 @@ const setupSteps = [
   "Packages",
   "Login account",
   "Key-only SSH",
-  "PostgreSQL 15–19",
+  "PostgreSQL, MySQL or MariaDB",
   "Firewall and fail2ban",
-  "Caddy or Nginx with HTTPS",
+  "Nginx or Caddy with HTTPS",
   "Signed agent",
 ];
 
@@ -399,7 +399,7 @@ const faqs = [
   ],
   [
     "Do I need Docker?",
-    "No. Apps run as systemd services behind Caddy or Nginx, with HTTPS certificates that renew automatically.",
+    "No. Apps run as systemd services behind Nginx or Caddy, with HTTPS certificates that renew automatically.",
   ],
   [
     "What does it cost?",
