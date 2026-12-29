@@ -107,27 +107,6 @@ export function Steps() {
   );
 }
 
-const setupSteps = [
-  "Packages",
-  "Login account",
-  "Key-only SSH",
-  "PostgreSQL, MySQL or MariaDB",
-  "Firewall and fail2ban",
-  "Nginx or Caddy with HTTPS",
-  "Signed agent",
-];
-
-function Spark() {
-  const points = [14, 18, 16, 22, 19, 25, 21, 30, 26, 24, 33, 28, 36, 31, 29, 38, 34, 41];
-  const d = points.map((y, i) => `${i ? "L" : "M"}${i * 12} ${48 - y}`).join(" ");
-  return (
-    <svg className="spark" width="204" height="48" viewBox="0 0 204 48" preserveAspectRatio="none" aria-hidden="true">
-      <path d={d} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      <path d={`${d} L204 48 L0 48 Z`} fill="var(--accent)" opacity="0.08" />
-    </svg>
-  );
-}
-
 const found = [
   ["Laravel", "13"],
   ["PHP", "8.5"],
@@ -158,12 +137,6 @@ function PhpVersions() {
     </ul>
   );
 }
-
-const redisUses = [
-  ["Cache", "Redis"],
-  ["Queue", "Redis"],
-  ["Laravel Horizon", "running"],
-] as const;
 
 // Who asks, for what, and whether Protection refuses it.
 const requests = [
@@ -237,27 +210,6 @@ export function Features() {
         Everything a Laravel app needs in production. <span>Without a single Dockerfile.</span>
       </h2>
       <div className="cells">
-        <article className="cell wide">
-          <h3>
-            <strong>Servers set up the same way every time.</strong> Repeatable steps you can read in
-            the repository and retry from the one that failed.
-          </h3>
-          <ul className="chips">
-            {setupSteps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </article>
-        <article className="cell">
-          <h3>
-            <strong>Metrics on every server.</strong> CPU, memory and disk, with an alert before a disk
-            fills up.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · CPU, last 24 hours</figcaption>
-            <Spark />
-          </figure>
-        </article>
         <article className="cell">
           <h3>
             <strong>Sokmo reads your repository.</strong> It sees the framework, its version and what
@@ -286,67 +238,6 @@ export function Features() {
             <Backups />
           </figure>
         </article>
-        <article className="cell">
-          <h3>
-            <strong>PHP for each site.</strong> Pick a version, and set memory, processes and upload
-            size. Sokmo tries a change beside the running site first.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Security fixes until</figcaption>
-            <PhpVersions />
-          </figure>
-        </article>
-        <article className="cell">
-          <h3>
-            <strong>The Diary.</strong> A plain-language record of every change, made by a person, an
-            agent or Sokmo itself.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · Diary</figcaption>
-            <ul className="diary-lines">
-              <li>
-                <span className="mono quiet">14:02</span> Sokmo rolled back shop-api
-              </li>
-              <li>
-                <span className="mono quiet">14:05</span> Codex read the worker logs
-              </li>
-              <li>
-                <span className="mono quiet">14:09</span> Alex deployed 4f1c2ab
-              </li>
-            </ul>
-          </figure>
-        </article>
-        <article className="cell">
-          <h3>
-            <strong>Alerts where your team already is.</strong> Deploys, rollbacks and full disks, sent
-            to the channels you choose.
-          </h3>
-          <ul className="chips">
-            <li>Email</li>
-            <li>Slack</li>
-            <li>Discord</li>
-            <li>Telegram</li>
-            <li>Webhooks</li>
-          </ul>
-        </article>
-        <article className="cell">
-          <h3>
-            <strong>Redis for each site.</strong> A cache and a fast queue in memory, which no other
-            site can reach. Laravel Horizon can run too, when your app has it.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · shop</figcaption>
-            <ul className="found">
-              {redisUses.map(([what, value]) => (
-                <li key={what}>
-                  <Icon name="check" size={15} />
-                  <span>{what}</span>
-                  <span className="mono quiet">{value}</span>
-                </li>
-              ))}
-            </ul>
-          </figure>
-        </article>
         <article className="cell wide">
           <h3>
             <strong>Protection for each site.</strong> The web server turns away scanners and endless
@@ -366,6 +257,16 @@ export function Features() {
             </ul>
           </figure>
         </article>
+        <article className="cell">
+          <h3>
+            <strong>PHP for each site.</strong> Pick a version, and set memory, processes and upload
+            size. Sokmo tries a change beside the running site first.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Security fixes until</figcaption>
+            <PhpVersions />
+          </figure>
+        </article>
         <article className="cell wide">
           <h3>
             <strong>Status pages for your visitors.</strong> Show uptime and incidents on your own
@@ -378,34 +279,22 @@ export function Features() {
         </article>
         <article className="cell">
           <h3>
-            <strong>Built for a phone too.</strong> Deploy, roll back or restart from anywhere, in a
-            light or dark theme, or in your own colours.
+            <strong>Alerts where your team already is.</strong> Failed deploys, sites that are down and
+            disks that fill up.
           </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · a site on a phone</figcaption>
-            <div className="phone-actions" aria-hidden="true">
-              <span className="pa-site">
-                <span className="pill live">
-                  <span aria-hidden="true" /> Up
-                </span>
-                <span className="mono">shop-api</span>
-                <span className="mono quiet">4f1c2ab</span>
-              </span>
-              <span className="pa-buttons">
-                <span className="pa-btn">
-                  <Icon name="rollback" size={16} /> Roll back
-                </span>
-                <span className="pa-btn">
-                  <Icon name="switch" size={16} /> Restart
-                </span>
-                <span className="pa-btn primary">
-                  <Icon name="pulse" size={16} /> Deploy now
-                </span>
-              </span>
-            </div>
-          </figure>
+          <ul className="chips">
+            <li>Email</li>
+            <li>Slack</li>
+            <li>Discord</li>
+            <li>Telegram</li>
+            <li>Webhooks</li>
+          </ul>
         </article>
       </div>
+      <p className="also">
+        Also in Sokmo: Redis and Laravel Horizon, server metrics, logs, queues, environment and one-click
+        updates. <Link to="/docs">See the documentation</Link>
+      </p>
     </section>
   );
 }
@@ -415,7 +304,7 @@ const guards = [
   ["One small, signed agent", "The panel's only root access. It accepts a fixed list of actions."],
   ["Keys only, checked first", "Sokmo confirms your key works before it turns password login off."],
   ["Passkeys and second factors", "Owners and admins sign in with a passkey or an authenticator code."],
-  ["Encrypted database links", "A database on another server is reached over a private network or a checked TLS connection."],
+  ["Each site on its own", "Its own Unix user, with limits on memory and tasks. It cannot connect to the ports of another site."],
   ["Every action recorded", "People, agents and Sokmo itself, in the Diary."],
 ] as const;
 
@@ -453,16 +342,16 @@ const faqs = [
     "No. Apps run as systemd services behind Nginx or Caddy, with HTTPS certificates that renew automatically.",
   ],
   [
+    "Can the database have its own server?",
+    "Yes. Keep the app and the database on one machine, or give the database its own server. The app reaches it over a private network or a checked TLS connection.",
+  ],
+  [
     "What does it cost?",
     "Sokmo is free and open source under the MIT licence. You pay only your server provider. Sokmo Cloud, a hosted panel, is coming later.",
   ],
   [
     "What happens if the panel goes offline?",
     "Your sites keep running: they are services on your own servers. New deploys and monitoring go on when the panel is back. A deploy that was cut off is marked as failed, and you start it again.",
-  ],
-  [
-    "Is it safe to let a coding agent deploy?",
-    "You choose Read, Deploy or Admin access for each agent, and can limit and revoke it at any time. Every call is recorded in the Diary.",
   ],
 ] as const;
 
@@ -510,6 +399,10 @@ export function CtaBand() {
             View on GitHub
           </a>
         </div>
+        <p className="open">
+          Open source under the <a href={repo + "/blob/main/LICENSE"}>MIT licence</a>. See the{" "}
+          <a href={roadmap}>roadmap</a>.
+        </p>
       </div>
     </section>
   );

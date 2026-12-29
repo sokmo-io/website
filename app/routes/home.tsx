@@ -2,10 +2,9 @@ import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { desktopSize, Hero, phoneSize, screenshotSet } from "~/components/hero";
 import { Pipeline } from "~/components/pipeline";
-import { Isolation, Servers } from "~/components/diagrams";
-import { Site, Transcript } from "~/components/examples";
+import { Transcript } from "~/components/examples";
 import { Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
-import { organization, pageMeta, repo, roadmap, site } from "~/seo";
+import { organization, pageMeta, repo, site } from "~/seo";
 import "./home.css";
 
 // Start the hero screenshot download with the HTML instead of after the CSS.
@@ -75,40 +74,11 @@ export default function Home() {
         <section id="deploy" className="wrap deploy">
           <h2>What happens when you push?</h2>
           <p>
-            GitHub Actions or your own server builds the release. Sokmo verifies it, runs migrations and
-            switches traffic.
-            Try both releases to see how the <code>/up</code> check decides which one stays live.
+            Try both releases. The <code>/up</code> check decides which one stays live.
           </p>
           <Pipeline />
         </section>
         <Features />
-        <section id="servers" className="wrap split">
-          <div>
-            <h2>Where should the database run?</h2>
-            <p>
-              Keep your app and database on one machine or give the database its own server on a private
-              network. Sokmo runs on x86-64 servers with Ubuntu 24.04 or 26.04 LTS.
-            </p>
-            <Link className="text-link" to="/docs/server-roles">
-              Compare server roles
-            </Link>
-          </div>
-          <Servers />
-        </section>
-        <Isolation />
-        <section id="site" className="wrap split">
-          <div>
-            <h2>Inside a site</h2>
-            <p>
-              When a job fails, check the worker logs, inspect configuration and retry the job from the
-              same site view.
-            </p>
-            <Link className="text-link" to="/docs/first-deploy">
-              Deploy your first site
-            </Link>
-          </div>
-          <Site />
-        </section>
         <section id="agents" className="wrap split reverse">
           <div>
             <h2>Deploy with a coding agent</h2>
@@ -142,55 +112,15 @@ export default function Home() {
           </div>
           <Guards />
         </section>
-        <section id="roadmap" className="wrap split">
-          <div>
-            <h2>Open source, open roadmap</h2>
-            <p>
-              Sokmo is available under the <a href={repo + "/blob/main/LICENSE"}>MIT licence</a>. Follow
-              each planned feature on GitHub.
-            </p>
-            <div className="flex gap-6 flex-wrap">
-              <a className="text-link" href={roadmap}>
-                View roadmap
-              </a>
-              <a className="text-link" href="/changelog/">
-                Read changelog
-              </a>
-            </div>
-          </div>
-          <div className="timeline">
-            <h3>
-              v0.2 <span>First public release, in development</span>
-            </h3>
-            <p>
-              Laravel in PHP, Rust and Go, PostgreSQL, MySQL or MariaDB, Nginx or Caddy, Redis and
-              Laravel Horizon, builds on your own server, backups with restore, status pages, a one-line installer and one-click updates.
-            </p>
-            <h3>
-              v0.3 <span>Move your app in</span>
-            </h3>
-            <p>
-              Uploads in the backups, code from any Git address and help to bring an existing app in.
-            </p>
-          </div>
-        </section>
-        <section id="cloud" className="wrap split" aria-labelledby="cloud-title">
+        <section id="cloud" className="wrap cloud" aria-labelledby="cloud-title">
           <div>
             <h2 id="cloud-title">Sokmo Cloud</h2>
             <span className="soon">Coming soon</span>
-            <p>
-              The same open-source panel, run for you. Connect your own servers and leave the panel
-              itself to us: updates, backups and uptime.
-            </p>
           </div>
-          <div className="timeline">
-            <h3>Your servers</h3>
-            <p>Apps and databases stay on servers you own and pay for, with any provider.</p>
-            <h3>The same code</h3>
-            <p>Cloud runs the open-source panel. Everything it does, you can also run yourself.</p>
-            <h3>No lock-in</h3>
-            <p>Your servers keep working without the panel, and you can move to self-hosting at any time.</p>
-          </div>
+          <p>
+            The same open-source panel, run for you. Your apps stay on servers you own, and you can move
+            to self-hosting at any time.
+          </p>
         </section>
         <Faq />
         <CtaBand />
