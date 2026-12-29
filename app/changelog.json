@@ -1,5 +1,36 @@
 [
   {
+    "id": "agent-0-21-0",
+    "date": "2026-12-30",
+    "part": "Agent",
+    "version": "0.21.0",
+    "title": "Restarts and choices that stay as you set them",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      [
+        "Better",
+        "Turning off restarts at night also cancels the restart that updates already planned for the next night. One that a person planned stays.",
+        962
+      ],
+      [
+        "Better",
+        "After the agent is removed and installed again, the terminal runs the PHP version that you chose before.",
+        951
+      ],
+      [
+        "Fixed",
+        "A database port that was open for a test when the agent was removed is closed again after the next installation or update.",
+        1196
+      ],
+      [
+        "Fixed",
+        "The agent no longer takes the server for idle when it cannot read what runs there.",
+        1025
+      ]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.21.0"
+  },
+  {
     "id": "panel-0-2-0-rc-13",
     "date": "2026-12-29",
     "part": "Panel",
