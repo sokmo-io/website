@@ -28,7 +28,10 @@
   font-size: clamp(58px, 6.1vw, 86px);
   line-height: 1.035;
 }
-.hero h1 span {
+.hero h1 .line {
+  display: block;
+}
+.hero h1 .dot {
   color: var(--brand);
 }
 .home p {
@@ -70,6 +73,49 @@
 }
 .mobile-traces {
   display: none;
+}
+/* The entrance of the first screen: the words, then the current that runs to the panel, then the panel.
+   All of it ends within a second, and nothing below the first screen waits for it. */
+html:not([data-entered]) .hero {
+  :is(.line, p, .actions, .screens) {
+    animation: rise 640ms var(--ease) backwards;
+  }
+  .line + .line {
+    animation-delay: 60ms;
+  }
+  .wrap > p {
+    animation-delay: 120ms;
+  }
+  .actions {
+    animation-delay: 180ms;
+  }
+  .screens {
+    animation-delay: 260ms;
+    animation-duration: 740ms;
+  }
+  .traces {
+    animation: appear 400ms ease-out backwards;
+  }
+  .current {
+    stroke-dasharray: 1;
+    animation: run 700ms cubic-bezier(0.45, 0, 0.2, 1) 120ms backwards;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes run {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 .screens .phone-inset {
   position: absolute;

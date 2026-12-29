@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect } from "react";
 import { Link } from "react-router";
 import { image } from "~/images";
 import { repo } from "~/seo";
@@ -39,6 +39,8 @@ function Traces() {
       <use href="#board" transform="translate(1440 0) scale(-1 1)" />
       <g stroke="var(--brand)" strokeWidth="1.5" fill="var(--bg)">
         <path
+          className="current"
+          pathLength="1"
           fill="none"
           opacity=".65"
           d="M90 290H190L270 370H350L410 430V550M1270 230L1150 350H1070L990 430V550M1290 370L1210 450V550"
@@ -110,13 +112,22 @@ function Screens() {
 }
 
 export function Hero() {
+  // The entrance plays once. Somebody who comes back from another page of the website has seen it.
+  useEffect(
+    () => () => {
+      document.documentElement.dataset.entered = "";
+    },
+    [],
+  );
   return (
     <section className="hero">
       <Traces />
       <div className="wrap relative">
         <h1>
-          Deploy Laravel apps <br />
-          to your own servers<span>.</span>
+          <span className="line">Deploy Laravel apps</span>{" "}
+          <span className="line">
+            to your own servers<span className="dot">.</span>
+          </span>
         </h1>
         <p>
           Sokmo is an open-source server panel for Laravel in PHP, Rust and Go. It rolls back failed
