@@ -425,29 +425,48 @@ html:not([data-entered]) .hero {
   .push-story p {
     margin-top: 18px;
   }
+  /* A picture beside the words, not a second screen in the screen. */
   .handset {
-    width: min(100% - 44px, 420px);
-    height: 420px;
-    margin: 38px auto 0;
-    border-radius: 48px 48px 0 0;
-  }
-  .handset-screen {
-    padding: 50px 9px 0;
+    width: 268px;
+    height: 318px;
+    margin: 30px auto 0;
+    padding: 6px 6px 0;
     border-radius: 40px 40px 0 0;
   }
+  .handset-screen {
+    padding: 38px 8px 0;
+    border-radius: 34px 34px 0 0;
+  }
   .handset-screen::before {
-    top: 12px;
-    left: calc(50% - 46px);
-    width: 92px;
-    height: 26px;
+    top: 10px;
+    left: calc(50% - 34px);
+    width: 68px;
+    height: 20px;
+  }
+  .handset-day {
+    font-size: 13px;
   }
   .handset-day b {
-    margin-bottom: 24px;
-    font-size: 72px;
+    margin-bottom: 16px;
+    font-size: 50px;
+  }
+  .handset li {
+    gap: 9px;
+    margin-top: 7px;
+    padding: 10px 11px;
+    border-radius: 18px;
+  }
+  .handset li svg {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
   }
   .handset li,
   .home .handset li p {
-    font-size: 14px;
+    font-size: 12.5px;
+  }
+  .handset small {
+    font-size: 11.5px;
   }
   .push-more {
     grid-template-columns: minmax(0, 1fr);
