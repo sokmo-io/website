@@ -1,7 +1,7 @@
 ---
 title: Cookies
 description: The cookies of this website, which are none, and those of a panel that you run yourself.
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 
 <InShort>
@@ -30,9 +30,10 @@ These cookies come from your own panel and go back only to it.
 | `sokmo_session` | Knows that you are signed in | 2 hours after the last use |
 | `XSRF-TOKEN` | Makes sure that a change comes from your own page, and not from another website | As long as the session |
 | `sokmo_device` | Only when you let the panel remember this browser | 30 days |
+| `sokmo_known` | Knows that this browser signed in before, so that wrong passwords from somebody else don’t lock you out. It doesn’t sign you in | 1 year |
 | `sokmo_timezone` | Shows times in your time zone | 1 year |
 
-With HTTPS, the name of the third one is `__Host-sokmo_device`. Whoever runs the panel can change how long a session lasts.
+With HTTPS, the names of `sokmo_session`, `sokmo_device` and `sokmo_known` begin with `__Host-`. Without a domain of its own, a panel adds a few letters to the end of them. Whoever runs the panel can change how long a session lasts.
 
 The panel also keeps choices in your browser, such as the light or dark look and how a list is sorted. They are never sent to us.
 

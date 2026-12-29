@@ -47,7 +47,6 @@ export function Servers() {
       <div className="wire">
         Private network
         <span />
-        <code>5432</code>
       </div>
       <div>
         <Machine database />
@@ -55,7 +54,7 @@ export function Servers() {
       </div>
       <figcaption>
         <Icon name="lock" size={16} />
-        Port 5432 from the app server only
+        Only the app server reaches the database
       </figcaption>
     </figure>
   );
