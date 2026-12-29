@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { desktopSize, Hero, phoneSize, screenshotSet } from "~/components/hero";
-import { Pipeline } from "~/components/pipeline";
+import { Push } from "~/components/push";
 import { Transcript } from "~/components/examples";
 import { Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
 import { organization, pageMeta, repo, site } from "~/seo";
@@ -71,13 +71,7 @@ export default function Home() {
         <Hero />
         <Platforms />
         <Steps />
-        <section id="deploy" className="wrap deploy">
-          <h2>What happens when you push?</h2>
-          <p>
-            Try both releases. The <code>/up</code> check decides which one stays live.
-          </p>
-          <Pipeline />
-        </section>
+        <Push />
         <Features />
         <section id="agents" className="wrap split reverse">
           <div>
