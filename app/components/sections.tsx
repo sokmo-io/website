@@ -24,7 +24,7 @@ export function Platforms() {
   return (
     <section className="platforms wrap" aria-label="Where Sokmo runs">
       <div>
-        <h2>Runs on any Ubuntu 24.04 or 26.04 server</h2>
+        <h2>For your own Ubuntu 24.04 or 26.04 server</h2>
         <ul>
           <li>DigitalOcean</li>
           <li>Hetzner</li>
@@ -231,7 +231,7 @@ export function Features() {
         <article className="cell wide">
           <h3>
             <strong>Backups that are tested.</strong> Encrypted copies of your databases go to your own
-            S3-compatible bucket. Every week Sokmo restores the newest one to prove that it works.
+            S3-compatible bucket. Every week Sokmo restores the newest one as a test.
           </h3>
           <figure className="cell-visual">
             <figcaption>Example · the last 14 nights</figcaption>
@@ -327,7 +327,7 @@ export function Guards() {
 const faqs = [
   [
     "Is Sokmo ready for production?",
-    "Not yet. Sokmo is in active development, and v0.2 will be the first public release. Every feature is tested end to end on real servers before it ships.",
+    "Not yet. Sokmo is in active development, and v0.2 will be the first public release. Every change runs through automatic tests, and we try Sokmo on real Ubuntu servers at DigitalOcean.",
   ],
   [
     "Which apps can I deploy?",
