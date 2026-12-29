@@ -1,5 +1,17 @@
 [
   {
+    "id": "agent-0-20-0",
+    "date": "2026-12-29",
+    "part": "Agent",
+    "version": "0.20.0",
+    "title": "Updates that a hold stops",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["New", "The agent reports which updates wait because somebody put a package on hold, and which other updates that hold stops.", 1157]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.20.0"
+  },
+  {
     "id": "panel-0-2-0-rc-12",
     "date": "2026-12-29",
     "part": "Panel",
