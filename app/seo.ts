@@ -7,7 +7,7 @@ export const roadmap = "https://github.com/orgs/sokmo-io/projects/2";
 
 const picture = {
   url: site + image("og.png"),
-  alt: "Sokmo: a site on a desktop and the list of sites on a phone, with the line “Deploy Laravel apps to your own servers.”",
+  alt: "Your servers. Your apps. One panel. Sokmo above a web server with three apps and a database server with PostgreSQL, MySQL and backups.",
 };
 
 // Cloudflare Pages serves each page at its directory URL and redirects the bare path there,

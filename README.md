@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://sokmo.io">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.webp">
-      <img src=".github/assets/banner-light.webp" alt="sokmo.io on a desktop browser and a phone: Deploy Laravel apps to your own servers." width="900">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sokmo-io/sokmo/main/docs/images/banner-dark.png">
+      <img src="https://raw.githubusercontent.com/sokmo-io/sokmo/main/docs/images/banner-light.png" alt="Sokmo: your servers, your apps, one panel. Deploy Laravel apps in PHP, Rust and Go. Free and open source." width="900">
     </picture>
   </a>
 </p>
@@ -53,7 +53,6 @@
 | `app/app.css`, `app/routes/*.css` | Styles, on top of Tailwind CSS 4 |
 | `public/` | Images, icons, `robots.txt`, the web manifest and Cloudflare `_headers` |
 | `public/install.sh` | What `curl -fsSL https://sokmo.io/install.sh \| sudo bash` runs. It finds the newest panel release and starts the installer of that release. `npm test` tries it |
-| `.github/assets/` | The README banner (not deployed) |
 | `scripts/static.mjs` | Runs after the build: writes `sitemap.xml`, `llms.txt`, the Markdown of each guide and the Content Security Policy hashes |
 
 Built with React 19, React Router 8 (framework mode, every page prerendered to static HTML), Vite 8, Tailwind CSS 4, MDX and Shiki. The deployed site is static files only.
