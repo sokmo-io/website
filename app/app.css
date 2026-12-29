@@ -241,10 +241,16 @@ nav a,
   color: var(--on-action);
   border-color: transparent;
 }
+/* A highlight answers at once and leaves slowly. */
+nav a,
+.repo-link {
+  transition: color 160ms ease-out;
+}
 @media (hover: hover) and (pointer: fine) {
   nav a:hover,
   .repo-link:hover {
     color: var(--ink);
+    transition-duration: 0s;
   }
   .code button:hover {
     color: var(--accent);
