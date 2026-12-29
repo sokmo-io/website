@@ -63,6 +63,6 @@ The same in every Sokmo repository. SOLID, DRY, KISS and clean code, as far as t
 
 - A page in `app/routes/` chooses what stands on it. What two pages share is in `app/components/`, and a list such as the files of the brand page is data of its own (`app/brand.ts`).
 - The site says only what the released panel does. Check each sentence, command and number in the code of `sokmo`, and name the measure of a number.
-- `app/changelog.json` gets its entry in the same go as a release.
+- `app/changelog.json` gets its entry in the same go as a release. That includes every test version of the panel (`rc`).
 - Look at each changed page at 360 and 1440 pixels, in light and dark. Nothing moves while a person scrolls.
 - No analytics, no script or font from elsewhere, and no style that the Content Security Policy would need an exception for.
