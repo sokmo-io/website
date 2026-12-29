@@ -10,7 +10,7 @@ const first = (query, count = 3) => search(query).slice(0, count).map((hit) => h
 
 for (const [query, to] of [
   ["is it right for my app", "/docs/is-sokmo-right"],
-  ["redis", "/docs/is-sokmo-right#your-data"],
+  ["redis", "/docs/redis"],
   ["disk full", "/docs/server-at-night#the-disk-is-full"],
   ["site is down", "/docs/server-at-night#a-site-is-down"],
   ["out of memory", "/docs/server-at-night#the-memory-runs-out"],

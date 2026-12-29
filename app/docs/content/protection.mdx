@@ -1,0 +1,84 @@
+---
+title: Protection for a site
+description: Turn away scanners and endless password tries before they reach your app. Watch first, then turn it on.
+section: Run your app
+order: 12.6
+---
+
+Every site on the internet gets visits from programs that look for weak spots and try passwords. Protection lets the web server turn them away before they reach your app.
+
+It doesn’t repair a weakness in your app, so keep your packages up to date too.
+
+## Turn it on
+
+Start with **Watch**. It shows you for 7 days what would be refused, and refuses nobody.
+
+1. Open the site and choose the **Protection** tab.
+2. Choose **Watch**.
+
+<Screenshot
+  name="protection-watch"
+  alt="The three choices Off, Watch and On. Watch has the badge Suggested and is marked 2."
+  size={[1628, 204]}
+  phone={[700, 428]}
+/>
+
+3. After 7 days, read the list. If your own visitors are in it, [allow them](#a-real-visitor-is-refused).
+4. Choose **On**.
+
+| Choice | What happens |
+| --- | --- |
+| **Off** | Nothing is checked. Every site starts here. |
+| **Watch** | Sokmo counts what it would refuse, and refuses nobody. |
+| **On** | The web server refuses it. |
+
+## What it refuses
+
+| | Example | Works with |
+| --- | --- | --- |
+| Pages that only scanners ask for | `/wp-login.php`, `/.env` | Nginx and Caddy |
+| Too many sign-ins from one visitor | More than 5 in a minute | Nginx |
+| Too many requests from one visitor | More than 300 in a minute | Nginx |
+| Uploads that are not what they say | A script that says it is a photo | PHP sites |
+
+Pictures, scripts and styles don’t count as requests, so a page with many files loads as before. You can change both limits on the **Protection** tab.
+
+If your app has a page that scanners ask for too, Sokmo sees it in your routes and leaves it alone.
+
+<Callout type="warning">
+
+Is your site behind Cloudflare or another proxy? Say so first, in the site’s **Settings** under **How visitors arrive**. Until then the limits stay off, because all visitors seem to come from one address.
+
+</Callout>
+
+## A real visitor is refused
+
+This can happen in an office, where many people share one address.
+
+1. On the **Protection** tab, find the line under **Refused** and choose **Allow**. On a phone, open the line first.
+
+<Screenshot
+  name="protection-refused"
+  alt="The card Refused with WordPress pages, secret files and sign-in tries. The button Allow next to the sign-in tries is marked 1."
+  size={[1628, 522]}
+  phone={[700, 486]}
+/>
+
+2. Check the address and confirm.
+
+The list **Allowed** says who allowed what, and when. You can take it back there. Secret files such as `/.env` can never be allowed.
+
+If many visitors are refused, raise the limit instead.
+
+## When far more than usual is refused
+
+Protection stays on, and Sokmo tells your team once. Look at the addresses on the page:
+
+- **Many tries from a few addresses** are a program. You don’t have to do anything.
+- **Your own visitors?** Allow them, or raise the limit.
+
+## What Sokmo keeps
+
+Your server keeps what it refused for 14 days, with the address and the page, but never what somebody typed. The panel keeps only the number for each hour, for 90 days.
+
+Protection is not a virus scanner. It doesn’t look into Word, Excel, PDF or zip files, and it doesn’t see files that go straight to a bucket.

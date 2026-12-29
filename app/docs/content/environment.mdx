@@ -69,7 +69,7 @@ A PHP site also gets `DB_CONNECTION`, which names its database program: `pgsql` 
 
 A PHP site with SQLite gets `DB_CONNECTION` set to `sqlite` and `DB_DATABASE` with the path of its file, and no `DATABASE_URL` or `DB_URL`.
 
-If you choose Redis for the site, the cache and the queue go to `redis`. Sessions stay in the database.
+If you choose [Redis for the site](/docs/redis), the cache and the queue go to `redis`. Sessions stay in the database.
 
 A Rust or Go site with no database doesn’t get the last four. A PHP site with no database gets `file` for the cache and sessions, and `sync` for the queue.
 
