@@ -159,6 +159,20 @@ function PhpVersions() {
   );
 }
 
+const redisUses = [
+  ["Cache", "Redis"],
+  ["Queue", "Redis"],
+  ["Laravel Horizon", "running"],
+] as const;
+
+// Who asks, for what, and whether Protection refuses it.
+const requests = [
+  ["A visitor", "/products", false],
+  ["A scanner", "/.env", true],
+  ["Too many sign-ins in a minute", "/login", true],
+  ["A script that says it is a photo", "/avatar", true],
+] as const;
+
 function Backups() {
   return (
     <div className="nights">
@@ -314,6 +328,43 @@ export function Features() {
             <li>Telegram</li>
             <li>Webhooks</li>
           </ul>
+        </article>
+        <article className="cell">
+          <h3>
+            <strong>Redis for each site.</strong> A cache and a fast queue in memory, which no other
+            site can reach. Laravel Horizon can run too, when your app has it.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Example · shop</figcaption>
+            <ul className="found">
+              {redisUses.map(([what, value]) => (
+                <li key={what}>
+                  <Icon name="check" size={15} />
+                  <span>{what}</span>
+                  <span className="mono quiet">{value}</span>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </article>
+        <article className="cell wide">
+          <h3>
+            <strong>Protection for each site.</strong> The web server turns away scanners and endless
+            password tries before they reach your app. Watch first, then turn it on.
+          </h3>
+          <figure className="cell-visual">
+            <figcaption>Example · Protection is on, with Nginx</figcaption>
+            <ul className="guarded">
+              {requests.map(([who, what, refused]) => (
+                <li key={who} data-refused={refused || undefined}>
+                  <Icon name={refused ? "close" : "check"} size={15} />
+                  <span>{who}</span>
+                  <span className="mono quiet">{what}</span>
+                  <span>{refused ? "Refused" : "Let through"}</span>
+                </li>
+              ))}
+            </ul>
+          </figure>
         </article>
         <article className="cell wide">
           <h3>
