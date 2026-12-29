@@ -41,6 +41,21 @@ A build runs the app’s own code and that of its packages on your server. Only 
 
 An app in a folder of the repository, with submodules or with files in Git LFS can’t be built this way.
 
+### Why one build is quicker than another
+
+Your app uses packages: code that other people wrote, such as Laravel or React. Installing them takes most of the time of a build. So the server keeps them after a good build, and the next one uses them again if the list of packages is the same. You don’t need to turn this on. It needs sokmo-agent 0.19.0.
+
+The page of a deploy says what happened:
+
+<Screenshot
+  name="kept-packages"
+  alt="The card Steps of a deploy. The PHP packages were kept from an earlier build. The JavaScript packages were all installed, because the files that list them changed."
+  size={[1628, 520]}
+  phone={[700, 978]}
+/>
+
+If a package is missing or acts oddly although your code is right, open the page of the last deploy and choose **⋯**, then **Build without kept packages**. This installs all of them again.
+
 ## Add the build file
 
 GitHub Actions needs a build file in your repository. If there is none, Sokmo shows the card **Add the build file** when you create the site. The file is written for your app, with the branch and the program name or PHP version filled in.

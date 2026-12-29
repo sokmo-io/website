@@ -50,6 +50,7 @@ export const tasks: { title: string; icon: IconName; links: [to: string, task: s
       ["/docs/server-at-night", "My site is down", "Also a full disk, the memory, a certificate or the queue."],
       ["/docs/rollbacks", "The new release is bad", "Go back to the one before it."],
       ["/docs/backups#restore-a-backup", "I lost data", "Restore a copy and compare before you switch."],
+      ["/docs/panel-comes-back", "The panel’s server is lost", "Bring Sokmo back on a new one, and prepare for it today."],
       ["/docs/troubleshooting", "I see a message", "Look up its words, what it means and the fix."],
     ],
   },
