@@ -1,5 +1,22 @@
 [
   {
+    "id": "panel-0-2-0-rc-13",
+    "date": "2026-12-29",
+    "part": "Panel",
+    "version": "0.2.0-rc.13",
+    "title": "Laravel support dates and packages on hold",
+    "changes": [
+      ["New", "A site shows its version of Laravel and warns two months before the security fixes end.", 787],
+      ["New", "The Updates page names a package on hold, shows how to lift the hold, and says which other updates wait for it.", 1157],
+      ["Better", "Switching a site to a restored database asks once, without typing the name of the site.", 1169],
+      ["Better", "After a crash of the panel, backups, restores and their clean-up go on in about two minutes. Before, one could wait for 31.", 1077],
+      ["Better", "The Sokmo agent has the logo of Sokmo. The robot stands only for AI clients.", 1172],
+      ["Fixed", "The daily clean-up of old history stays fast when many rows came at once.", 1150],
+      ["Fixed", "A new server no longer inherits the Diary of a removed server with the same name.", 1154]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/v0.2.0-rc.13"
+  },
+  {
     "id": "agent-0-20-0",
     "date": "2026-12-29",
     "part": "Agent",
