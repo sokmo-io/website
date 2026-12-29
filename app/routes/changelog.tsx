@@ -136,7 +136,8 @@ export default function Changelog() {
             <Icon name="info" size={19} />
             <span>
               The first release of the panel, <a href={roadmap}>v0.2</a>, is still in development. What stands under Panel
-              is done and will be in it. The agent is out already.
+              is done and will be in it. A version with <b>rc</b> is a test version, so don’t use it for sites that
+              matter yet. The agent is out already.
             </span>
           </p>
         )}
