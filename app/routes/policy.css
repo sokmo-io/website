@@ -14,6 +14,10 @@
   align-content: start;
   font-size: 14.5px;
 }
+.paper > aside > .search-field {
+  width: 100%;
+  margin: 0 0 24px;
+}
 .paper > aside > strong {
   display: block;
   padding: 0 10px 10px;
@@ -112,7 +116,8 @@
   }
   /* The list of policies stands over the article. */
   .docs-layout.paper > aside {
-    display: block;
+    display: flex;
+    gap: 10px;
     position: static;
     max-height: none;
     margin-bottom: 26px;
@@ -122,11 +127,25 @@
   .paper > aside > :is(strong, .paper-list) {
     display: none;
   }
+  .paper > aside > .search-field {
+    order: 1;
+    flex: none;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border-radius: 12px;
+  }
+  .paper > aside > .search-field > :not(svg) {
+    display: none;
+  }
   .paper-pick {
     display: flex;
     align-items: center;
     gap: 11px;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     min-height: 48px;
     padding-inline: 15px;
     border-radius: 12px;

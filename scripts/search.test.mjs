@@ -1,9 +1,11 @@
 // What people type and the guide they should land on. Run with `npm test`.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { createSearch, createTitleSearch, mark } from "../app/docs/search.ts";
 import { tasks } from "../app/docs/tasks.ts";
-import { guides, llms, markdown, searchPages } from "./docs.mjs";
+import { guides, llms, markdown, policies, searchPages } from "./docs.mjs";
 
 const search = createSearch(searchPages());
 const first = (query, count = 3) => search(query).slice(0, count).map((hit) => hit.to);
@@ -27,11 +29,29 @@ for (const [query, to] of [
   ["cron", "/docs/queues-and-scheduler"],
   ["mcp", "/docs/agents-and-mcp"],
   ["did not answer 200", "/docs/troubleshooting#-did-not-answer-200-within-30-seconds"],
+  ["privacy", "/privacy"],
+  ["privasi", "/privacy/ms"],
+  ["cookies", "/cookies"],
+  ["terms of use", "/terms"],
+  ["gdpr", "/data-rights"],
+  ["acceptable use", "/acceptable-use"],
+  ["report a weakness", "/security#report-a-weakness"],
   // With a typing mistake.
   ["bakcup", "/docs/backups"],
   ["enviroment", "/docs/environment"],
 ])
   test(`"${query}" finds ${to}`, () => assert.ok(first(query).includes(to), first(query).join("\n")));
+
+test("“legal” finds every legal page", () => {
+  const found = search("legal").map((hit) => hit.to);
+  assert.deepEqual(policies().map((page) => page.path).filter((path) => !found.includes(path)), []);
+});
+
+test("the search knows the address of every legal page", () => {
+  const routes = readFileSync(join(import.meta.dirname, "../app/routes.ts"), "utf8");
+  const known = [...routes.matchAll(/route\("([^"]+)", "routes\/policy\.tsx"/g)].map(([, path]) => "/" + path);
+  assert.deepEqual(policies().map((page) => page.path).sort(), known.sort());
+});
 
 test("every word must be found", () => assert.deepEqual(search("backup zebra"), []));
 

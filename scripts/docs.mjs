@@ -1,4 +1,4 @@
-// Reads the guides at build time: for the search, for the Markdown copy of each guide and for llms.txt.
+// Reads the guides and the legal pages at build time: for the search, for the Markdown copy of each guide and for llms.txt.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createProcessor } from "@mdx-js/mdx";
@@ -8,6 +8,7 @@ import gfm from "remark-gfm";
 
 const site = "https://sokmo.io";
 const folder = join(import.meta.dirname, "../app/docs/content");
+const policyFolder = join(import.meta.dirname, "../app/policies");
 const processor = createProcessor({ remarkPlugins: [frontmatter, gfm] });
 
 /** The words of a node, with a space between blocks, so that two table cells do not become one word. */
@@ -17,15 +18,14 @@ function words(node) {
   return (node.children ?? []).map(words).filter(Boolean).join(block ? " " : "");
 }
 
-/** Every guide in order, with its text cut at the headings that "On this page" shows. */
-export function guides() {
-  return readdirSync(folder)
+/** All pages of a folder, with their text cut at the headings that "On this page" shows. */
+function read(from) {
+  return readdirSync(from)
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => {
-      const source = readFileSync(join(folder, file), "utf8");
+      const source = readFileSync(join(from, file), "utf8");
       const [, head, body] = source.match(/^---\n(.*?)\n---\n(.*)$/s);
       const field = (name) => head.match(new RegExp(`^${name}: (.*)$`, "m"))[1];
-      const slug = file.slice(0, -4);
       // The same IDs as rehype-slug gives.
       const slugger = new GithubSlugger();
       const sections = [{ id: "", label: "", text: "" }];
@@ -40,23 +40,34 @@ export function guides() {
         const last = sections.at(-1);
         if (text) last.text += (last.text && " ") + text;
       }
-      return {
-        slug,
-        path: "/docs/" + slug,
-        title: field("title"),
-        description: field("description"),
-        section: field("section"),
-        order: Number(field("order")),
-        body,
-        sections,
-      };
-    })
+      return { slug: file.slice(0, -4), title: field("title"), description: field("description"), field, body, sections };
+    });
+}
+
+/** Every guide in order. */
+export function guides() {
+  return read(folder)
+    .map(({ field, ...page }) => ({
+      ...page,
+      path: "/docs/" + page.slug,
+      section: field("section"),
+      order: Number(field("order")),
+    }))
     .sort((a, b) => a.order - b.order);
+}
+
+/** The legal pages. A page in another language stands below the English one, such as /privacy/ms. */
+export function policies() {
+  return read(policyFolder).map(({ field, ...page }) => ({
+    ...page,
+    path: "/" + page.slug.replace(/-ms$/, "/ms"),
+    section: "Legal",
+  }));
 }
 
 /** What the search in the browser loads. */
 export function searchPages() {
-  return guides().map(({ path, title, description, section, sections }) => ({
+  return [...guides(), ...policies()].map(({ path, title, description, section, sections }) => ({
     path,
     title,
     description,
@@ -107,7 +118,8 @@ export function docs() {
     resolveId: (source) => (source === id ? "\0" + id : undefined),
     load(source) {
       if (source !== "\0" + id) return;
-      for (const file of readdirSync(folder)) this.addWatchFile(join(folder, file));
+      for (const from of [folder, policyFolder])
+        for (const file of readdirSync(from)) this.addWatchFile(join(from, file));
       return `export default ${JSON.stringify(searchPages())}`;
     },
     configureServer(server) {
