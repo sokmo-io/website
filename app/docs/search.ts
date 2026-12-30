@@ -1,4 +1,4 @@
-/** A guide as the search knows it. The first section has no heading: it is the text above the first one. */
+/** A guide or a legal page as the search knows it. The first section has no heading: it is the text above the first one. */
 export interface SearchPage {
   path: string;
   title: string;
@@ -121,7 +121,7 @@ export function createSearch(pages: SearchPage[]) {
         for (const { letters, weight } of ways) {
           if (startOf(entry.title, letters) >= 0)
             best = Math.max(best, weight * (words(entry.title).includes(letters) ? 12 : 10));
-          else if (startOf(entry.above, letters) >= 0 && !entry.first) best = Math.max(best, weight * 3);
+          else if (startOf(entry.above, letters) >= 0) best = Math.max(best, weight * (entry.first ? 1 : 3));
           if (startOf(text, letters) >= 0) best = Math.max(best, weight * (best ? best + 1 : 4));
         }
         if (!best) return [];

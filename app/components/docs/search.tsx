@@ -9,7 +9,7 @@ import { useCloseOnVisit } from "./dialog";
 type Search = ReturnType<typeof createSearch>;
 let loading: Promise<Search> | undefined;
 
-/** The text of all guides is a file of its own. It loads when somebody is about to search. */
+/** The text of all guides and legal pages is a file of its own. It loads when somebody is about to search. */
 function load() {
   return (loading ??= import("virtual:docs-search").then(
     (module) => createSearch(module.default),
@@ -22,7 +22,7 @@ function load() {
 
 const Open = createContext<(text?: string) => void>(() => {});
 
-/** Opens the search in the text of all guides, with these words in its field. */
+/** Opens the search in the text of all guides and legal pages, with these words in its field. */
 export const useOpenSearch = () => use(Open);
 
 /** A button that looks like a search field and opens the search. */
@@ -33,7 +33,7 @@ export function SearchButton({ className, children }: { className: string; child
     <button
       type="button"
       className={className}
-      aria-label="Search the documentation"
+      aria-label="Search guides and legal pages"
       aria-haspopup="dialog"
       onPointerEnter={warm}
       onFocus={warm}
@@ -51,7 +51,7 @@ export function Shortcut() {
   return <kbd aria-hidden="true">{mac ? "⌘ K" : "Ctrl K"}</kbd>;
 }
 
-const starts = ["empty-server-to-first-site", "install", "connect-server", "first-deploy", "troubleshooting"].map(
+const guides: Start[] = ["empty-server-to-first-site", "install", "connect-server", "first-deploy", "troubleshooting"].map(
   (slug) => pages.find((page) => page.slug === slug)!,
 );
 
@@ -91,7 +91,14 @@ function Row({ hit, query, chosen, id, onPoint }: { hit: Hit; query: string; cho
   );
 }
 
-export function SearchProvider({ children }: { children: ReactNode }) {
+interface Start {
+  path: string;
+  title: string;
+  section: string;
+}
+
+/** `starts` are the pages that stand there before somebody types. */
+export function SearchProvider({ starts = guides, children }: { starts?: Start[]; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -156,7 +163,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       <dialog
         ref={dialog}
         className="docs-search"
-        aria-label="Search the documentation"
+        aria-label="Search guides and legal pages"
         onClick={(event) => {
           const target = event.target as Element;
           if (target === event.currentTarget || target.closest("a")) event.currentTarget.close();
@@ -169,8 +176,8 @@ export function SearchProvider({ children }: { children: ReactNode }) {
               ref={input}
               type="search"
               value={query}
-              placeholder="Search the documentation"
-              aria-label="Search the documentation"
+              placeholder="Search guides and legal pages"
+              aria-label="Search guides and legal pages"
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
@@ -214,7 +221,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                 : failed
                   ? "The search could not load. Check your connection and open it again."
                   : !search
-                    ? "Loading the guides"
+                    ? "Loading the pages"
                     : hits.length
                       ? `${hits.length} ${hits.length === 1 ? "result" : "results"}`
                       : ""}

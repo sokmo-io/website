@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { BottomSheet, openSheet } from "~/components/docs/dialog";
 import { components } from "~/components/docs/mdx";
+import { SearchButton, SearchProvider, Shortcut } from "~/components/docs/search";
 import { TableOfContents, useCurrentHeading } from "~/components/docs/toc";
 import { Header } from "~/components/header";
 import { Icon } from "~/components/icons";
@@ -74,6 +75,8 @@ function Policies({ label }: { label: string }) {
   );
 }
 
+const starts = policies.map(({ path, title }) => ({ path, title, section: "Legal" }));
+
 const parts = { ...components, InShort, Actions };
 
 const day = (date: string, language: string) =>
@@ -86,10 +89,14 @@ export default function Policy() {
   const ms = page === malay;
   const menu = useRef<HTMLDialogElement>(null);
   return (
-    <>
+    <SearchProvider starts={starts}>
       <Header />
       <div className="docs-wide docs-layout paper">
         <aside>
+          <SearchButton className="search-field">
+            <span>Search</span>
+            <Shortcut />
+          </SearchButton>
           <strong>Legal</strong>
           <Policies label="Policies" />
           <button type="button" className="paper-pick" aria-haspopup="dialog" onClick={() => openSheet(menu)}>
@@ -144,6 +151,6 @@ export default function Policy() {
         <Policies label="Policies, compact" />
       </BottomSheet>
       <Footer />
-    </>
+    </SearchProvider>
   );
 }

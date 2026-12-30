@@ -28,6 +28,7 @@ const icons: Record<string, IconName> = {
   Deployments: "branch",
   "Run your app": "panel",
   Access: "lock",
+  Legal: "file",
   Help: "help",
 };
 export const groupIcon = (section: string): IconName => icons[section] ?? "book";
