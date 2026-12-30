@@ -341,6 +341,7 @@ body:has(dialog[open]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   height: var(--bar-height);
 }
 .sheet-close {
@@ -660,14 +661,10 @@ body:has(dialog[open]) {
   .header-gh {
     display: none;
   }
-  .top .wrap > .button {
-    margin-left: auto;
-  }
 }
-
-/* No room beside the logo and "Get started". The menu has the switch too. */
-@media (width < 380px) {
-  .top .wrap > .theme-switch {
+/* The page and the menu have this button too, and two alike on one small screen say nothing more. */
+@media (max-width: 900px) {
+  .top .wrap > .button {
     display: none;
   }
 }
