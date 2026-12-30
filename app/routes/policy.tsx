@@ -89,7 +89,7 @@ export default function Policy() {
   const ms = page === malay;
   const menu = useRef<HTMLDialogElement>(null);
   return (
-    <SearchProvider starts={starts}>
+    <SearchProvider legal={starts}>
       <Header />
       <div className="docs-wide docs-layout paper">
         <aside>

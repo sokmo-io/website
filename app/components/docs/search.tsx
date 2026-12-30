@@ -7,12 +7,15 @@ import { Icon } from "../icons";
 import { useCloseOnVisit } from "./dialog";
 
 type Search = ReturnType<typeof createSearch>;
-let loading: Promise<Search> | undefined;
+let loading: Promise<{ guides: Search; legal: Search }> | undefined;
 
 /** The text of all guides and legal pages is a file of its own. It loads when somebody is about to search. */
 function load() {
   return (loading ??= import("virtual:docs-search").then(
-    (module) => createSearch(module.default),
+    ({ default: all }) => ({
+      guides: createSearch(all.filter((page) => page.section !== "Legal")),
+      legal: createSearch(all.filter((page) => page.section === "Legal")),
+    }),
     (error) => {
       loading = undefined;
       throw error;
@@ -20,20 +23,24 @@ function load() {
   ));
 }
 
-const Open = createContext<(text?: string) => void>(() => {});
+interface Place {
+  open: (text?: string) => void;
+  label: string;
+}
+const Here = createContext<Place>({ open: () => {}, label: "" });
 
-/** Opens the search in the text of all guides and legal pages, with these words in its field. */
-export const useOpenSearch = () => use(Open);
+/** Opens the search, with these words in its field. */
+export const useOpenSearch = () => use(Here).open;
 
 /** A button that looks like a search field and opens the search. */
 export function SearchButton({ className, children }: { className: string; children: ReactNode }) {
-  const open = use(Open);
+  const { open, label } = use(Here);
   const warm = () => void load().catch(() => {});
   return (
     <button
       type="button"
       className={className}
-      aria-label="Search guides and legal pages"
+      aria-label={label}
       aria-haspopup="dialog"
       onPointerEnter={warm}
       onFocus={warm}
@@ -97,8 +104,10 @@ interface Start {
   section: string;
 }
 
-/** `starts` are the pages that stand there before somebody types. */
-export function SearchProvider({ starts = guides, children }: { starts?: Start[]; children: ReactNode }) {
+/** The guides and the legal pages have a search of their own. With `legal`, those pages stand there before somebody types. */
+export function SearchProvider({ legal, children }: { legal?: Start[]; children: ReactNode }) {
+  const starts = legal ?? guides;
+  const label = legal ? "Search the legal pages" : "Search the documentation";
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -117,7 +126,7 @@ export function SearchProvider({ starts = guides, children }: { starts?: Start[]
     }
     setFailed(false);
     load().then(
-      (ready) => setSearch(() => ready),
+      (ready) => setSearch(() => (legal ? ready.legal : ready.guides)),
       () => setFailed(true),
     );
     dialog.current!.showModal();
@@ -158,12 +167,12 @@ export function SearchProvider({ starts = guides, children }: { starts?: Start[]
   }
 
   return (
-    <Open value={open}>
+    <Here value={{ open, label }}>
       {children}
       <dialog
         ref={dialog}
         className="docs-search"
-        aria-label="Search guides and legal pages"
+        aria-label={label}
         onClick={(event) => {
           const target = event.target as Element;
           if (target === event.currentTarget || target.closest("a")) event.currentTarget.close();
@@ -176,8 +185,8 @@ export function SearchProvider({ starts = guides, children }: { starts?: Start[]
               ref={input}
               type="search"
               value={query}
-              placeholder="Search guides and legal pages"
-              aria-label="Search guides and legal pages"
+              placeholder={label}
+              aria-label={label}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
@@ -264,6 +273,6 @@ export function SearchProvider({ starts = guides, children }: { starts?: Start[]
           </p>
         </div>
       </dialog>
-    </Open>
+    </Here>
   );
 }
