@@ -136,7 +136,6 @@ function MenuGroups({ current }: { current: string }) {
     [
       "Resources",
       [
-        ["/get-started", "Get started"],
         ["/docs", "Documentation"],
         [roadmap, "Roadmap"],
         ["/changelog", "Changelog"],
