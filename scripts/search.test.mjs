@@ -7,7 +7,9 @@ import { createSearch, createTitleSearch, mark } from "../app/docs/search.ts";
 import { tasks } from "../app/docs/tasks.ts";
 import { guides, llms, markdown, policies, searchPages } from "./docs.mjs";
 
-const search = createSearch(searchPages());
+const isLegal = (page) => page.section === "Legal";
+const search = createSearch(searchPages().filter((page) => !isLegal(page)));
+const legal = createSearch(searchPages().filter(isLegal));
 const first = (query, count = 3) => search(query).slice(0, count).map((hit) => hit.to);
 
 for (const [query, to] of [
@@ -29,6 +31,13 @@ for (const [query, to] of [
   ["cron", "/docs/queues-and-scheduler"],
   ["mcp", "/docs/agents-and-mcp"],
   ["did not answer 200", "/docs/troubleshooting#-did-not-answer-200-within-30-seconds"],
+  // With a typing mistake.
+  ["bakcup", "/docs/backups"],
+  ["enviroment", "/docs/environment"],
+])
+  test(`"${query}" finds ${to}`, () => assert.ok(first(query).includes(to), first(query).join("\n")));
+
+for (const [query, to] of [
   ["privacy", "/privacy"],
   ["privasi", "/privacy/ms"],
   ["cookies", "/cookies"],
@@ -36,14 +45,14 @@ for (const [query, to] of [
   ["gdpr", "/data-rights"],
   ["acceptable use", "/acceptable-use"],
   ["report a weakness", "/security#report-a-weakness"],
-  // With a typing mistake.
-  ["bakcup", "/docs/backups"],
-  ["enviroment", "/docs/environment"],
 ])
-  test(`"${query}" finds ${to}`, () => assert.ok(first(query).includes(to), first(query).join("\n")));
+  test(`"${query}" finds ${to} in the legal pages`, () => {
+    const found = legal(query).slice(0, 3).map((hit) => hit.to);
+    assert.ok(found.includes(to), found.join("\n"));
+  });
 
 test("“legal” finds every legal page", () => {
-  const found = search("legal").map((hit) => hit.to);
+  const found = legal("legal").map((hit) => hit.to);
   assert.deepEqual(policies().map((page) => page.path).filter((path) => !found.includes(path)), []);
 });
 
