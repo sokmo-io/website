@@ -43,6 +43,8 @@ Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 
 After each deploy, Sokmo opens `/up` on your domain. The page must return HTTP 200 without a sign-in or a redirect. You can choose another path when you create the site.
 
+Laravel 10 and older have no `/up`, so Sokmo opens your first page, `/`. If that page needs a sign-in, make a small page that doesn’t and choose its path.
+
 ## Connect GitHub
 
 An owner or admin does this once for each team.
@@ -106,7 +108,7 @@ If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If t
 | Option | What you can set |
 | --- | --- |
 | Port | Rust and Go only. 1024 to 65535, one site per port. Leave it empty for the next free port from 8001. |
-| Health path | A page that returns HTTP 200. The default is `/up`. |
+| Health path | A page that returns HTTP 200. The default is `/up`, or `/` for Laravel 10 and older. |
 | Aliases | Up to 20 other domains. |
 | Redirect | Sends the `www` address to your domain, or the other way round. |
 | Queue workers | 1 to 8. The default is 1. |
