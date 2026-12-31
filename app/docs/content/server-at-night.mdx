@@ -136,6 +136,31 @@ You get one message for the server and all its sites. It means that Sokmo can’
 
 After a restart, the web server, the database and your sites start by themselves.
 
+### The server refuses Sokmo’s key
+
+Sokmo opens your server with a key, like a door. The server keeps a list of the keys that may come in. When Sokmo’s key is no longer on the list, the server is on and your sites can go on, but Sokmo cannot deploy or change anything there.
+
+This happens when somebody deleted the file with the key, or when you put back an old snapshot.
+
+You see it on the page of the server: **It refuses Sokmo’s SSH key.** To repair it, you must be an owner or admin of the team.
+
+1. In Sokmo, open the server and its **Access** tab. Under **Put Sokmo’s key back**, choose **Copy command**.
+2. On the website of your provider, open the console of this server and log in as `root`. A console is a terminal in your browser. It works without SSH, and your own SSH may not work now either.
+3. Paste the command and press Enter. It ends with **Done**.
+4. Wait up to 5 minutes. Sokmo connects by itself, and the message goes away.
+
+The command holds only the public half of the key, which is not a secret. You can run it twice.
+
+**It says `Stopped`?** Then it changed nothing, and the sentence says why:
+
+| It says | What to do |
+| --- | --- |
+| `Run this command as root.` | Log in as `root`, or as a user who may use `sudo` |
+| There is no user `sokmo`, no agent or no folder here | Look at the name and the address: is this the right server? If it is, more than the key is gone. A newer snapshot can bring it back |
+| `Another key is in …` | Another Sokmo may manage this server. Find out which one before you change the file |
+
+**You have no password for `root`?** Many providers can set a new one on the page of the server.
+
 ## The database stopped
 
 A site can be up while its database is not, because `/up` often needs no data. All other pages then fail.
