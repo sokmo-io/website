@@ -116,6 +116,8 @@ Only owners and admins can restore. This works for PostgreSQL.
 4. If you deployed after the backup, deploy again so that newer migrations run.
 5. Look at the site. If something is wrong, choose **Go back to the old data**. If all is well, choose **Remove the old one**. After that you can’t go back.
 
+If the server does not answer, **Restore** says so first. It then offers **By hand** and **Create a new site**.
+
 After a switch:
 
 - The site no longer sees data it saved after the backup. That data is in the old database until you remove it.
@@ -125,17 +127,101 @@ The server needs free disk space for the second copy. The backup must come from 
 
 ## Restore by hand
 
-Use this for MySQL and MariaDB, on another server, or when the panel is gone. You need the backup, your key file, [age](https://age-encryption.org) and the same database program in the same version or newer. Open the backup in the panel and choose **By hand** to see the commands with the right names. For PostgreSQL:
+Use this when a server is lost, for MySQL and MariaDB, on another computer, or when the panel is gone. You need:
+
+- the backup and your backup key, `sokmo-backup-key.txt`
+- the app key of the site, `shop.example.com-app-key.txt`
+- the same database program in the same version or newer
+- [age](https://age-encryption.org), a small program that opens the backup
+
+Open the backup in the panel and choose **By hand** to see the commands with the right names.
+
+### PostgreSQL
+
+Is the old server lost? Create a new site on another server. Before its first deploy, open its **Environment** and save `APP_KEY` with the value from the file of the old site. Without that key, nobody can read encrypted data, such as two-factor secrets. The [steps for the app key](https://github.com/sokmo-io/sokmo/blob/main/docs/backups.md#give-the-app-its-key) say more.
+
+`shop` stands for the database of the site. The **Database** tab of the site shows the name. Write yours in place of `shop` in every command.
+
+1. Put the backup and the backup key in the folder `/root` of the server with the database. Sign in there as `root` and install age:
+
+```shell
+apt install age
+```
+
+2. Open the backup with your key:
 
 ```shell
 age --decrypt -i sokmo-backup-key.txt \
     -o restore.dump shop.example.com-20261222-020000.dump.age
-createdb -T template0 shop_restored &&
-    pg_restore --no-owner --no-privileges --exit-on-error \
-        -d shop_restored restore.dump
 ```
 
-For MySQL. For MariaDB, write `mariadb` in place of `mysql`:
+3. Make a new database beside the one of the site, and restore into it. If the name is taken, the command stops and changes nothing. Run it as one command:
+
+```shell
+sudo -u postgres createdb -T template0 -E UTF8 -O shop shop_restored &&
+    sudo -u postgres pg_restore --role=shop --no-owner --no-privileges --exit-on-error \
+    -d shop_restored < restore.dump && echo RESTORED
+```
+
+Go on only if the last line is `RESTORED`. If `pg_restore` failed, [delete the unfinished copy](https://github.com/sokmo-io/sokmo/blob/main/docs/backups.md#delete-the-unfinished-copy) and start this step again.
+
+4. Look at what came back. You see your tables, and the owner of each is `shop`:
+
+```shell
+sudo -u postgres psql -P pager=off -d shop_restored -c '\dt+'
+```
+
+5. Give the app the restored database. This closes the app’s connections, calls the old database `shop_before`, calls the restored one `shop` and lets the app in again:
+
+```shell
+sudo -u postgres psql -X -c 'ALTER ROLE "shop" NOLOGIN' \
+    -c "SELECT count(pg_terminate_backend(pid, 5000)) AS closed FROM pg_stat_activity WHERE datname IN ('shop', 'shop_restored')" \
+    -c 'SET LOCAL lock_timeout = 10000; ALTER DATABASE "shop" RENAME TO "shop_before"; ALTER DATABASE "shop_restored" RENAME TO "shop"; REVOKE ALL ON DATABASE "shop" FROM PUBLIC' \
+    -c 'ALTER ROLE "shop" LOGIN'
+```
+
+If a line begins with `ERROR`, no name has changed. If it says that `shop_before` already exists, stop: that database may belong to another site. `sudo -u postgres psql -X -c '\l'` shows the owner of each.
+
+If the command stops halfway, this lets the app in again:
+
+```shell
+sudo -u postgres psql -X -c 'ALTER ROLE "shop" LOGIN'
+```
+
+6. Deploy the site, so that newer migrations run. Then sign in and look at your newest records.
+
+If something is wrong, this brings the old database back. Nothing is deleted. If you deployed in between, deploy again afterwards:
+
+```shell
+sudo -u postgres psql -X -c 'ALTER ROLE "shop" NOLOGIN' \
+    -c "SELECT count(pg_terminate_backend(pid, 5000)) AS closed FROM pg_stat_activity WHERE datname IN ('shop', 'shop_before')" \
+    -c 'SET LOCAL lock_timeout = 10000; ALTER DATABASE "shop" RENAME TO "shop_restored"; ALTER DATABASE "shop_before" RENAME TO "shop"' \
+    -c 'ALTER ROLE "shop" LOGIN'
+```
+
+7. If all is well, delete `restore.dump` and the key file from the server. The dump is not encrypted. The next command deletes the old database for good. Run it only if step 5 showed no `ERROR` and the owner of `shop_before` is `shop`. Do it before you ever delete the site:
+
+```shell
+sudo -u postgres dropdb shop_before
+```
+
+If step 3 says `permission denied to create extension`, [add the extension first](https://github.com/sokmo-io/sokmo/blob/main/docs/backups.md#an-extension-that-only-a-superuser-may-add).
+
+**On another computer,** to look at the data without a site, install age with `brew install age` on a Mac or `apt install age` on Ubuntu:
+
+```shell
+age --decrypt -i sokmo-backup-key.txt \
+    -o restore.dump shop.example.com-20261222-020000.dump.age
+createdb -T template0 -E UTF8 shop_restored &&
+    pg_restore --no-owner --no-privileges --exit-on-error \
+    -d shop_restored restore.dump && echo RESTORED
+```
+
+Don’t use these commands for a site of Sokmo: its app could not read the tables.
+
+### MySQL and MariaDB
+
+For MySQL. For MariaDB, write `mariadb` in place of `mysql`. Install age with `apt install age` first:
 
 ```shell
 age --decrypt -i sokmo-backup-key.txt \
