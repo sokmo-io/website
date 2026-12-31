@@ -1,5 +1,30 @@
 [
   {
+    "id": "panel-0-2-0-rc-15",
+    "date": "2027-01-01",
+    "part": "Panel",
+    "version": "0.2.0-rc.15",
+    "title": "Your own panel in Docker",
+    "changes": [
+      [
+        "New",
+        "One Docker command starts an empty panel of your own, without example data. It keeps its data and connects to your servers.",
+        851
+      ],
+      [
+        "New",
+        "Two commands copy the data of that panel and put it back.",
+        851
+      ],
+      [
+        "New",
+        "When the PostgreSQL database of a site is gone, Sokmo restores the backup into a new one. This needs the next version of the server agent.",
+        1302
+      ]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/v0.2.0-rc.15"
+  },
+  {
     "id": "panel-0-2-0-rc-14",
     "date": "2026-12-31",
     "part": "Panel",

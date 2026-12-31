@@ -1,0 +1,86 @@
+---
+title: Your own panel in Docker
+description: Start an empty panel with one command, connect your servers, and make copies of it.
+section: Getting started
+order: 1.45
+---
+
+This is a real, empty panel without example data. Only want to look around? [Open the demo](/docs/try-sokmo).
+
+**Docker or the installer?** Docker is good for trying Sokmo with your own servers. For a panel that works day and night, use [the installer on a small server](/docs/empty-server-to-first-site). There the panel updates itself with one button and backs itself up. In Docker you do both by hand.
+
+Your sites never run in this container. They run on the servers that you connect.
+
+## Start the panel
+
+With [Docker](https://docs.docker.com/get-started/get-docker/) running, run this in a terminal:
+
+```shell
+docker run -d --name sokmo --restart unless-stopped -p 127.0.0.1:8000:8000 -v sokmo-data:/data ghcr.io/sokmo-io/sokmo:next
+```
+
+Then read what it says:
+
+```shell
+docker logs -f sokmo
+```
+
+Wait for **Sokmo is ready**. Open the link in that line and create your account. <kbd>Ctrl</kbd> + <kbd>C</kbd> ends the reading, and the panel goes on.
+
+<Callout>
+
+Everything is in `sokmo-data`: your account, and the key that opens the saved secrets. Do not delete it.
+
+</Callout>
+
+## Connect a server
+
+A server that you add calls your panel back, so the panel needs an address with `https://`. Use a domain or a tunnel that leads to `127.0.0.1:8000` on this computer.
+
+Then start the container again with that address. Your data stays:
+
+```shell
+docker rm -f sokmo
+docker run -d --name sokmo --restart unless-stopped -p 127.0.0.1:8000:8000 -v sokmo-data:/data -e APP_URL=https://panel.example.com ghcr.io/sokmo-io/sokmo:next
+```
+
+Replace `panel.example.com` with your own. Now open **Servers → Add server**.
+
+## Make a copy
+
+```shell
+docker stop sokmo
+docker run --rm -v sokmo-data:/data -v "$PWD:/copy" ghcr.io/sokmo-io/sokmo:next copy
+docker start sokmo
+```
+
+You get one file in the folder where you are. Whoever has it can open your servers, so keep it as you keep a password.
+
+To put it back, use a new name for the data. Replace the name of the file with yours:
+
+```shell
+docker run --rm -v sokmo-data-2:/data -v "$PWD:/copy" ghcr.io/sokmo-io/sokmo:next restore sokmo-2027-01-31-120000-3fa9c1.tar.gz
+```
+
+Then remove the old container and start the panel with `-v sokmo-data-2:/data`.
+
+## Update
+
+Make a copy first. Then get the new version:
+
+```shell
+docker pull ghcr.io/sokmo-io/sokmo:next
+```
+
+Remove the container and start it again with the same command as before.
+
+## Remove it
+
+```shell
+docker rm -f sokmo
+docker volume rm sokmo-data
+```
+
+The second command deletes your account and the keys of your servers for good. The servers and their sites go on running.
+
+More, such as a proxy in another container, is in [the documentation of the image](https://github.com/sokmo-io/sokmo/blob/main/docs/docker.md).
