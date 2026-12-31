@@ -1,5 +1,65 @@
 [
   {
+    "id": "panel-0-2-0-rc-14",
+    "date": "2026-12-31",
+    "part": "Panel",
+    "version": "0.2.0-rc.14",
+    "title": "Try Sokmo on your own computer",
+    "changes": [
+      [
+        "New",
+        "One Docker command opens Sokmo with example servers and sites. Nothing you press reaches a server.",
+        851
+      ],
+      [
+        "New",
+        "A server that was removed from Sokmo can be connected again.",
+        1298
+      ],
+      [
+        "New",
+        "When Sokmo's key is missing on a server, its page shows the command that puts it back.",
+        1301
+      ],
+      [
+        "Better",
+        "A server that does not answer says why, and you can check it again at once.",
+        1303
+      ],
+      [
+        "Better",
+        "When a deploy fails because the disk is full, the page says so.",
+        1306
+      ],
+      [
+        "Better",
+        "After a switch to a restored database, the reminder to deploy stays until you did.",
+        1305
+      ],
+      [
+        "Better",
+        "PostgreSQL backups come with the complete steps to restore them by hand.",
+        1300
+      ],
+      [
+        "Better",
+        "The recovery file names the settings that a new panel needs.",
+        1304
+      ],
+      [
+        "Fixed",
+        "Values with special characters in Environment reach the app as you typed them.",
+        1260
+      ],
+      [
+        "Fixed",
+        "After going back to an older panel, pages keep working with what the newer one saved.",
+        1280
+      ]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/v0.2.0-rc.14"
+  },
+  {
     "id": "agent-0-21-0",
     "date": "2026-12-30",
     "part": "Agent",
