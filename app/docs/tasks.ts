@@ -9,6 +9,7 @@ export const tasks: { title: string; icon: IconName; links: [to: string, task: s
       ["/docs/is-sokmo-right", "See if my app fits", "What works today, what is coming and what is not planned."],
       ["/docs/introduction", "Learn how it works", "What a panel, a server, a site and a release are."],
       ["/docs/try-sokmo", "Look around first", "One command, with example servers and sites."],
+      ["/docs/panel-in-docker", "Your own panel in Docker", "An empty panel for your own servers."],
       ["/docs/run-locally", "Run it from source", "To change Sokmo itself."],
       ["/docs/security", "Know what Sokmo may do", "Its rights on your servers, and what stays your job."],
     ],
