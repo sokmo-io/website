@@ -48,6 +48,10 @@ sudo fail2ban-client set sshd unbanip 203.0.113.10
 
 Servers never block the address that the panel had during their setup. If your panel has more than one address, or one that changes, [set them yourself](/docs/install#set-the-panels-public-address) before you connect servers.
 
+### It refuses Sokmo’s SSH key
+
+The server is on, but Sokmo’s key is no longer in its list. The **Access** tab of the server has a command that puts it back. [Follow the steps](/docs/server-at-night#the-server-refuses-sokmos-key).
+
 ### Setup stopped before changing SSH passwords
 
 Sokmo found no key of yours on root, so it stopped before it could lock you out. Add your key as shown in [Confirm you can log in](/docs/connect-server#confirm-you-can-log-in), then retry.
