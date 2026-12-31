@@ -1,0 +1,56 @@
+---
+title: Try Sokmo on your computer
+description: One command opens the panel with example servers and sites. You rent nothing and cannot break anything.
+section: Getting started
+order: 1.4
+---
+
+Look at every page of Sokmo before you rent a server. The servers, sites, deploys and backups in it are examples.
+
+## Before you start
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) on a Mac, a Linux computer or Windows. It runs a program with everything that belongs to it in one box, called a container, apart from the rest of your computer.
+
+## Open the demo
+
+Start Docker. Then run this in a terminal:
+
+```shell
+docker run --rm -p 127.0.0.1:8000:8000 -e SOKMO_DEMO=true ghcr.io/sokmo-io/sokmo:next
+```
+
+The first time, Docker downloads Sokmo. When the terminal says **Sokmo is ready**, open [localhost:8000](http://localhost:8000). You need no account.
+
+<Screenshot
+  name="demo"
+  alt="The Overview of the demo. A line at the top says that this is a demo and that the servers and sites are examples."
+  size={[2732, 1800]}
+  phone={[780, 1688]}
+/>
+
+<Callout>
+
+When something else uses port 8000, give Sokmo another one: replace `127.0.0.1:8000:8000` with `127.0.0.1:8080:8000`, add `-e APP_URL=http://localhost:8080`, and open that address.
+
+</Callout>
+
+## What to look at
+
+- **Sites → shop → Deployments** shows a deploy that failed its check and was taken back by itself.
+- **Sites → shop → Backups** shows two weeks of backups and when Sokmo tested one by restoring it.
+- **Servers → sg-prod-1 → Security** shows the 14 things that Sokmo checks on a server.
+- **Servers → sg-prod-1 → Logs** shows a log while it is written.
+
+You can press every button. What would change something is off, and Sokmo says so.
+
+## Close the demo
+
+Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal. The container and its data are gone. To also take the download away:
+
+```shell
+docker rmi ghcr.io/sokmo-io/sokmo:next
+```
+
+## Use it for real
+
+The demo reaches no server. For your own apps, Sokmo runs on a small server of its own: see [From an empty server to your first site](/docs/empty-server-to-first-site).

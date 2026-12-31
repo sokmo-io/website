@@ -43,9 +43,9 @@ export default function GetStarted() {
           <article>
             <OwnComputer />
             <h2>Look around</h2>
-            <p>Try the panel with demo data. You rent nothing.</p>
-            <Link className="text-link" to="/docs/run-locally">
-              Run Sokmo locally <Icon name="arrow" size={16} />
+            <p>One command opens the panel with example data. You rent nothing.</p>
+            <Link className="text-link" to="/docs/try-sokmo">
+              Try Sokmo on your computer <Icon name="arrow" size={16} />
             </Link>
           </article>
           <article>
