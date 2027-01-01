@@ -113,7 +113,7 @@ function Sheet({ label, children }: { label: string; children: ReactNode }) {
                 <Github /> GitHub
               </a>
               <p className="sheet-status">
-                <span aria-hidden="true" /> v0.2 in development
+                <span aria-hidden="true" /> In development
               </p>
             </div>
           </div>

@@ -33,7 +33,7 @@ export default function GetStarted() {
             <Icon name="info" />
             <p>
               Sokmo is in development and isn’t ready for production. No release of the panel is out
-              yet, so today you run it from source. From v0.2 on, step 2 is one line on a server:{" "}
+              yet, so today you run it from source. From the first public release on, step 2 is one line on a server:{" "}
               <Link to="/docs/install">see what the installer does</Link>.
             </p>
           </aside>
@@ -110,7 +110,7 @@ export default function GetStarted() {
                 <p>
                   <strong>For real servers, start with the address.</strong> They have to reach the panel, so
                   set <code>APP_URL</code> to a public <code>https://</code> address. A computer at home
-                  usually has none. From v0.2 on, the installer sets it up on your first server.
+                  usually has none. From the first public release on, the installer sets it up on your first server.
                 </p>
               </aside>
               <RunPanel components={{ pre: Code }} />

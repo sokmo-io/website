@@ -295,7 +295,7 @@ const names: [name: string, ok: boolean, text: ReactNode][] = [
 const sentence =
   "Sokmo is an open-source, self-hosted server panel that deploys Laravel apps from GitHub to your own Ubuntu servers and monitors both.";
 const paragraph =
-  "Sokmo is an open-source, self-hosted server panel for Laravel apps in PHP, Rust and Go. It sets up your Ubuntu servers over SSH, deploys releases from GitHub and checks the health of each one. If a check fails, it goes back to the last good release. It also monitors your sites and servers. Sokmo has the MIT licence and is still in development: the first public release, v0.2, is not out yet.";
+  "Sokmo is an open-source, self-hosted server panel for Laravel apps in PHP, Rust and Go. It sets up your Ubuntu servers over SSH, deploys releases from GitHub and checks the health of each one. If a check fails, it goes back to the last good release. It also monitors your sites and servers. Sokmo has the MIT licence and is still in development: the first public release, 1.0, is not out yet.";
 
 function Words({ title, text, last, copy }: { title: string; text: string; last: Last; copy: Copier }) {
   const done = last.text === text;
