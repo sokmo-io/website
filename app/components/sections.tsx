@@ -8,7 +8,7 @@ export function Announcement() {
     <a className="announce" href={roadmap}>
       <span className="announce-dot" aria-hidden="true" />
       <span>
-        <strong>Sokmo v0.2</strong> is in development.<span className="announce-more"> It will be the first public release.</span>
+        <strong>Sokmo</strong> is in development.<span className="announce-more"> The first public release will be 1.0.</span>
       </span>
       <span className="announce-link">
         <span>
@@ -327,11 +327,11 @@ export function Guards() {
 const faqs = [
   [
     "Is Sokmo ready for production?",
-    "Not yet. Sokmo is in active development, and v0.2 will be the first public release. Every change runs through automatic tests, and we try Sokmo on real Ubuntu servers at DigitalOcean.",
+    "Not yet. Sokmo is in active development, and 1.0 will be the first public release. Nobody outside the project has reviewed its security yet. Every change runs through automatic tests, and we try Sokmo on real Ubuntu servers at DigitalOcean.",
   ],
   [
     "Which apps can I deploy?",
-    "Laravel PHP, with PHP 8.3 to 8.6, Laravel for Rust and Laravel for Go. Other web apps are planned after v0.2.",
+    "Laravel PHP, with PHP 8.3 to 8.6, Laravel for Rust and Laravel for Go. Other web apps are planned.",
   ],
   [
     "Which servers can I use?",
@@ -480,7 +480,7 @@ export function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Sokmo. MIT licence.</span>
           <span className="status">
-            <span aria-hidden="true" /> v0.2 in development
+            <span aria-hidden="true" /> In development
           </span>
         </div>
       </div>
