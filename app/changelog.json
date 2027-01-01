@@ -1,5 +1,22 @@
 [
   {
+    "id": "panel-0-2-0-rc-16",
+    "date": "2027-01-02",
+    "part": "Panel",
+    "version": "0.2.0-rc.16",
+    "title": "The panel and your sites on one server",
+    "text": "One server is enough to start. Another one can come later.",
+    "changes": [
+      ["New", "Press On this server, and Sokmo prepares the server of the panel for your sites. No second server and no command. It needs 2 GB of memory for now.", 493],
+      ["New", "With one server, Sokmo opens your sites after you sign in, and the server is one press away.", 493],
+      ["New", "Get new recovery codes without a new authenticator app.", 1346],
+      ["New", "Sokmo tells you before a certificate ends, when it did not renew by itself.", 1338],
+      ["Better", "DNS records have a copy button for each part, and the page says what to enter when your provider adds the domain.", 1336],
+      ["Fixed", "After an update goes back, pages with something that only the newer version knows still open.", 1280]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/v0.2.0-rc.16"
+  },
+  {
     "id": "agent-0-23-0",
     "date": "2027-01-01",
     "part": "Agent",
