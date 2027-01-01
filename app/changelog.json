@@ -1,5 +1,19 @@
 [
   {
+    "id": "agent-0-23-0",
+    "date": "2027-01-01",
+    "part": "Agent",
+    "version": "0.23.0",
+    "title": "Ready for one server",
+    "text": "This prepares for the panel and your sites on the same server. Other servers work as before. Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      ["Better", "The sites leave 256 MiB of memory for the panel.", 493],
+      ["Better", "The agent no longer restarts PostgreSQL by itself there, so the panel stays online.", 493],
+      ["Better", "It leaves your own ways to sign in to that server as they are.", 493]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.23.0"
+  },
+  {
     "id": "agent-0-22-0",
     "date": "2027-01-01",
     "part": "Agent",
