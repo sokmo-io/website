@@ -1,5 +1,46 @@
 [
   {
+    "id": "agent-0-22-0",
+    "date": "2027-01-01",
+    "part": "Agent",
+    "version": "0.22.0",
+    "title": "Restores without the old database, and busy sites left alone",
+    "text": "Servers that Sokmo manages install it by themselves within a day.",
+    "changes": [
+      [
+        "Better",
+        "A PostgreSQL backup can be restored also when somebody deleted the live database.",
+        1302
+      ],
+      [
+        "Better",
+        "A busy PHP site finishes its long requests before it takes new settings.",
+        1244
+      ],
+      [
+        "Better",
+        "Changing or removing a site no longer holds up other sites while a worker finishes its job.",
+        685
+      ],
+      [
+        "Fixed",
+        "When the disk fills up while the files of a site change, the old files come back whole.",
+        643
+      ],
+      [
+        "Fixed",
+        "A restore that was cut off while its database program does not answer no longer stops other work on the server.",
+        582
+      ],
+      [
+        "Fixed",
+        "A package that was cut off while it was unpacked no longer stops later installations.",
+        895
+      ]
+    ],
+    "link": "https://github.com/sokmo-io/sokmo/releases/tag/agent-v0.22.0"
+  },
+  {
     "id": "panel-0-2-0-rc-15",
     "date": "2027-01-01",
     "part": "Panel",
