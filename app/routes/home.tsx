@@ -1,19 +1,20 @@
-import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { desktopSize, Hero, phoneSize, screenshotSet } from "~/components/hero";
+import { Features } from "~/components/features";
 import { Push } from "~/components/push";
 import { Transcript } from "~/components/examples";
-import { Announcement, CtaBand, Faq, Features, Footer, Guards, Platforms, Steps } from "~/components/sections";
+import { Announcement, CtaBand, Faq, Footer, Guards, Platforms, Steps } from "~/components/sections";
+import { Lead, SectionTitle, Split } from "~/components/section";
+import { TextLink } from "~/components/text-link";
 import { organization, pageMeta, repo, site } from "~/seo";
-import "./home.css";
 
 // Start the hero screenshot download with the HTML instead of after the CSS.
 export function links() {
   const sets = [
-    ["phone", "dark", "(max-width: 700px) and (prefers-color-scheme: dark)", phoneSize],
-    ["phone", "light", "(max-width: 700px) and (prefers-color-scheme: light)", phoneSize],
-    ["desktop", "dark", "(min-width: 701px) and (prefers-color-scheme: dark)", desktopSize],
-    ["desktop", "light", "(min-width: 701px) and (prefers-color-scheme: light)", desktopSize],
+    ["phone", "dark", "(max-width: 767px) and (prefers-color-scheme: dark)", phoneSize],
+    ["phone", "light", "(max-width: 767px) and (prefers-color-scheme: light)", phoneSize],
+    ["desktop", "dark", "(min-width: 768px) and (prefers-color-scheme: dark)", desktopSize],
+    ["desktop", "light", "(min-width: 768px) and (prefers-color-scheme: light)", desktopSize],
   ] as const;
   return sets.map(([device, theme, media, sizes]) => ({
     rel: "preload",
@@ -47,7 +48,8 @@ export function meta() {
             "@type": "SoftwareApplication",
             name: "Sokmo",
             url: site + "/",
-            description: "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back a broken one and connects to coding agents over MCP.",
+            description:
+              "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back a broken one and connects to coding agents over MCP.",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Ubuntu 24.04, Ubuntu 26.04",
             license: "https://opensource.org/license/mit",
@@ -62,59 +64,69 @@ export function meta() {
   );
 }
 
+const heading =
+  "text-[clamp(30px,8vw,38px)] leading-[1.1] font-[620] tracking-[-0.04em] text-balance md:text-[clamp(32px,3.2vw,46px)]";
+
 export default function Home() {
   return (
     <>
       <Announcement />
       <Header />
-      <main id="main" className="home">
+      <main id="main">
         <Hero />
         <Platforms />
         <Steps />
         <Push />
         <Features />
-        <section id="agents" className="wrap split reverse">
-          <div>
-            <h2>Deploy with a coding agent</h2>
-            <p>
-              Connect Claude Code or Codex to Sokmo over MCP with a browser sign-in. Choose Read, Deploy
-              or Admin access. The Diary records every call.
-            </p>
-            <Link className="text-link" to="/docs/agents-and-mcp">
-              Read the MCP guide
-            </Link>
-          </div>
-          <Transcript />
-        </section>
-        <section id="security" className="wrap split">
-          <div>
-            <h2 className="duo">
-              Secure by default. <span>Your servers stay yours.</span>
+        <Split
+          id="agents"
+          flip
+          text={
+            <>
+              <h2 className={heading}>Deploy with a coding agent</h2>
+              <Lead className="my-5.5">
+                Connect Claude Code or Codex to Sokmo over MCP with a browser sign-in. Choose Read, Deploy or
+                Admin access. The Diary records every call.
+              </Lead>
+              <TextLink to="/docs/agents-and-mcp">Read the MCP guide</TextLink>
+            </>
+          }
+          picture={<Transcript />}
+        />
+        <Split
+          id="security"
+          text={
+            <>
+              <SectionTitle then="Your servers stay yours.">Secure by default.</SectionTitle>
+              <Lead className="my-5.5">
+                Setup locks each server down before your first deploy, and the panel only acts through a
+                small, signed agent.
+              </Lead>
+              <div className="flex flex-wrap gap-x-6">
+                <TextLink to="/docs/security">Security model</TextLink>
+                <TextLink to={repo + "/tree/main/crates/sokmo-agent"}>Inspect agent code</TextLink>
+              </div>
+            </>
+          }
+          picture={<Guards />}
+        />
+        <section
+          id="cloud"
+          className="wrap grid items-center gap-x-12 gap-y-4 border-y border-line py-10 lg:grid-cols-[auto_minmax(0,60ch)] lg:justify-between"
+          aria-labelledby="cloud-title"
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <h2 id="cloud-title" className="text-[24px] leading-[1.1] font-[620] tracking-[-0.04em]">
+              Sokmo Cloud
             </h2>
-            <p>
-              Setup locks each server down before your first deploy, and the panel only acts through a
-              small, signed agent.
-            </p>
-            <div className="flex gap-6 flex-wrap">
-              <Link className="text-link" to="/docs/security">
-                Security model
-              </Link>
-              <a className="text-link" href={repo + "/tree/main/crates/sokmo-agent"}>
-                Inspect agent code
-              </a>
-            </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-3 py-1 text-[13px] font-[560] text-accent before:size-1.5 before:rounded-full before:bg-current">
+              Coming soon
+            </span>
           </div>
-          <Guards />
-        </section>
-        <section id="cloud" className="wrap cloud" aria-labelledby="cloud-title">
-          <div>
-            <h2 id="cloud-title">Sokmo Cloud</h2>
-            <span className="soon">Coming soon</span>
-          </div>
-          <p>
-            The same open-source panel, run for you. Your apps stay on servers you own, and you can move
-            to self-hosting at any time.
-          </p>
+          <Lead quiet>
+            The same open-source panel, run for you. Your apps stay on servers you own, and you can move to
+            self-hosting at any time.
+          </Lead>
         </section>
         <Faq />
         <CtaBand />

@@ -72,7 +72,7 @@ function CopyValue({ value, copy, last }: CopyState & { value: string }) {
     <button
       type="button"
       className={`${touchHeight} ${copyFeedback} -mx-2.25 flex min-h-8.5 items-center justify-between gap-2.5
-        rounded-lg px-2.25 text-left font-(family-name:--mono) text-[13.5px] tracking-normal pointer-fine:hover:bg-fg/7`}
+        rounded-lg px-2.25 text-left font-mono text-[13.5px] tracking-normal pointer-fine:hover:bg-fg/7`}
       data-done={done || undefined}
       onClick={() => copy(value)}
     >
