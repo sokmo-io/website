@@ -622,16 +622,12 @@ html:not([data-entered]) .hero {
   vertical-align: 2px;
 }
 
-/* The two servers: beside each other, or below each other when there is no room. */
+/* One machine and what runs on it. */
 .pair-room {
   container-type: inline-size;
 }
 .pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(130px, 0.7fr) minmax(0, 1.55fr);
-  align-items: center;
-}
-.pair.own {
   grid-template-columns: minmax(0, 1fr);
 }
 .machine {
@@ -670,61 +666,92 @@ html:not([data-entered]) .hero {
 .machine svg {
   color: var(--accent);
 }
-.pair-way {
-  display: grid;
-  gap: 10px;
-  padding-inline: 12px;
-  color: var(--accent);
-  font-size: 13px;
-  line-height: 1.35;
-  text-align: center;
-}
-.pair-way i {
-  position: relative;
-  height: 1.5px;
-  background: var(--brand);
-}
-.pair-way i::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -3.5px;
-  width: 8px;
-  height: 8px;
-  border: solid var(--brand);
-  border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
-}
-@container (max-width: 480px) {
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pair-way {
-    grid-auto-flow: column;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    padding: 6px 0;
-  }
-  .pair-way i {
-    order: -1;
-    width: 1.5px;
-    height: 32px;
-  }
-  .pair-way i::after {
-    right: -3.25px;
-    top: auto;
-    bottom: 0;
-    transform: rotate(135deg);
-  }
-}
 @media (max-width: 600px) {
   .machine-parts span {
     min-height: 76px;
   }
 }
-.how .pair-room {
+/* One server that becomes many. The arrow and all boxes have the same middle. */
+.growth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 2.3fr);
+  gap: 12px 24px;
+  align-items: center;
   margin-bottom: 28px;
+}
+.growth strong {
+  grid-row: 1;
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--muted);
+}
+.growth-later {
+  grid-column: 3;
+}
+.growth-one {
+  grid-area: 2 / 1;
+}
+.growth-way {
+  grid-area: 2 / 2;
+}
+.growth-many {
+  grid-area: 2 / 3;
+}
+.growth-server {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.growth-server li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--raised);
+  font-size: 15px;
+  font-weight: 560;
+}
+.growth svg {
+  flex: none;
+  color: var(--accent);
+}
+.growth-way {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.growth-many {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 820px) {
+  .growth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .growth > * {
+    grid-area: auto !important;
+  }
+  .growth-way {
+    justify-self: center;
+    margin-block: 16px;
+    rotate: 90deg;
+  }
+  .growth-many {
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .growth-many {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* How it works */
