@@ -6,29 +6,55 @@ const parts = [
   ["database", "Database"],
 ] as const;
 
-/** All parts on one server first, and later each on its own. */
-export function FromOneServer() {
+/** A server with the parts that run on it. */
+function ServerBox({
+  label,
+  runs,
+  className = "",
+}: {
+  label: string;
+  runs: readonly (typeof parts)[number][];
+  className?: string;
+}) {
   return (
-    <figure className="growth">
-      <strong className="growth-now">Today: one server</strong>
-      <ul className="growth-server growth-one" aria-label="One server">
-        {parts.map(([icon, name]) => (
-          <li key={name}>
-            <Icon name={icon} size={20} /> {name}
-          </li>
-        ))}
-      </ul>
-      <svg className="growth-way" width="44" height="12" viewBox="0 0 44 12" aria-hidden="true">
+    <ul aria-label={label} className={`grid gap-2 rounded-[14px] border border-line-strong bg-panel p-3.5 ${className}`}>
+      {runs.map(([icon, name]) => (
+        <li
+          key={name}
+          className="flex items-center gap-2.5 rounded-[10px] border border-line bg-raised px-3.5 py-3 text-[15px] font-[560]"
+        >
+          <Icon name={icon} size={20} className="flex-none text-accent" /> {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** All parts on one server first, and later each on its own. The arrow and all boxes have the same middle. */
+export function FromOneServer() {
+  const label = "text-[14px] font-[560] text-fg-muted";
+  return (
+    <figure className="mb-7 grid items-center gap-x-6 gap-y-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,2.3fr)]">
+      <strong className={label}>Today: one server</strong>
+      <ServerBox label="One server" runs={parts} className="md:col-start-1 md:row-start-2" />
+      <svg
+        width="44"
+        height="12"
+        viewBox="0 0 44 12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="text-accent max-md:my-4 max-md:rotate-90 max-md:justify-self-center md:col-start-2 md:row-start-2"
+      >
         <path d="M1 6h41M37 1l5 5-5 5" />
       </svg>
-      <strong className="growth-later">Later: as many as you need</strong>
-      <div className="growth-many">
-        {parts.map(([icon, name]) => (
-          <ul className="growth-server" key={name} aria-label="A server of its own">
-            <li>
-              <Icon name={icon} size={20} /> {name}
-            </li>
-          </ul>
+      <strong className={`${label} md:col-start-3 md:row-start-1`}>Later: as many as you need</strong>
+      <div className="grid gap-2 sm:grid-cols-3 md:col-start-3 md:row-start-2 md:gap-3">
+        {parts.map((part) => (
+          <ServerBox key={part[1]} label="A server of its own" runs={[part]} />
         ))}
       </div>
     </figure>
