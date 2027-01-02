@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { TwoServers } from "./diagrams";
+import { OneServer } from "./diagrams";
 import { Brand, Github, Icon } from "./icons";
 import { repo, roadmap } from "~/seo";
 
@@ -87,9 +87,9 @@ export function Steps() {
   return (
     <section id="how" className="wrap how">
       <h2 className="duo">
-        Two servers, three steps. <span>One for the panel, one for your apps.</span>
+        Start with one server. <span>Add more when you need them.</span>
       </h2>
-      <TwoServers />
+      <OneServer />
       <ol className="steps">
         {steps.map((step, i) => (
           <li key={step.title}>
@@ -340,6 +340,10 @@ const faqs = [
   [
     "Do I need Docker?",
     "No. Apps run as systemd services behind Nginx or Caddy, with HTTPS certificates that renew automatically.",
+  ],
+  [
+    "Can Sokmo and my sites share one server?",
+    "Yes. A server with 2 GB of memory holds the panel, the database and a few small sites. If that server breaks, it takes both. A server of its own for the panel is the safer choice.",
   ],
   [
     "Can the database have its own server?",

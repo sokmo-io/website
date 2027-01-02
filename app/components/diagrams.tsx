@@ -1,25 +1,16 @@
 import { Icon } from "./icons";
 
-/** How many servers: one for the panel, and one for the apps with their database. */
-export function TwoServers() {
+/** The panel, the apps and their database on one server. */
+export function OneServer() {
   return (
     <div className="pair-room">
       <figure className="pair">
         <div className="machine">
-          <strong>First server</strong>
+          <strong>Your server</strong>
           <div className="machine-parts">
             <span>
               <Icon name="panel" size={22} /> Panel
             </span>
-          </div>
-        </div>
-        <div className="pair-way">
-          Sets up and deploys
-          <i aria-hidden="true" />
-        </div>
-        <div className="machine">
-          <strong>Second server</strong>
-          <div className="machine-parts">
             <span>
               <Icon name="grid" size={22} /> Your apps
             </span>
@@ -37,7 +28,7 @@ export function TwoServers() {
 export function OwnComputer() {
   return (
     <div className="pair-room">
-      <figure className="pair own">
+      <figure className="pair">
         <div className="machine">
           <strong>Your computer</strong>
           <div className="machine-parts">

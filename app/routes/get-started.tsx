@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 import { Header } from "~/components/header";
 import { Code } from "~/components/code";
-import { OwnComputer, TwoServers } from "~/components/diagrams";
-import RunPanel from "~/snippets/run-panel.mdx";
+import { OneServer, OwnComputer } from "~/components/diagrams";
+import InstallPanel from "~/snippets/install-panel.mdx";
 import Push from "~/snippets/push.mdx";
 import { Icon } from "~/components/icons";
 import { Footer } from "~/components/sections";
@@ -32,9 +32,8 @@ export default function GetStarted() {
           <aside className="notice" aria-label="Status">
             <Icon name="info" />
             <p>
-              Sokmo is in development and isn’t ready for production. No release of the panel is out
-              yet, so today you run it from source. From the first public release on, step 2 is one line on a server:{" "}
-              <Link to="/docs/install">see what the installer does</Link>.
+              Sokmo is in development and isn’t ready for production. You can test the candidates on a server
+              that you can set up again. The first public release will be 1.0.
             </p>
           </aside>
         </section>
@@ -49,9 +48,9 @@ export default function GetStarted() {
             </Link>
           </article>
           <article>
-            <TwoServers />
+            <OneServer />
             <h2>Put an app online</h2>
-            <p>One server runs the panel. The other runs your apps and their database.</p>
+            <p>The panel, your apps and their database share one server, or each gets its own.</p>
             <Link className="text-link" to="/docs/empty-server-to-first-site">
               See the whole way <Icon name="arrow" size={16} />
             </Link>
@@ -63,23 +62,25 @@ export default function GetStarted() {
             <div className="start-copy">
               <span className="step-number mono">01</span>
               <h2>Check what you need</h2>
-              <p>These five steps put an app online. To look around, do only the first two.</p>
+              <p>These five steps put an app online.</p>
             </div>
             <ul className="needs">
               <li>
                 <strong>
                   To run the panel <small>Step 2</small>
                 </strong>
-                <span>Rust 1.99 or later, PostgreSQL, and Node.js 22.18+, 24.11+ or 26+.</span>
+                <span>
+                  A new x86-64 server with Ubuntu 24.04 or 26.04 LTS and 2 GB of free disk. 1 GB of memory is enough for
+                  the panel. Take 2 GB when your apps run there too.
+                </span>
               </li>
               <li>
                 <strong>
-                  To connect a server <small>Step 3</small>
+                  To use another server <small>Step 3</small>
                 </strong>
                 <span>
-                  A new x86-64 server with Ubuntu 24.04 or 26.04 LTS, at least 1 GB of memory and 2 GB of
-                  free disk. A full machine with a public address, not a container. You sign in as root with
-                  an SSH key.
+                  The same kind of server, for your apps, their database or both. A full machine with a public address,
+                  not a container. You sign in as root with an SSH key.
                 </span>
               </li>
               <li>
@@ -94,26 +95,25 @@ export default function GetStarted() {
           <li>
             <div className="start-copy">
               <span className="step-number mono">02</span>
-              <h2>Run the panel</h2>
+              <h2>Install the panel</h2>
               <p>
-                Set <code>DATABASE_URL</code> in <code>.env</code> to your PostgreSQL database.{" "}
-                <code>sokmo:install</code> makes your account. For the demo data, run <code>db:seed</code> in
-                its place. Then open <code>http://localhost:8000</code> and sign in.
+                Sign in to the server and run this line with the newest tag from the{" "}
+                <a href={repo + "/releases"}>releases</a>. The installer asks for the domain of the panel, an optional
+                email and the web server. Then it shows a private link, where you make your account.
               </p>
-              <Link className="text-link" to="/docs/run-locally">
-                Run Sokmo locally <Icon name="arrow" size={16} />
+              <Link className="text-link" to="/docs/install">
+                Install the panel <Icon name="arrow" size={16} />
               </Link>
             </div>
             <div className="start-side">
-              <aside className="notice" aria-label="For real servers">
+              <InstallPanel components={{ pre: Code }} />
+              <aside className="notice" aria-label="Without a domain">
                 <Icon name="info" />
                 <p>
-                  <strong>For real servers, start with the address.</strong> They have to reach the panel, so
-                  set <code>APP_URL</code> to a public <code>https://</code> address. A computer at home
-                  usually has none. From the first public release on, the installer sets it up on your first server.
+                  <strong>No domain yet?</strong> Use an address that contains the IP address of your server, such
+                  as <code>panel-203-0-113-10.sslip.io</code>.
                 </p>
               </aside>
-              <RunPanel components={{ pre: Code }} />
             </div>
           </li>
 
@@ -122,7 +122,11 @@ export default function GetStarted() {
               <span className="step-number mono">03</span>
               <h2>Connect a server</h2>
               <p>
-                First add your public SSH key under <strong>Settings → SSH keys</strong>. If you sign in to the
+                <strong>Only one server?</strong> Skip this step, and choose the server that runs Sokmo when you create
+                the site.
+              </p>
+              <p>
+                For another server, first add your public SSH key under <strong>Settings → SSH keys</strong>. If you sign in to the
                 server with this key, the setup starts by itself.
               </p>
               <p>
