@@ -72,9 +72,10 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
-export function Icon({ name, size = 19 }: { name: IconName; size?: number }) {
+export function Icon({ name, size = 19, className }: { name: IconName; size?: number; className?: string }) {
   return (
     <svg
+      className={className}
       aria-hidden="true"
       width={size}
       height={size}
