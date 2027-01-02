@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { feed } from "./feed.mjs";
 import { guides, llms, markdown } from "./docs.mjs";
 
@@ -34,6 +34,15 @@ Policy: https://sokmo.io/security/
 `,
 );
 writeFileSync(join(root, "changelog.xml"), feed(JSON.parse(readFileSync("app/changelog.json", "utf8"))));
+// Only pages that state their own date have one in the sitemap: search engines stop trusting dates that are guessed.
+const releases = JSON.parse(readFileSync("app/changelog.json", "utf8"));
+const changed = new Map([["https://sokmo.io/changelog/", releases[0].date]]);
+for (const file of globSync("app/policies/*.mdx")) {
+  const page = basename(file, ".mdx").replace(/-ms$/, "/ms");
+  const date = readFileSync(file, "utf8").match(/^updated: (\d{4}-\d{2}-\d{2})$/m);
+  if (!date) throw new Error(`${file} has no date`);
+  changed.set(`https://sokmo.io/${page}/`, date[1]);
+}
 const urls = [];
 const scripts = new Set();
 for (const file of globSync("**/*.html", { cwd: root }).sort()) {
@@ -49,6 +58,7 @@ for (const file of globSync("**/*.html", { cwd: root }).sort()) {
     if (source && !attrs.includes("application/ld+json")) scripts.add("'sha256-" + createHash("sha256").update(source).digest("base64") + "'");
   }
 }
+for (const url of changed.keys()) if (!urls.includes(url)) throw new Error(`The sitemap has no ${url}`);
 if (!urls.includes("https://sokmo.io/") || !scripts.size) throw new Error("Missing prerendered site");
 const headers = readFileSync("public/_headers", "utf8").replace(
   "script-src 'self'",
@@ -61,7 +71,12 @@ writeFileSync(
   join(root, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((url) => "  <url><loc>" + url + "</loc></url>").join("\n")}
+${urls
+  .map((url) => {
+    const date = changed.has(url) ? `<lastmod>${changed.get(url)}</lastmod>` : "";
+    return `  <url><loc>${url}</loc>${date}</url>`;
+  })
+  .join("\n")}
 </urlset>
 `,
 );
