@@ -314,7 +314,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-8 flex flex-col justify-between gap-2 border-t border-line pt-6 text-[13px] sm:mt-14 sm:flex-row sm:gap-3">
-          <span>© 2026 Sokmo. MIT licence.</span>
+          <span>© 2026–present Sokmo. MIT licence.</span>
           <InDevelopment />
         </div>
       </div>
