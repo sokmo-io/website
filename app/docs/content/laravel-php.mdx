@@ -21,18 +21,18 @@ You can choose PHP 8.3, 8.4, 8.5 or 8.6. The list shows how long each one gets f
 <Screenshot
   name="php-version"
   alt="The PHP page of a site. PHP in the side menu is marked 1, and the button Change version is marked 2."
-  size={[1720, 824]}
-  phone={[700, 844]}
+  size={[1720, 852]}
+  phone={[700, 872]}
 />
 
 3. Pick a version.
-4. Choose the button **Try PHP** with that version.
+4. Read what Sokmo does, then choose **Change to PHP** with that version.
 
 <Screenshot
   name="php-try"
-  alt="The dialog Change the PHP version. The row PHP 8.6 is marked 3, and the button Try PHP 8.6 is marked 4."
-  size={[1240, 1176]}
-  phone={[700, 1354]}
+  alt="The dialog Change the PHP version. The row PHP 8.6 is marked 3, and the button Change to PHP 8.6 is marked 4."
+  size={[1240, 1420]}
+  phone={[700, 1486]}
 />
 
 5. If GitHub Actions builds the app, set `PHP_VERSION` in the build file to the same version and push. If its server builds it, choose **Deploy now**.
@@ -55,9 +55,9 @@ If you go to an older version and GitHub Actions builds the app, change the buil
 **More PHP settings** has others, and you can search them. **Block system commands** turns off functions such as `exec` and `shell_exec` for web pages.
 
 1. Change the values and choose **Review and save**.
-2. Check what changes, then choose **Try and save**.
+2. Check what changes, then choose **Check and save**.
 
-Sokmo tries the values before the site uses them. You can go back later with **Bring back the old ones** or **All back to default**. The page also shows how much the site used in the last seven days, and warns you when the values need more memory than the server has.
+Sokmo checks the values before the site uses them. You can go back later with **Bring back the old ones** or **All back to default**. The page also shows how much the site used in the last seven days, and warns you when the values need more memory than the server has.
 
 These limits are for web pages. Queue workers, the scheduler and the terminal don’t use them.
 
