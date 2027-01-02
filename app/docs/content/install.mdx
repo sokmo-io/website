@@ -7,17 +7,17 @@ order: 2
 
 <Callout type="warning">
 
-You can’t install the panel this way yet. The installer script is written, but no panel release is published for it to download. The releases on GitHub today are for the server agent only. The command below says so too, and changes nothing. Until then, [run Sokmo from source](/docs/run-locally).
+There is no stable release yet, and the installer never takes a candidate by itself. To test one, take its tag from the [releases](https://github.com/sokmo-io/sokmo/releases), such as `v0.2.0-rc.16`, and [name it in the command](#install-a-candidate). Use a server that you can set up again.
 
 </Callout>
 
-This page describes the installer as it is in the repository now, so you can read it and plan. To see how it fits with the rest, read [From an empty server to your first site](/docs/empty-server-to-first-site).
+To see how the installation fits with the rest, read [From an empty server to your first site](/docs/empty-server-to-first-site).
 
 ## Before you start
 
-- A separate server for the panel, x86-64, running Ubuntu 24.04 or 26.04 LTS.
-- At least 1 GB RAM and 2 GB free disk.
-- Nothing else on it. A web server or database of your own needs another server.
+- An x86-64 server running Ubuntu 24.04 or 26.04 LTS. Your sites can run on it too, or on other servers.
+- At least 1 GB of memory and 2 GB of free disk. Take 2 GB of memory if your sites run there too.
+- Nothing else on it yet. A web server or database that you set up yourself needs another server.
 - Root access, or a user with `sudo`.
 - A domain for the panel, such as `panel.example.com`, with its DNS pointing at the server. You can correct the DNS later, but the panel opens only after that.
 
@@ -42,6 +42,16 @@ sudo less /var/log/sokmo-install.log
 ```
 
 If a part fails, or your connection breaks, run the same line again. It offers your answers again and goes on from there.
+
+### Install a candidate
+
+A candidate is a version for tests. Name its tag at the end of the command:
+
+```shell
+curl -fsSL https://sokmo.io/install.sh | sudo bash -s -- --version v0.2.0-rc.16
+```
+
+**Settings → About** offers stable releases only. To go to a newer candidate, run the command again with its tag.
 
 ### Try it without a domain
 
@@ -70,7 +80,7 @@ curl -fsSL https://sokmo.io/install.sh |
 | `--domain` | The panel’s domain. Required when there is no terminal to ask on. |
 | `--email` | Your contact address for Let’s Encrypt. Optional. Let’s Encrypt [no longer warns](https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended) before a certificate expires, and the web server renews it by itself. |
 | `--web-server` | `nginx` or `caddy`. The default is `nginx`. Only the first install can choose. |
-| `--version` | The release tag to install. The default is the newest release. |
+| `--version` | The release tag to install. The default is the newest stable release. |
 | `--repo` | The GitHub repository to download from. The default is `sokmo-io/sokmo`. |
 
 ## What the installer does

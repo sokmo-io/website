@@ -7,11 +7,13 @@ order: 1.5
 
 <Callout type="warning">
 
-You can read this guide now, but you can’t follow it to the end yet. No panel release is published, so the command in step 2 has nothing to install. Until then, [run Sokmo from source](/docs/run-locally).
+There is no stable release yet, so step 2 installs a candidate, a version for tests. Use servers that you can set up again.
 
 </Callout>
 
 You install the Sokmo panel on one server. From there, you set up a second server and put a small Laravel app on it. At the end, every push to GitHub goes live by itself.
+
+**Only one server?** That works too. Take one with 2 GB of memory, follow steps 1 to 3, and choose the server that runs Sokmo when you create the site. Steps 4 and 5 then happen by themselves.
 
 ## What you need
 
@@ -55,10 +57,10 @@ Sign in to the first server:
 ssh root@203.0.113.10
 ```
 
-The first time, SSH asks whether you want to continue. Type `yes`. Then run the installer:
+The first time, SSH asks whether you want to continue. Type `yes`. Then run the installer. Replace the tag with the newest one from the [releases](https://github.com/sokmo-io/sokmo/releases):
 
 ```shell
-curl -fsSL https://sokmo.io/install.sh | sudo bash
+curl -fsSL https://sokmo.io/install.sh | sudo bash -s -- --version v0.2.0-rc.16
 ```
 
 It asks for three things:

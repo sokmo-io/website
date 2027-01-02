@@ -342,6 +342,10 @@ const faqs = [
     "No. Apps run as systemd services behind Nginx or Caddy, with HTTPS certificates that renew automatically.",
   ],
   [
+    "Can Sokmo and my sites share one server?",
+    "Yes. A server with 2 GB of memory holds the panel, the database and a few small sites. If that server breaks, it takes both. A server of its own for the panel is the safer choice.",
+  ],
+  [
     "Can the database have its own server?",
     "Yes. Keep the app and the database on one machine, or give the database its own server. The app reaches it over a private network or a checked TLS connection.",
   ],
