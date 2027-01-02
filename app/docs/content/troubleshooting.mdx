@@ -46,7 +46,7 @@ sudo fail2ban-client status sshd
 sudo fail2ban-client set sshd unbanip 203.0.113.10
 ```
 
-Servers never block the address that the panel had during their setup. If your panel has more than one address, or one that changes, [set them yourself](/docs/install#set-the-panels-public-address) before you connect servers.
+If a server knew the address of the panel during its setup, it never blocks that address. If your panel has more than one address, or one that changes, [set them yourself](/docs/install#set-the-panels-public-address) before you connect servers.
 
 ### It refuses Sokmo’s SSH key
 

@@ -58,7 +58,7 @@ Redis has a memory limit. You can change it on the **Redis** tab at any time, wi
 - **Saved answers go first.** Redis removes what has an end time, such as the cache.
 - **Jobs stay.** If nothing can be removed, Redis takes no new jobs, and your app sees an error.
 
-The page turns amber at 80%. Sokmo sends no alert for this yet, so look at the page from time to time.
+The page turns amber at 80%. Sokmo also sends **Redis nearly full** to the channels that have this turned on.
 
 All Redis on one server together can use an eighth of its memory. That is 256 MB on a server with 2 GB.
 

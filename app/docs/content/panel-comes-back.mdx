@@ -5,7 +5,13 @@ section: Help
 order: 16.7
 ---
 
-The panel is a program on a server of its own. That server can break. Your sites go on without it, because they run on other servers. But nobody can deploy, restore a backup or see an alert until the panel is back.
+The panel is a program on a server, and that server can break. Sites on other servers go on without it. But nobody can deploy, restore a backup or see an alert until the panel is back.
+
+<Callout type="warning">
+
+Do sites run on the same server as the panel? Then they stop with it. The copy on this page brings back the panel only. The database of a site comes back from its own [backup](/docs/backups), and you copy uploaded files yourself.
+
+</Callout>
 
 Two things bring it back:
 
@@ -54,24 +60,34 @@ If the card says **Your recovery file is too old**, choose **Download the new fi
 
 ## When the server of the panel is lost
 
-Take your time: your sites go on. Open the recovery file in a text editor. It has every step, with the commands and your own names filled in. This is what you do:
+Sites on other servers go on, so take your time. Open the recovery file in a text editor. It has every step, with the commands and your own names filled in. This is what you do:
 
-1. **Switch the old server off** if it still runs. Two panels must never work at the same time.
+1. **Switch the old server off** if it still runs. Two panels must never work at the same time. Sites on that server stop too, so first save their databases, uploaded files and `.env` if you still can.
 2. **Download the newest copy** from your bucket.
 3. **Install the same version of Sokmo** on a new server. The name of the copy says which one.
 4. **Open the copy** with the recovery file.
 5. **Put the keys back** into the settings of the new panel.
 6. **Bring the copy in** with one command.
-7. **Sign in** with your usual password, and look at each server and site.
+7. **Sign in** with your usual password, and look at each server and site. A passkey works only at the old address of the panel. [If you can’t get in without it](#if-your-passkey-does-not-work), there is a command.
 8. **Remove the file and the copies** from the new server.
 
 You need the sign-in for your storage service. The recovery file doesn’t have it.
 
 Work that ran or waited when the copy was made doesn’t go on by itself. Sokmo says so where it stopped. A server or site that you added after the copy still runs, but the panel doesn’t know it.
 
+## If your passkey does not work
+
+A passkey belongs to the address where you made it. At a new address, run this on the new server with your own email address:
+
+```shell
+sudo sokmo-rescue alex@example.com --second-factor
+```
+
+Open the link that it prints and choose a new password. This removes your old passkeys, your authenticator app and your recovery codes, so set up a new one after you sign in.
+
 ## If the panel has a new address
 
-When you push code, GitHub tells the panel. After a move to another address, GitHub may still tell the old one, and a push deploys nothing.
+When you push code, GitHub tells the panel. After a move to another address, GitHub may still tell the old one. A push then deploys late or not at all.
 
 1. Open **Connections → GitHub**. If pushes go somewhere else, the page shows both addresses.
 2. Choose **Send pushes here**, then **Move pushes**.

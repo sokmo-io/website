@@ -97,6 +97,8 @@ If you lost your password, passkey or phone, and your recovery codes too, you ca
 
 3. Open the link that it prints and choose a new password. The link works once, for 15 minutes.
 
+With `--second-factor`, this removes all passkeys, the authenticator app and the recovery codes of the account. Set up a new one after you sign in.
+
 Every browser that was signed in to this account is then signed out. Access tokens and connected AI clients go on working.
 
 ## Change or remove a factor
@@ -119,4 +121,4 @@ After too many wrong attempts, sign-in pauses for a while. The limit is 5 passwo
 
 ## SSH keys
 
-Under **Settings → SSH keys** you can save up to 20 public keys. A saved key gives no access until an owner or admin grants it on a site’s **Settings** tab. The person can then log in as that site’s user, without `sudo`.
+Under **Settings → SSH keys** you can save up to 20 public keys. A saved key gives no access until an owner or admin grants it on a site’s **Settings** tab. The person can then log in as that site’s user, without `sudo`. If other sites share this user, the key opens them too.

@@ -30,7 +30,7 @@ export function meta() {
   return pageMeta(
     "/",
     "Sokmo · Open-source server panel for Laravel apps",
-    "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
+    "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back a broken one and connects to coding agents over MCP.",
     [
       {
         "@context": "https://schema.org",
@@ -47,7 +47,7 @@ export function meta() {
             "@type": "SoftwareApplication",
             name: "Sokmo",
             url: site + "/",
-            description: "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back failed deploys and connects to coding agents over MCP.",
+            description: "Deploy Laravel apps in PHP, Rust and Go to your own Ubuntu servers. Sokmo checks every release, rolls back a broken one and connects to coding agents over MCP.",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Ubuntu 24.04, Ubuntu 26.04",
             license: "https://opensource.org/license/mit",

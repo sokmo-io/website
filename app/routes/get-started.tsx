@@ -189,8 +189,8 @@ export default function GetStarted() {
                   enough for the panel. Take 2 GB when your apps run there too.
                 </Need>
                 <Need what="To use another server" step={3}>
-                  The same kind of server, for your apps, their database or both. A full machine with a public
-                  address, not a container. You sign in as root with an SSH key.
+                  The same kind of server, for your apps, their database or both. A full machine that the panel
+                  can reach, not a container. You sign in as root with an SSH key.
                 </Need>
                 <Need what="To deploy" step={4}>
                   A GitHub repository with a Laravel app in PHP, Rust or Go.
@@ -264,8 +264,8 @@ export default function GetStarted() {
           <Step number="05" title="Push" side={<Push components={{ pre: Code }} />}>
             <Words>
               GitHub Actions or your own server builds the release. Sokmo verifies it, runs migrations,
-              switches traffic and checks <code>/up</code>. If the check fails, the last good release goes
-              back automatically, and the Diary says why.
+              switches traffic and checks <code>/up</code>. If the new release is at
+              fault, the last good one comes back, and the Diary says why.
             </Words>
             <TextLink to="/docs/rollbacks">Rollbacks and health checks</TextLink>
           </Step>

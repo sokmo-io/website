@@ -101,7 +101,7 @@ The app can only read your code, your Actions builds and basic repository detail
 8. Under **Redis**, keep what Sokmo suggests. It suggests Redis when your code asks for it. You can add it later.
 9. Choose **Create site**.
 
-If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If the app is in a folder of the repository, Sokmo can’t build it yet. You can choose **Use my own workflow** and write a build that packs only that folder.
+If Sokmo doesn’t recognise a Laravel app, choose **Fill it in yourself**. If the app is in a folder of the repository, Sokmo can’t build it yet. You can choose **Use my own workflow** and write a build that packs only that folder. It has to upload an artifact with the name `sokmo-` and the full commit SHA, and with the file `release.tar.gz` in it. Without that, Sokmo deploys nothing.
 
 ### Advanced options
 
@@ -154,7 +154,7 @@ Open the site’s **Settings** tab. Under **Domains**, choose **Add domain** and
 ## Delete a site
 
 1. Open the site’s **Settings** tab and choose **Delete site**.
-2. Read what is deleted for good. This includes uploaded files and `.env`. A PostgreSQL, MySQL or MariaDB database stays, unless you tick **Also delete the database**. A SQLite database is a file of the site and is deleted with it, so copy it first. Choose **Continue**.
+2. Read what is deleted for good. This includes uploaded files and `.env`. A PostgreSQL, MySQL or MariaDB database stays, unless you tick **Also delete the database**. If a restore left more databases of this site, the box says how many, and all of them go. A SQLite database is a file of the site and is deleted with it, so copy it first. Choose **Continue**.
 3. Type the site’s name and choose **Delete site**.
 
 Sokmo doesn’t make a backup first. Backups you already have stay. If you want to use them later, [save the app key](/docs/backups#when-you-delete-a-site) before you delete the site. Only owners and admins can delete a site.

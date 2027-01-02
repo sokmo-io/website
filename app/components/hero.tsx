@@ -130,8 +130,8 @@ export function Hero() {
           </span>
         </h1>
         <p>
-          Sokmo is an open-source server panel for Laravel in PHP, Rust and Go. It rolls back failed
-          deploys automatically.
+          Sokmo is an open-source server panel for Laravel in PHP, Rust and Go. It rolls back a
+          broken release automatically.
         </p>
         <div className="actions justify-center">
           <Link className="button primary" to="/get-started">

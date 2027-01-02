@@ -36,7 +36,7 @@ A build runs the app’s own code and that of its packages on your server. Only 
 - **One at a time.** A server builds one site at a time. The next one waits.
 - **Stop** on the page of the deploy ends a build. The live release stays.
 - **Private packages:** open **Private packages** under **Settings → Build** and paste your `auth.json`. Sokmo encrypts it and never shows it again.
-- **Your own commands** can run in place of the usual Composer command, and before and after a release goes live. The last two also work with GitHub Actions. With a frontend, you can also change the Node.js version, the package manager and its commands.
+- **Your own commands** can run in place of the usual Composer command, and before and after a release goes live. The last two also work with GitHub Actions. If the command after going live fails, the new release stays live. With a frontend, you can also change the Node.js version, the package manager and its commands.
 - **Composer** comes with the first build and stays up to date by itself. The **Updates** tab of the server shows its version and lets you go back to the one before.
 
 An app in a folder of the repository, with submodules or with files in Git LFS can’t be built this way.
@@ -126,7 +126,7 @@ A pull request or a fork can’t deploy. Only a push to your site’s own reposi
 5. Restart the app and workers
 6. Interrupt the scheduler
 7. Check the site is up
-8. Roll back if anything failed
+8. Roll back if the new release is the cause of a failure
 
 For a PHP site, Sokmo also checks the PHP version and extensions, and runs `optimize` and `storage:link` with the migrations. Then it tries the new release beside the live one. If that one doesn’t answer, the deploy stops and your visitors never see it. A server with very little free memory skips this step.
 
