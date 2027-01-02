@@ -154,6 +154,14 @@ The owner of the first team, the one made at the installation, can update the pa
 
 The page shows each step. The updater checks the signature, makes a copy of the panel’s database in `/var/backups/sokmo`, runs the migrations and restarts the panel. If the new version doesn’t answer, the previous release comes back. Migrations are not reversed.
 
+To go back to such a copy, run this on the server of the panel. It lists the copies:
+
+```shell
+sudo bash /usr/local/lib/sokmo-update/current/restore.sh
+```
+
+Add the name of a copy at the end to go back to it, with the version it was made with. The panel then no longer knows what you changed after that copy.
+
 If the panel doesn’t open, run the same line again over SSH:
 
 ```shell

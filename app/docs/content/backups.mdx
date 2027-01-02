@@ -9,6 +9,8 @@ order: 11
 
 A backup is a copy of one site’s database in PostgreSQL, MySQL or MariaDB. The server encrypts it and sends it straight to your own bucket. It doesn’t pass through the panel.
 
+Sokmo copies the database that it made for the site. If you give your app another database, Sokmo does not copy that one. The **Backups** tab then says **These copies are of another database**.
+
 Uploaded files, `.env`, SQLite databases and the Redis of a site are not in a backup. Keep your own copies of those.
 
 <Callout>
@@ -43,7 +45,7 @@ Sokmo encrypts every backup with your team’s key. It makes no backup until a t
 1. Open **Backups** and choose **Download the key**.
 2. Keep the file somewhere safe, away from the panel and the bucket.
 
-If you own the panel and turned on **Copy Sokmo every night**, choose **Download the file** on that card instead. This recovery file has the key of your backups in it too. It also [brings the panel back](/docs/panel-comes-back).
+If you own the panel and turned on **Copy Sokmo every night**, choose **Download the file** on that card instead. This recovery file has the backup key of the first team in it too. Every other team downloads its own key. It also [brings the panel back](/docs/panel-comes-back).
 
 <Screenshot
   name="backup-key"
@@ -73,7 +75,7 @@ Never put the key in the bucket. To restore in the panel, you need neither of th
 
 ## Turn on a schedule
 
-Open the site’s **Backups** tab and choose **Turn on daily backups**. Sokmo then makes one every day and keeps each for 14 days. Choose **Choose** instead to pick your own:
+Open the site’s **Backups** tab and choose **Turn on daily backups**. Sokmo makes the first one now and then one every day, and keeps each for 14 days. Choose **Choose** instead to pick your own:
 
 - every day or every 6 hours;
 - keep them for 7, 14, 30 or 90 days;
@@ -88,7 +90,7 @@ Open the site’s **Backups** tab and choose **Turn on daily backups**. Sokmo th
 
 To do many sites at once, open **Backups** in the menu. Choose **Turn on for all**, or choose **Select**, tick sites and use **Set schedule**. Turn on **New sites too** to include sites you create later.
 
-Daily backups run between 01:00 and 05:00 in the time zone of the person who turned them on. If one fails, Sokmo tries again after 10 minutes. The last three good backups always stay, also when they are older than the time you chose.
+Daily backups run between 01:00 and 05:00 in the time zone of the person who turned them on. If one fails, Sokmo tries again after 10 minutes. You get a message when the second try fails too. The last three good backups always stay, also when they are older than the time you chose.
 
 Choose **Back up now** for an extra one, for example before a large change. It stays until you delete it.
 
@@ -96,7 +98,7 @@ Add a channel under **Notifications** to hear about a failed backup, a site with
 
 ## Test a restore
 
-Once a week, Sokmo restores the newest good backup of each site with a schedule into a temporary database, counts the rows and deletes it again. You don’t need to turn this on. The **Backups** tab shows the last result. Choose **Test now** to start one yourself.
+Sokmo restores the newest good backup of each site with a schedule into a temporary database, counts the rows and deletes it again. It does this with the first backup, and then once a week. You don’t need to turn this on. The **Backups** tab shows the last result. Choose **Test now** to start one yourself.
 
 ## Restore a backup
 
@@ -118,10 +120,13 @@ Only owners and admins can restore. This works for PostgreSQL.
 
 If the server does not answer, **Restore** says so first. It then offers **By hand** and **Create a new site**.
 
+If the server works but the database of the site is gone, Sokmo says so and offers **Restore into a new database**. This needs agent 0.22.0. The new database takes the old name. There is no old data to go back to after that switch.
+
 After a switch:
 
 - The site no longer sees data it saved after the backup. That data is in the old database until you remove it.
-- Jobs that waited when the backup was made run again, for example emails.
+- Jobs that waited in the database when the backup was made can run again, for example emails.
+- Redis stays as it is. Its cache can show old answers, and its queue can have jobs for data that is gone.
 
 The server needs free disk space for the second copy. The backup must come from the same PostgreSQL version or an older one.
 
@@ -138,7 +143,7 @@ Open the backup in the panel and choose **By hand** to see the commands with the
 
 ### PostgreSQL
 
-Is the old server lost? Create a new site on another server. Before its first deploy, open its **Environment** and save `APP_KEY` with the value from the file of the old site. Without that key, nobody can read encrypted data, such as two-factor secrets. The [steps for the app key](https://github.com/sokmo-io/sokmo/blob/main/docs/backups.md#give-the-app-its-key) say more.
+Is the old server lost? Create a new site on another server. Before its first deploy, open its **Environment** and save every line from the app key file of the old site. There is always an `APP_KEY`, and sometimes also `APP_PREVIOUS_KEYS` and `APP_CIPHER`. Without them, the app can’t read its encrypted data, such as two-factor secrets. The [steps for the app key](https://github.com/sokmo-io/sokmo/blob/main/docs/backups.md#give-the-app-its-key) say more.
 
 `shop` stands for the database of the site. The **Database** tab of the site shows the name. Write yours in place of `shop` in every command.
 

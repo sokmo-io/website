@@ -12,7 +12,7 @@ You need:
 - An x86-64 server running Ubuntu 24.04 or 26.04 LTS. Use a new, empty one.
 - At least 1 GB RAM and 2 GB free disk.
 - A virtual or physical machine. Containers don’t work.
-- Port 22 open for SSH. A server that hosts sites also needs 80 and 443.
+- The SSH port open, usually 22. A server that hosts sites also needs 80 and 443.
 - Root access. Root must be able to log in with an SSH key during setup.
 - A panel that the server can reach over HTTPS.
 
@@ -27,7 +27,7 @@ Keep one root shell open, and know how to open your provider’s console, until 
 ## Connect it
 
 1. Open **Servers** and choose **Add a server**.
-2. Keep **Connect a machine**.
+2. If Sokmo first asks where your website should run, choose the other server. Then keep **Connect a machine**.
 3. Keep **One server for everything**. For the other choices, see [server roles](/docs/server-roles).
 
 <Screenshot
@@ -78,7 +78,7 @@ Paste the part that starts with `SHA256:` and choose **Verify host key**. Only a
 
 Setup turns off SSH passwords, so Sokmo first makes sure that you can still get in. Setup starts by itself when both are true:
 
-- The key from your settings is on root.
+- The key of a team owner, from **Settings → SSH keys**, is on root.
 - Somebody signed in to the server with that key in the last 7 days. A key that is only on root doesn’t show that you have its private half.
 
 If not, the server page shows **Confirm access**. What it asks depends on what Sokmo found:
@@ -98,7 +98,7 @@ Setup has eight steps and takes a few minutes. You can close the page.
 3. Create the sokmo user
 4. Allow SSH keys only
 5. Install PostgreSQL
-6. Open ports 22, 80 and 443
+6. Open the ports for SSH, 80 and 443
 7. Install Caddy, or Install Nginx
 8. Switch to the Sokmo agent
 
@@ -142,7 +142,7 @@ To let the server do it alone, turn on **Restart the server at night** under **A
 
 ## Remove a server
 
-Delete its sites first. If it hosts databases for sites on other servers, remove those sites too.
+Delete its sites first. If it hosts databases for sites on other servers, remove those sites too. The server that runs the panel can’t be removed.
 
 1. Open the server’s **Settings** tab and choose **Remove server**.
 2. Read what goes and what stays, then choose **Continue**.
@@ -151,5 +151,7 @@ Delete its sites first. If it hosts databases for sites on other servers, remove
 Sokmo may ask you to confirm who you are. A server that no longer answers can be removed together with its sites.
 
 Sokmo forgets the server but changes nothing on it. The software and data stay, and the server still accepts Sokmo’s key, until you delete the server at your provider.
+
+You can add the same server again, with the same role and web server. Sokmo then puts a new key on it. Sites that are still on it don’t come back to the panel, and a new site can’t use their domains.
 
 If you remove a server that no longer answers and its sites have their database on another server, Sokmo closes those database logins. A site that still runs then stops working. The panel names each one before you confirm.

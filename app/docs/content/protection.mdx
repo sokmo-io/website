@@ -32,6 +32,8 @@ Start with **Watch**. It shows you for 7 days what would be refused, and refuses
 | **Watch** | Sokmo counts what it would refuse, and refuses nobody. |
 | **On** | The web server refuses it. |
 
+Sokmo may ask whether many of your visitors share one address. Until you answer, it only counts sign-in tries, also with **On**.
+
 ## What it refuses
 
 | | Example | Works with |
@@ -41,7 +43,7 @@ Start with **Watch**. It shows you for 7 days what would be refused, and refuses
 | Too many requests from one visitor | More than 300 in a minute | Nginx |
 | Uploads that are not what they say | A script that says it is a photo | PHP sites |
 
-Pictures, scripts and styles don’t count as requests, so a page with many files loads as before. You can change both limits on the **Protection** tab.
+Pictures, scripts and styles don’t count as requests, so a page with many files loads as before. You can change both limits on the **Protection** tab. Sign-ins are counted at `/login`. If people sign in somewhere else in your app, change **Where people sign in** there.
 
 If your app has a page that scanners ask for too, Sokmo sees it in your routes and leaves it alone.
 
@@ -64,7 +66,7 @@ This can happen in an office, where many people share one address.
   phone={[700, 486]}
 />
 
-2. Check the address and confirm.
+2. Read what you allow, then confirm. Sometimes it is only one address. Sometimes it is a page or a kind of page, for everybody.
 
 The list **Allowed** says who allowed what, and when. You can take it back there. Secret files such as `/.env` can never be allowed.
 

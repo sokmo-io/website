@@ -29,7 +29,7 @@ If you work in a team, choose **I am on it** first. The button is on the page of
 
 ## Get told when Sokmo is down
 
-Sokmo tells you when a site is down. But when the server of Sokmo is down, it can’t tell you anything. Your sites go on, and nobody checks them.
+Sokmo tells you when a site is down. But when the server of Sokmo is down, it can’t tell you anything. Sites on other servers go on, and nobody checks them. Sites on the same server are down too.
 
 So let another service look after Sokmo. **Sokmo pings that service every minute.** A ping is a short call that says “I’m up”. When the pings stop, the service sends you a message.
 
@@ -136,6 +136,12 @@ You get one message for the server and all its sites. It means that Sokmo can’
 
 After a restart, the web server, the database and your sites start by themselves.
 
+### The agent does not answer
+
+The agent is the small program that works for Sokmo on your server. The message says that it **has not answered for over an hour**. Your sites go on, but Sokmo can’t deploy or change anything there.
+
+The message has a command that installs the agent again. Run it as `root` on the server. Sokmo tells you when the agent answers.
+
 ### The server refuses Sokmo’s key
 
 Sokmo opens your server with a key, like a door. The server keeps a list of the keys that may come in. When Sokmo’s key is no longer on the list, the server is on and your sites can go on, but Sokmo cannot deploy or change anything there.
@@ -222,7 +228,7 @@ sudo journalctl -k --since "1 hour ago" | grep -i "killed process"
 
 ## The certificate ended
 
-There is no message only for this. A certificate that ended makes the health check fail, so you hear that the site is down. The server’s **Security** tab shows it weeks earlier.
+Sokmo sends **Certificate ends soon** when a certificate has a week or less left and was not renewed. When it has ended, the health check fails, and you hear that the site is down.
 
 1. Open the site’s **Settings** tab and look at **Domains**.
 2. If a domain says **Waiting for DNS** or **Leads somewhere else**, its record is wrong. [Correct it](/docs/troubleshooting#a-domain-is-not-live).

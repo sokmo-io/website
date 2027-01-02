@@ -71,7 +71,7 @@ const steps = [
   },
   {
     title: "Push to deploy",
-    text: "GitHub Actions or your own server builds the release. Sokmo verifies it, migrates, switches traffic and checks /up, or puts the last good release back.",
+    text: "GitHub Actions or your own server builds the release. Sokmo verifies it, migrates, switches traffic and checks /up. If the new release is at fault, the last good one comes back.",
     visual: (
       <div className="step-visual">
         <span className="pill live">
@@ -300,11 +300,11 @@ export function Features() {
 }
 
 const guards = [
-  ["A closed firewall", "Only SSH, HTTP and HTTPS are open, and fail2ban blocks repeated failed logins."],
+  ["A closed firewall", "Sokmo opens only SSH, HTTP and HTTPS, and fail2ban blocks repeated failed logins."],
   ["One small, signed agent", "The panel's only root access. It accepts a fixed list of actions."],
   ["Keys only, checked first", "Sokmo confirms your key works before it turns password login off."],
   ["Passkeys and second factors", "Owners and admins sign in with a passkey or an authenticator code."],
-  ["Each site on its own", "Its own Unix user, with limits on memory and tasks. It cannot connect to the ports of another site."],
+  ["Each site on its own", "Its own Unix user unless you choose to share one, with limits on memory and tasks. It cannot connect to the ports of another site."],
   ["Every action recorded", "People, agents and Sokmo itself, in the Diary."],
 ] as const;
 
@@ -335,7 +335,7 @@ const faqs = [
   ],
   [
     "Which servers can I use?",
-    "Any x86-64 server running Ubuntu 24.04 or 26.04 LTS with at least 1 GB of memory, from DigitalOcean, Hetzner, AWS or your own hardware. It has to be a full machine with a public address. Containers don’t work.",
+    "Any x86-64 server running Ubuntu 24.04 or 26.04 LTS with at least 1 GB of memory, from DigitalOcean, Hetzner, AWS or your own hardware. It has to be a full machine that the panel can reach. Containers don’t work.",
   ],
   [
     "Do I need Docker?",

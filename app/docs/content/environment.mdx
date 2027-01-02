@@ -21,7 +21,13 @@ order: 10
 
 The app reads its settings when it starts. After a restart, Sokmo checks the health path again. If you save without a restart, use **Restart to apply** later.
 
-One change always restarts the site: another `DATABASE_URL` for a site whose database Sokmo made on another server. When the site answers with the new one, Sokmo closes the login to the old database.
+One change always restarts the site: another `DATABASE_URL` for a site whose database Sokmo made on another server. When the site answers with the new one and no other setting leads to the old one, Sokmo closes the login to the old database.
+
+<Callout type="warning">
+
+Sokmo doesn’t back up a database that you bring yourself. It goes on copying the one that it made. Make your own copies of the new one.
+
+</Callout>
 
 Only owners and admins can change settings.
 
@@ -38,7 +44,7 @@ Only owners and admins can change settings.
   phone={[700, 842]}
 />
 
-You can paste up to 200 keys. If a key is there twice, the last one counts. The site keeps its own database settings unless you tick them.
+You can paste up to 200 keys. If a key is there twice, the last one counts. In an app in Rust, the first one counts. The site keeps its own database settings unless you tick them.
 
 ### Config or Secret
 

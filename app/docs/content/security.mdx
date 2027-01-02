@@ -50,7 +50,7 @@ Access tokens and recovery codes are saved as hashes. Sokmo can check them but c
 
 ## What Sokmo checks before a deploy
 
-Sokmo deploys only if GitHub signed the message and it came from the site’s own repository and branch. With GitHub Actions, the build must have succeeded after a push or a manual run, and Sokmo compares the download with the SHA-256 checksum from the build.
+Sokmo deploys only if GitHub signed the message and it came from the site’s own repository and branch. If a message about a finished build gets lost, Sokmo asks GitHub itself, and the same checks apply. With GitHub Actions, the build must have succeeded after a push or a manual run, and Sokmo compares the download with the SHA-256 checksum from the build.
 
 An app can also be built on its own server. That build runs as a user of its own, which can’t read your sites, their secrets or their databases, and can’t connect to the server or to private networks. It can reach the internet, because packages come from there.
 

@@ -7,6 +7,8 @@ order: 18
 
 Your sites don’t need Sokmo to run. They are normal services of Ubuntu, and their files and databases are on your own server. You can stop using the panel, and visitors notice nothing.
 
+Do sites run on the same server as the panel? Then that server has to stay on. Without it, those sites and their databases stop.
+
 A button for this is planned for v0.4 ([#269](https://github.com/sokmo-io/sokmo/issues/269)). Until then, these are the steps by hand.
 
 ## What goes on and what ends
@@ -27,7 +29,7 @@ Don’t delete your sites in the panel. **Delete site** also removes their files
 ## Before you begin
 
 1. Sign in to each server as root with your own SSH key. Afterwards this is your way in.
-2. Under **Backups**, choose **Download the key**, or **Download the file** if you own the panel and it copies itself every night. Without this file, nobody can open your copies.
+2. Under **Backups**, choose **Download the key**, or **Download the file** if you own the panel and it copies itself every night. Without this file, nobody can open your copies. Each team has its own key, so do this in every team.
 3. Open the **Backups** tab of each site and choose **Back up now**. Copy uploaded files and SQLite databases yourself, because they are not in it.
 4. Wait until no deploy, backup or restore runs.
 
@@ -50,7 +52,7 @@ sudo grep -n 'sokmo@bootstrap' /root/.ssh/authorized_keys
 If it prints a line, delete that line from the file.
 
 3. Open your sites in a browser. They work as before.
-4. If you don’t need the panel any more, switch off its server.
+4. If you don’t need the panel any more and no site or database of a site is on its server, switch that server off.
 
 ### If you keep the panel for other servers
 
