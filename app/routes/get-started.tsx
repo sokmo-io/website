@@ -62,7 +62,7 @@ function Step({
   return (
     <li className="grid items-start gap-[clamp(24px,5vw,72px)] border-b border-line py-[clamp(40px,5vw,64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div>
-        <span className="font-(family-name:--mono) text-[13px] text-accent">{number}</span>
+        <span className="font-mono text-[13px] text-accent">{number}</span>
         <h2 className="mt-2.5 mb-3 text-[clamp(24px,2.6vw,30px)]/[1.1] font-[620] tracking-tight">{title}</h2>
         {children}
       </div>
@@ -107,7 +107,7 @@ function Templates() {
         >
           <Icon name="build" />
           <span className="grid">
-            <strong className="font-(family-name:--mono) text-[14px]">{file}</strong>
+            <strong className="font-mono text-[14px]">{file}</strong>
             <small className="text-[15px]/[1.55] text-fg-muted">{kind}</small>
           </span>
         </a>

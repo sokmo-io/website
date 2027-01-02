@@ -12,7 +12,33 @@
   --color-line: var(--edge);
   --color-line-strong: var(--line);
   --color-accent: var(--accent);
+  --font-mono: var(--mono);
+
+  /* How the first screen of the front page comes in: the words, the current to the panel, then the panel.
+     All of it ends within a second. --wait is set beside the class. */
+  --animate-rise: rise 640ms var(--ease) var(--wait, 0ms) backwards;
+  --animate-appear: appear 400ms ease-out backwards;
+  --animate-run: run 700ms cubic-bezier(0.45, 0, 0.2, 1) 120ms backwards;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes run {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
 }
+
+/* Until somebody has seen the first screen of the front page (hero.tsx). */
+@custom-variant entering (html:not([data-entered]) &);
 
 /* The theme of the device, until somebody chooses the other one (theme.ts). */
 @custom-variant light {
@@ -293,10 +319,6 @@
   .text-link {
     color: var(--accent);
     font-weight: 550;
-  }
-  .home p a {
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
   .sheet-trigger,
   .menu button,

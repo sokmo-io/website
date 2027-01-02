@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { FromOneServer } from "./diagrams";
 import { Brand, Github, Icon } from "./icons";
+import { Lead, Pill, SectionTitle } from "./section";
+import { TextLink } from "./text-link";
 import { repo, roadmap } from "~/seo";
 
 export function Announcement() {
@@ -8,7 +10,8 @@ export function Announcement() {
     <a className="announce" href={roadmap}>
       <span className="announce-dot" aria-hidden="true" />
       <span>
-        <strong>Sokmo</strong> is in development.<span className="announce-more"> The first public release will be 1.0.</span>
+        <strong>Sokmo</strong> is in development.
+        <span className="announce-more"> The first public release will be 1.0.</span>
       </span>
       <span className="announce-link">
         <span>
@@ -20,26 +23,29 @@ export function Announcement() {
   );
 }
 
+function RunsOn({ title, names }: { title: string; names: string[] }) {
+  return (
+    <div className="border-t border-line pt-5 max-sm:first:border-t-0">
+      <h2 className="mb-2.5 text-[15px] leading-[1.4] font-medium tracking-normal text-fg-subtle sm:mb-3.5 sm:text-[13px]">
+        {title}
+      </h2>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-fg-muted sm:gap-x-7 sm:gap-y-2.5 sm:text-[17px]">
+        {names.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Platforms() {
   return (
-    <section className="platforms wrap" aria-label="Where Sokmo runs">
-      <div>
-        <h2>For your own Ubuntu 24.04 or 26.04 server</h2>
-        <ul>
-          <li>DigitalOcean</li>
-          <li>Hetzner</li>
-          <li>AWS</li>
-          <li>Your own hardware</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Built for Laravel</h2>
-        <ul>
-          <li>Laravel PHP</li>
-          <li>Laravel for Rust</li>
-          <li>Laravel for Go</li>
-        </ul>
-      </div>
+    <section className="wrap grid gap-5 sm:grid-cols-2 sm:gap-px sm:pt-10" aria-label="Where Sokmo runs">
+      <RunsOn
+        title="For your own Ubuntu 24.04 or 26.04 server"
+        names={["DigitalOcean", "Hetzner", "AWS", "Your own hardware"]}
+      />
+      <RunsOn title="Built for Laravel" names={["Laravel PHP", "Laravel for Rust", "Laravel for Go"]} />
     </section>
   );
 }
@@ -49,252 +55,59 @@ const steps = [
     title: "Connect a server",
     text: "Run one command on a fresh Ubuntu server. Sokmo checks it, switches SSH to keys only and installs a database, Nginx or Caddy, and its signed agent.",
     visual: (
-      <div className="step-visual">
+      <>
         <Icon name="server" size={17} />
-        <span className="mono">sg-prod-1</span>
-        <span className="pill live">
-          <span aria-hidden="true" /> Ready
-        </span>
-      </div>
+        <span className="font-mono">sg-prod-1</span>
+        <Pill>Ready</Pill>
+      </>
     ),
   },
   {
     title: "Link a repository",
     text: "Pick a repository and branch. Sokmo reads what the app is and what it uses, fills in the form and writes a build file if the app needs one.",
     visual: (
-      <div className="step-visual">
+      <>
         <Github />
-        <span className="mono">acme/shop-api</span>
-        <span className="chip mono">main</span>
-      </div>
+        <span className="font-mono">acme/shop-api</span>
+        <span className="ml-auto rounded-md border border-line-strong px-2 py-0.5 font-mono text-[12px] text-fg-muted">
+          main
+        </span>
+      </>
     ),
   },
   {
     title: "Push to deploy",
     text: "GitHub Actions or your own server builds the release. Sokmo verifies it, migrates, switches traffic and checks /up. If the new release is at fault, the last good one comes back.",
     visual: (
-      <div className="step-visual">
-        <span className="pill live">
-          <span aria-hidden="true" /> Live
-        </span>
-        <span className="mono quiet">/up 200 · 59 ms</span>
-      </div>
+      <>
+        <Pill>Live</Pill>
+        <span className="font-mono text-fg-subtle">/up 200 · 59 ms</span>
+      </>
     ),
   },
 ];
 
 export function Steps() {
   return (
-    <section id="how" className="wrap how">
-      <h2 className="duo">
-        Start with one server. <span>Add more when you need them.</span>
-      </h2>
+    <section id="how" className="wrap pt-14 sm:pt-[clamp(72px,7vw,104px)]">
+      <SectionTitle then="Add more when you need them.">Start with one server.</SectionTitle>
       <FromOneServer />
-      <ol className="steps">
+      <ol className="mb-7 grid overflow-hidden rounded-[14px] border border-line lg:grid-cols-3">
         {steps.map((step, i) => (
-          <li key={step.title}>
-            <span className="step-number mono">0{i + 1}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-            {step.visual}
+          <li
+            key={step.title}
+            className="flex flex-col gap-2.5 p-5 not-first:border-t not-first:border-line sm:p-7 lg:not-first:border-t-0 lg:not-first:border-l"
+          >
+            <span className="font-mono text-[13px] text-accent">0{i + 1}</span>
+            <h3 className="text-[19px] font-[620] tracking-[-0.025em]">{step.title}</h3>
+            <p className="mb-2 max-w-[68ch] leading-[1.6] text-pretty text-fg-muted">{step.text}</p>
+            <div className="mt-auto flex min-h-13 items-center gap-2.5 rounded-[10px] border border-line bg-panel px-3.5 text-[14px]">
+              {step.visual}
+            </div>
           </li>
         ))}
       </ol>
-      <Link className="text-link" to="/get-started">
-        Read the full guide <Icon name="arrow" size={16} />
-      </Link>
-    </section>
-  );
-}
-
-const found = [
-  ["Laravel", "13"],
-  ["PHP", "8.5"],
-  ["Inertia with React", "npm"],
-  ["Queue and scheduler", "found"],
-] as const;
-
-// The end of security fixes, from php.net. The widths of the bars are in home.css.
-const phpVersions = [
-  ["8.6", 2030],
-  ["8.5", 2029],
-  ["8.4", 2028],
-  ["8.3", 2027],
-] as const;
-
-function PhpVersions() {
-  return (
-    <ul className="versions">
-      {phpVersions.map(([version, year]) => (
-        <li key={version}>
-          <span className="mono">PHP {version}</span>
-          <span className="bar" aria-hidden="true">
-            <span data-until={year} />
-          </span>
-          <span className="mono quiet">Dec {year}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// Who asks, for what, and whether Protection refuses it.
-const requests = [
-  ["A visitor", "/products", false],
-  ["A scanner", "/.env", true],
-  ["Too many sign-ins in a minute", "/login", true],
-  ["A script that says it is a photo", "/avatar", true],
-] as const;
-
-function Backups() {
-  return (
-    <div className="nights">
-      <ol>
-        <li>
-          <Icon name="database" size={18} /> shop <small>84 MB</small>
-        </li>
-        <li>
-          <Icon name="lock" size={18} /> Encrypted
-        </li>
-        <li>
-          <Icon name="bucket" size={18} /> Your bucket
-        </li>
-        <li className="tested">
-          <Icon name="shield" size={18} /> Restored <small>every table is there</small>
-        </li>
-      </ol>
-      <ul aria-label="A backup on each of 14 nights, two of them restored as a test">
-        {Array.from({ length: 14 }, (_, i) => (
-          <li key={i} data-tested={i % 7 === 6 || undefined}>
-            <Icon name={i % 7 === 6 ? "shield" : "check"} size={14} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// The days with a failed check, counted from the oldest.
-const watched = [
-  ["shop.example.com", "99.96%", [31, 67]],
-  ["api.example.com", "99.98%", [52]],
-] as const;
-
-function Uptime() {
-  return (
-    <div className="uptime">
-      {watched.map(([site, share, failed]) => (
-        <div key={site}>
-          <p>
-            <strong>{site}</strong>
-            <span className="pill live">
-              <span aria-hidden="true" /> Up
-            </span>
-            <span className="mono quiet">{share}</span>
-          </p>
-          <div className="days" aria-hidden="true">
-            {Array.from({ length: 90 }, (_, i) => (
-              <span key={i} data-failed={failed.some((day) => day === i) || undefined} />
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function Features() {
-  return (
-    <section id="features" className="wrap features">
-      <h2 className="duo">
-        Everything a Laravel app needs in production. <span>Without a single Dockerfile.</span>
-      </h2>
-      <div className="cells">
-        <article className="cell">
-          <h3>
-            <strong>Sokmo reads your repository.</strong> It sees the framework, its version and what
-            the app needs, so you have less to fill in.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · acme/shop</figcaption>
-            <ul className="found">
-              {found.map(([what, value]) => (
-                <li key={what}>
-                  <Icon name="check" size={15} />
-                  <span>{what}</span>
-                  <span className="mono quiet">{value}</span>
-                </li>
-              ))}
-            </ul>
-          </figure>
-        </article>
-        <article className="cell wide">
-          <h3>
-            <strong>Backups that are tested.</strong> Encrypted copies of your databases go to your own
-            S3-compatible bucket. Every week Sokmo restores the newest one as a test.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · the last 14 nights</figcaption>
-            <Backups />
-          </figure>
-        </article>
-        <article className="cell wide">
-          <h3>
-            <strong>Protection for each site.</strong> The web server turns away scanners and endless
-            password tries before they reach your app. Watch first, then turn it on.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · Protection is on, with Nginx</figcaption>
-            <ul className="guarded">
-              {requests.map(([who, what, refused]) => (
-                <li key={who} data-refused={refused || undefined}>
-                  <Icon name={refused ? "close" : "check"} size={15} />
-                  <span>{who}</span>
-                  <span className="mono quiet">{what}</span>
-                  <span>{refused ? "Refused" : "Let through"}</span>
-                </li>
-              ))}
-            </ul>
-          </figure>
-        </article>
-        <article className="cell">
-          <h3>
-            <strong>PHP for each site.</strong> Pick a version, and set memory, processes and upload
-            size. Sokmo tries a change beside the running site first.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Security fixes until</figcaption>
-            <PhpVersions />
-          </figure>
-        </article>
-        <article className="cell wide">
-          <h3>
-            <strong>Status pages for your visitors.</strong> Show uptime and incidents on your own
-            domain, with your own logo and colour.
-          </h3>
-          <figure className="cell-visual">
-            <figcaption>Example · last 90 days</figcaption>
-            <Uptime />
-          </figure>
-        </article>
-        <article className="cell">
-          <h3>
-            <strong>Alerts where your team already is.</strong> Failed deploys, sites that are down and
-            disks that fill up.
-          </h3>
-          <ul className="chips">
-            <li>Email</li>
-            <li>Slack</li>
-            <li>Discord</li>
-            <li>Telegram</li>
-            <li>Webhooks</li>
-          </ul>
-        </article>
-      </div>
-      <p className="also">
-        Also in Sokmo: Redis and Laravel Horizon, server metrics, logs, queues, environment and one-click
-        updates. <Link to="/docs">See the documentation</Link>
-      </p>
+      <TextLink to="/get-started">Read the full guide</TextLink>
     </section>
   );
 }
@@ -304,19 +117,22 @@ const guards = [
   ["One small, signed agent", "The panel's only root access. It accepts a fixed list of actions."],
   ["Keys only, checked first", "Sokmo confirms your key works before it turns password login off."],
   ["Passkeys and second factors", "Owners and admins sign in with a passkey or an authenticator code."],
-  ["Each site on its own", "Its own Unix user unless you choose to share one, with limits on memory and tasks. It cannot connect to the ports of another site."],
+  [
+    "Each site on its own",
+    "Its own Unix user unless you choose to share one, with limits on memory and tasks. It cannot connect to the ports of another site.",
+  ],
   ["Every action recorded", "People, agents and Sokmo itself, in the Diary."],
 ] as const;
 
 export function Guards() {
   return (
-    <ul className="guards">
+    <ul className="grid gap-5.5 max-lg:border-t max-lg:border-line max-lg:pt-7">
       {guards.map(([title, text]) => (
-        <li key={title}>
-          <Icon name="check" size={17} />
+        <li key={title} className="flex items-start gap-3">
+          <Icon name="check" size={17} className="mt-0.75 text-accent" />
           <div>
-            <strong>{title}</strong>
-            <span>{text}</span>
+            <strong className="mb-1 block font-semibold">{title}</strong>
+            <span className="leading-[1.55] text-pretty text-fg-muted">{text}</span>
           </div>
         </li>
       ))}
@@ -361,38 +177,43 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" className="wrap faq">
-      <h2 className="duo">
-        Questions, answered. <span>Anything else, ask on GitHub.</span>
-      </h2>
-      <div className="faq-list">
+    <section id="faq" className="wrap pt-14 sm:pt-[clamp(72px,7vw,104px)]">
+      <SectionTitle then="Anything else, ask on GitHub.">Questions, answered.</SectionTitle>
+      <div className="mb-7 border-t border-line">
         {faqs.map(([q, a]) => (
-          <details key={q}>
-            <summary>
+          <details
+            key={q}
+            className="group border-b border-line motion-safe:details-content:grid motion-safe:details-content:grid-rows-[0fr] motion-safe:details-content:transition-[grid-template-rows,content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-240 motion-safe:details-content:ease-(--ease) motion-safe:open:details-content:grid-rows-[1fr]"
+          >
+            <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-3.5 text-base font-[560] text-balance sm:text-[17px] [&::-webkit-details-marker]:hidden">
               {q}
-              <Icon name="plus" size={18} />
+              <Icon
+                name="plus"
+                size={18}
+                className="text-fg-subtle transition-transform duration-200 ease-(--ease) group-open:rotate-45"
+              />
             </summary>
-            <div className="faq-answer">
-              <p>{a}</p>
+            <div className="min-h-0 overflow-hidden">
+              <p className="mb-5.5 max-w-[68ch] leading-[1.65] text-pretty text-fg-muted">{a}</p>
             </div>
           </details>
         ))}
       </div>
-      <a className="text-link" href={repo + "/discussions"}>
-        Ask in GitHub Discussions <Icon name="arrow" size={16} />
-      </a>
+      <TextLink to={repo + "/discussions"}>Ask in GitHub Discussions</TextLink>
     </section>
   );
 }
 
+const inText = "text-fg underline underline-offset-4";
+
 export function CtaBand() {
   return (
-    <section className="cta-band">
+    <section className="mt-14 border-t border-line py-14 text-center sm:mt-[clamp(72px,8vw,112px)] sm:py-[clamp(80px,9vw,120px)]">
       <div className="wrap">
-        <h2>
+        <h2 className="mb-9 text-[clamp(34px,5vw,60px)] leading-[1.05] font-[680] tracking-[-0.04em] text-balance">
           Your servers. Your apps.
           <br />
-          <span>Deploys that check themselves.</span>
+          <span className="text-fg-subtle">Deploys that check themselves.</span>
         </h2>
         <div className="actions justify-center">
           <Link className="button primary" to="/get-started">
@@ -403,10 +224,17 @@ export function CtaBand() {
             View on GitHub
           </a>
         </div>
-        <p className="open">
-          Open source under the <a href={repo + "/blob/main/LICENSE"}>MIT licence</a>. See the{" "}
-          <a href={roadmap}>roadmap</a>.
-        </p>
+        <Lead quiet className="mt-7">
+          Open source under the{" "}
+          <a className={inText} href={repo + "/blob/main/LICENSE"}>
+            MIT licence
+          </a>
+          . See the{" "}
+          <a className={inText} href={roadmap}>
+            roadmap
+          </a>
+          .
+        </Lead>
       </div>
     </section>
   );
