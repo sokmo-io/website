@@ -1,4 +1,4 @@
-import { Icon } from "./icons";
+import { Icon, type IconName } from "./icons";
 
 const parts = [
   ["panel", "Panel"],
@@ -17,7 +17,10 @@ function ServerBox({
   className?: string;
 }) {
   return (
-    <ul aria-label={label} className={`grid gap-2 rounded-[14px] border border-line-strong bg-panel p-3.5 ${className}`}>
+    <ul
+      aria-label={label}
+      className={`grid gap-2 rounded-[14px] border border-line-strong bg-panel p-3.5 ${className}`}
+    >
       {runs.map(([icon, name]) => (
         <li
           key={name}
@@ -61,47 +64,39 @@ export function FromOneServer() {
   );
 }
 
+/** One machine, and what runs on it side by side. */
+function Machine({ name, runs }: { name: string; runs: readonly (readonly [IconName, string])[] }) {
+  return (
+    <figure className="grid gap-3.5 rounded-[14px] border border-line-strong bg-panel p-4">
+      <strong className="text-[14px] font-[560] text-fg-muted">{name}</strong>
+      <div className="grid auto-cols-fr grid-flow-col gap-2.5">
+        {runs.map(([icon, part]) => (
+          <span
+            key={part}
+            className="grid min-h-19 content-center justify-items-center gap-2 rounded-[10px] border border-line bg-raised px-1.5 py-2.5 text-center text-[15px] font-[560] sm:min-h-22"
+          >
+            <Icon name={icon} size={22} className="text-accent" /> {part}
+          </span>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 /** The panel, the apps and their database on one server. */
 export function OneServer() {
-  return (
-    <div className="pair-room">
-      <figure className="pair">
-        <div className="machine">
-          <strong>Your server</strong>
-          <div className="machine-parts">
-            <span>
-              <Icon name="panel" size={22} /> Panel
-            </span>
-            <span>
-              <Icon name="grid" size={22} /> Your apps
-            </span>
-            <span>
-              <Icon name="database" size={22} /> Database
-            </span>
-          </div>
-        </div>
-      </figure>
-    </div>
-  );
+  return <Machine name="Your server" runs={parts} />;
 }
 
 /** The panel with demo data, on the computer of the reader. */
 export function OwnComputer() {
   return (
-    <div className="pair-room">
-      <figure className="pair">
-        <div className="machine">
-          <strong>Your computer</strong>
-          <div className="machine-parts">
-            <span>
-              <Icon name="panel" size={22} /> Panel
-            </span>
-            <span>
-              <Icon name="server" size={22} /> Demo data
-            </span>
-          </div>
-        </div>
-      </figure>
-    </div>
+    <Machine
+      name="Your computer"
+      runs={[
+        ["panel", "Panel"],
+        ["server", "Demo data"],
+      ]}
+    />
   );
 }
