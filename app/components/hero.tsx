@@ -1,9 +1,7 @@
 import { Fragment, useEffect } from "react";
-import { Link } from "react-router";
 import { image } from "~/images";
-import { repo } from "~/seo";
-import { themes } from "~/theme";
-import { Github, Icon } from "./icons";
+import { shownIn, themes } from "~/theme";
+import { StartButtons } from "./section";
 
 // Routes terminate on the product frame. Each side uses the same pitch and via sizes.
 function Traces() {
@@ -82,14 +80,13 @@ export function screenshotSet(device: "phone" | "desktop", theme: "light" | "dar
 }
 
 const frame = "absolute block border border-line-strong bg-raised p-1.75";
-const only = { dark: "light:hidden", light: "dark:hidden" };
 
 // Both themes are in the page, and CSS shows one. A lazy picture that is not shown is not loaded.
 function Screens() {
   return themes.map((theme) => (
     <Fragment key={theme}>
       <picture
-        className={`${frame} ${only[theme]} left-0 w-[94%] rounded-[20px] shadow-[0_16px_48px_#0002,inset_0_1px_#ffffff0a] max-md:inset-0 max-md:w-full max-md:overflow-hidden max-md:rounded-t-[32px] max-md:rounded-b-none max-md:mask-b-from-70% max-md:mask-b-to-100%`}
+        className={`${frame} ${shownIn[theme]} left-0 w-[94%] rounded-[20px] shadow-[0_16px_48px_#0002,inset_0_1px_#ffffff0a] max-md:inset-0 max-md:w-full max-md:overflow-hidden max-md:rounded-t-[32px] max-md:rounded-b-none max-md:mask-b-from-70% max-md:mask-b-to-100%`}
       >
         <source
           media="(max-width: 767px)"
@@ -111,7 +108,7 @@ function Screens() {
         />
       </picture>
       <picture
-        className={`${frame} ${only[theme]} top-[20%] right-0 w-[24%] rounded-[32px] shadow-[0_16px_48px_#0004,inset_0_1px_#ffffff15] max-md:hidden`}
+        className={`${frame} ${shownIn[theme]} top-[20%] right-0 w-[24%] rounded-[32px] shadow-[0_16px_48px_#0004,inset_0_1px_#ffffff15] max-md:hidden`}
       >
         <img
           className="w-full rounded-[25px] outline-1 outline-line"
@@ -151,16 +148,7 @@ export function Hero() {
           Sokmo is an open-source server panel for Laravel in PHP, Rust and Go. It rolls back a broken release
           automatically.
         </p>
-        <div className="actions justify-center [--wait:180ms] max-md:mx-auto max-md:w-[min(95%,430px)] entering:animate-rise">
-          <Link className="button primary" to="/get-started">
-            Get started
-            <Icon name="arrow" size={17} />
-          </Link>
-          <a className="button" href={repo}>
-            <Github />
-            View on GitHub
-          </a>
-        </div>
+        <StartButtons arrow className="[--wait:180ms] max-md:w-[min(95%,430px)] entering:animate-rise" />
         <div className="relative mx-auto mt-8 h-[clamp(112px,100svh_-_562px,300px)] w-[min(84%,355px)] md:mt-17 md:aspect-[2.05] md:h-auto md:w-auto entering:animate-[rise_740ms_var(--ease)_260ms_backwards]">
           <svg
             className="absolute -top-7.5 left-1/2 h-auto w-screen max-w-135 -translate-x-1/2 text-[color-mix(in_srgb,var(--brand)_30%,var(--bg))] md:hidden"

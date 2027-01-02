@@ -50,7 +50,7 @@
 | `app/snippets/*.mdx` | Code samples used on designed pages, highlighted at build time |
 | `app/components/` | Header, footer, sections, diagrams and the interactive examples |
 | `app/seo.ts` | Titles, descriptions, canonical URLs, Open Graph, Twitter cards and JSON-LD |
-| `app/app.css`, `app/routes/*.css` | Styles, on top of Tailwind CSS 4 |
+| `app/app.css` | The theme for Tailwind CSS 4 and the defaults of plain elements. All other styles are classes next to the markup |
 | `public/` | Images, icons, `robots.txt`, the web manifest and Cloudflare `_headers` |
 | `public/install.sh` | What `curl -fsSL https://sokmo.io/install.sh \| sudo bash` runs. It finds the newest panel release and starts the installer of that release. `npm test` tries it |
 | `scripts/static.mjs` | Runs after the build: writes `sitemap.xml`, `llms.txt`, the Markdown of each guide and the Content Security Policy hashes |

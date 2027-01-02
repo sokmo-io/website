@@ -5,7 +5,7 @@ import { Footer } from "~/components/sections";
 import entries from "~/changelog.json";
 import { image } from "~/images";
 import { breadcrumbs, pageMeta, repo, roadmap } from "~/seo";
-import { themes } from "~/theme";
+import { shownIn, themes } from "~/theme";
 
 type Change = [kind: string, text: string, pull?: number];
 interface Entry {
@@ -53,7 +53,7 @@ const day = new Intl.DateTimeFormat("en-GB", {
 function Picture({ name, alt, size, phone }: NonNullable<Entry["image"]>) {
   const file = (theme: string, phone = "") => image(`changelog/${name}${phone}-${theme}.webp`);
   return themes.map((theme) => (
-    <picture key={theme} className={"only-" + theme}>
+    <picture key={theme} className={shownIn[theme]}>
       <source media="(max-width: 600px)" srcSet={file(theme, "-phone")} width={phone[0]} height={phone[1]} />
       <img
         className="mt-6 block h-auto w-full rounded-xl ring ring-line shadow-[0_14px_34px_-18px_#0007]"

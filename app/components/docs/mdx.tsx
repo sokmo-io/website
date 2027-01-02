@@ -8,7 +8,6 @@ export const mainText = "min-w-0 text-[16.5px]/[1.72] wrap-anywhere max-md:text-
 export const pageTitle = "text-[clamp(30px,3vw,40px)]/[1.12] font-[660] tracking-[-0.04em]";
 export const lede = "mt-3 max-w-[62ch] text-lg/[1.55] text-fg-muted max-md:mt-2.25 max-md:text-[16.5px]";
 export const articleLink = "font-[520] text-accent underline decoration-accent/45 underline-offset-4";
-export const articleCode = "[&>.code:not(.code-named)]:my-[1.1em] [&>.code-named]:my-[1.3em]";
 
 export function ArticleEnd({ children, links }: { children: ReactNode; links?: ReactNode }) {
   return (
@@ -35,12 +34,12 @@ function Callout({ type = "note", children }: { type?: "note" | "warning"; child
       role="note"
       className={`my-6 flex gap-3.25 rounded-xl border px-4.5 py-4 text-[15.5px]/[1.62]
         max-md:gap-2.75 max-md:px-3.75 max-md:py-3.5 max-md:text-[15px]
-        ${warning ? "border-(--warn)/32 bg-(--warn)/7" : "border-accent/26 bg-accent/6"}`}
+        ${warning ? "border-warn/32 bg-warn/7" : "border-accent/26 bg-accent/6"}`}
     >
       <Icon
         name={warning ? "warning" : "info"}
         size={19}
-        className={`mt-0.75 ${warning ? "text-(--warn)" : "text-accent"}`}
+        className={`mt-0.75 ${warning ? "text-warn" : "text-accent"}`}
       />
       <div className="min-w-0 [&>p]:mt-0.75 [&>p+p]:mt-2.25">
         <strong className={strong}>{warning ? "Warning" : "Note"}</strong>

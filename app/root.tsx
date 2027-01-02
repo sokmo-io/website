@@ -4,6 +4,7 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 import type { Route } from "./+types/root";
 import "./app.css";
 import { useSectionLinks } from "./components/anchors";
+import { TextLink } from "./components/text-link";
 import { followChoice, themeScript } from "./theme";
 
 export const meta: Route.MetaFunction = () => [{ title: "Sokmo" }];
@@ -39,7 +40,10 @@ export default function App() {
   useEffect(followChoice, []);
   return (
     <>
-      <a className="skip" href="#main">
+      <a
+        className="fixed top-3 left-3 z-5 -translate-y-[160%] bg-raised px-4.5 py-3 focus:translate-y-0"
+        href="#main"
+      >
         Skip to content
       </a>
       <Outlet />
@@ -52,9 +56,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <main id="main" className="wrap py-24">
       <h1 className="text-4xl mb-6">{missing ? "Page not found" : "Unable to load this page"}</h1>
-      <a className="text-link" href="/">
-        Return to Sokmo
-      </a>
+      <TextLink to="/">Return to Sokmo</TextLink>
     </main>
   );
 }

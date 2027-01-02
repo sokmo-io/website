@@ -1,11 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link, Outlet, useParams } from "react-router";
 import { BottomSheet, openSheet } from "~/components/docs/dialog";
 import { GuideMenu, Guides } from "~/components/docs/guides";
 import { mainText } from "~/components/docs/mdx";
 import { SearchButton, SearchProvider } from "~/components/docs/search";
 import { ContentsSidebar, sidebar, TableOfContents, useCurrentHeading } from "~/components/docs/toc";
-import { ThemeSwitch } from "~/components/header";
+import { Button } from "~/components/button";
+import { TopBar } from "~/components/header";
+import { ThemeSwitch } from "~/components/theme-switch";
 import { Brand, Github, Icon } from "~/components/icons";
 import { Footer } from "~/components/sections";
 import { pages } from "~/docs/library";
@@ -16,11 +18,8 @@ const barButton = "flex h-11.5 min-w-0 items-center gap-1.75 text-fg-subtle";
 
 function DocsNavigation() {
   return (
-    <div
-      className={`${wide} flex h-(--bar-height) items-center gap-3.5 max-md:gap-2.5
-          [&>.brand]:w-26 max-md:[&>.brand]:w-24.5 max-[23.75rem]:[&>.theme-switch]:-mr-2.75`}
-    >
-      <Brand />
+    <div data-docs-bar className={`${wide} flex h-(--bar-height) items-center gap-3.5 max-md:gap-2.5`}>
+      <Brand className="w-24.5 md:w-26" />
       <Link
         to="/docs"
         className="inline-flex h-6 flex-none items-center rounded-[7px] bg-fg/7 px-2.25 text-[13px] font-[560] text-fg-muted"
@@ -28,7 +27,7 @@ function DocsNavigation() {
         Docs
       </Link>
       <SearchButton placement="header">Search the docs</SearchButton>
-      <ThemeSwitch />
+      <ThemeSwitch className="max-[23.75rem]:-mr-2.75" />
       <a
         href={repo}
         className="inline-flex min-h-10 items-center gap-2 px-2 text-[14.5px] font-medium text-fg-muted pointer-fine:hover:text-fg
@@ -38,9 +37,9 @@ function DocsNavigation() {
         <Github />
         <span className="max-md:hidden">GitHub</span>
       </a>
-      <Link to="/get-started" className="button primary small min-h-9.5 px-3.75 text-[14.5px] max-md:hidden">
+      <Button primary small to="/get-started" className="max-md:hidden">
         Get started
-      </Link>
+      </Button>
     </div>
   );
 }
@@ -52,20 +51,12 @@ export default function Docs() {
   const page = pages.find((one) => one.slug === slug);
   const headings = page?.headings ?? noHeadings;
   const current = useCurrentHeading(headings);
-  const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const contents = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    const update = () => header.current!.classList.toggle("scrolled", window.scrollY > 0);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
   return (
     <SearchProvider>
-      <header ref={header} className="top docs-top border-b-line">
+      <TopBar lined>
         <DocsNavigation />
         <div className="border-t border-line text-[14px] docs:hidden">
           <div className={`${wide} flex h-11.5 items-center justify-between gap-3.5`}>
@@ -94,7 +85,7 @@ export default function Docs() {
             )}
           </div>
         </div>
-      </header>
+      </TopBar>
       <div
         className={`${wide} grid justify-between gap-x-[clamp(36px,5vw,84px)] pt-10 pb-24
         max-docs:grid-cols-[minmax(0,760px)] max-docs:justify-center max-docs:pt-7.5 max-docs:pb-18

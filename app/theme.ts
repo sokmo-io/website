@@ -2,6 +2,9 @@
 export const themeColor = { dark: "#080a0c", light: "#fcfdfd" };
 
 export const themes = ["dark", "light"] as const;
+
+/** The class of a part that belongs to one theme only. Both stand in the page, so the first paint is right. */
+export const shownIn = { dark: "light:hidden", light: "dark:hidden" };
 type Theme = (typeof themes)[number];
 
 /** The browser takes the first colour that fits, so the one of a choice stands before those of the device. */

@@ -1,5 +1,6 @@
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
+import { Button } from "~/components/button";
 import { groupIcon, pages } from "~/docs/library";
 import { createSearch, mark, type Hit } from "~/docs/search";
 import { repo } from "~/seo";
@@ -160,10 +161,10 @@ function NoResults({ asked }: { asked: string }) {
       <Icon name="search" size={24} className="mb-1.5 text-fg-subtle" />
       <strong>Nothing found for “{asked}”</strong>
       <p className="text-[14.5px] text-fg-muted">Try fewer or shorter words, or ask the community.</p>
-      <a className="button mt-3 min-h-10.5 px-4.5 text-[14.5px]" href={repo + "/discussions"}>
+      <Button small className="mt-3" to={repo + "/discussions"}>
         Ask on GitHub
         <Icon name="external" size={16} />
-      </a>
+      </Button>
     </div>
   );
 }

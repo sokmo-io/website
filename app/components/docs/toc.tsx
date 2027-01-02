@@ -62,26 +62,38 @@ export function ContentsSidebar({ children, ...props }: ContentsProps & { childr
   );
 }
 
-const link =
-  "block min-h-0 leading-[1.4] focus-visible:-outline-offset-2 aria-[current]:text-accent aria-[current]:font-[560]";
+const places = {
+  sidebar: {
+    list: "gap-0 border-l border-line text-[14px]",
+    link: "-ml-px block border-l border-transparent py-1.25 pl-4 aria-[current]:border-accent aria-[current]:text-accent",
+    inner: "pl-7.5",
+  },
+  sheet: {
+    list: "gap-0 text-[15.5px]",
+    link: "block rounded-[9px] px-3 py-2.75 aria-[current]:bg-accent/11 aria-[current]:text-accent",
+    inner: "pl-7",
+  },
+  /* Beside the page when it is wide, and in columns above it when not. Only beside it does the place change. */
+  page: {
+    list: "-ml-3 grid-cols-2 gap-0.5 self-start text-[14.5px] md:max-lg:grid-cols-4 lg:sticky lg:top-(--anchor-offset) lg:grid-cols-1",
+    link: "flex min-h-11 items-center rounded-[9px] px-3 not-aria-[current]:hover:bg-fg/7 lg:min-h-9 lg:aria-[current]:bg-accent/11 lg:aria-[current]:text-accent max-lg:aria-[current]:font-medium",
+    inner: "pl-7",
+  },
+};
 
 export function TableOfContents({
   headings,
   current,
   label,
   placement,
-}: ContentsProps & { placement?: "sidebar" | "sheet" }) {
-  const sheet = placement === "sheet";
-  const layout = sheet ? "text-[15.5px]" : "border-l border-line text-[14px]";
-  const item = sheet
-    ? "rounded-[9px] px-3 py-2.75 [&.h3]:pl-7 aria-[current]:bg-accent/11"
-    : "-ml-px border-l border-transparent py-1.25 pl-4 [&.h3]:pl-7.5 aria-[current]:border-accent";
+}: ContentsProps & { placement: keyof typeof places }) {
+  const { list, link, inner } = places[placement];
   return (
-    <nav className={placement ? `grid content-start gap-0 ${layout}` : "toc"} aria-label={label}>
+    <nav className={`grid content-start font-medium text-fg-muted ${list}`} aria-label={label}>
       {headings.map((heading) => (
         <a
           key={heading.id}
-          className={placement ? `${heading.level} ${link} ${item}` : heading.level}
+          className={`leading-[1.4] focus-visible:-outline-offset-2 aria-[current]:font-[560] ${link} ${heading.level === "h3" ? inner : ""}`}
           href={"#" + heading.id}
           aria-current={heading.id === current ? "location" : undefined}
         >

@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { Button } from "~/components/button";
+import { TextLink } from "~/components/text-link";
 import { logos, marks, pictures, pitu, zip, type Logo } from "~/brand";
 import { TableOfContents, useCurrentHeading } from "~/components/docs/toc";
 import { Header } from "~/components/header";
@@ -7,7 +9,7 @@ import { Icon } from "~/components/icons";
 import { Footer } from "~/components/sections";
 import { image } from "~/images";
 import { breadcrumbs, pageMeta, repo } from "~/seo";
-import { themes } from "~/theme";
+import { shownIn, themes } from "~/theme";
 
 const title = "Brand · Sokmo";
 const description = "The logo, the colours and the name of Sokmo, and how to use them.";
@@ -100,7 +102,7 @@ function Themed({
       {themes.map((theme) => (
         <img
           key={theme}
-          className={`only-${theme} ${className}`}
+          className={`${shownIn[theme]} ${className}`}
           src={`/brand/sokmo-${file}-on-${theme}.svg`}
           width={size[0]}
           height={size[1]}
@@ -127,7 +129,7 @@ const downloadLayout = {
 const hideDownloadIcon = {
   wide: "max-[22.5rem]:hidden",
   marks: "max-md:hidden",
-  rows: "max-[67.5rem]:hidden",
+  rows: "max-lg:hidden",
   shots: "",
 };
 
@@ -758,10 +760,10 @@ function Licence() {
         </Link>
         .
       </p>
-      <a className="button small flex-none" href={repo + "/discussions"}>
+      <Button small className="flex-none" to={repo + "/discussions"}>
         Ask on GitHub
         <Icon name="external" size={15} />
-      </a>
+      </Button>
     </div>
   );
 }
@@ -833,10 +835,10 @@ function BrandHeader() {
         className="grid justify-items-end gap-2.5 text-[13.5px] text-fg-subtle
           max-md:justify-items-stretch max-md:text-center"
       >
-        <a className="button primary" href={"/brand/" + zip.file} download>
+        <Button primary to={"/brand/" + zip.file} download>
           <Icon name="download" size={18} />
           Download everything
-        </a>
+        </Button>
         <span>ZIP, {zip.size}, with every logo and picture</span>
       </p>
       <div
@@ -866,15 +868,6 @@ function BrandHeader() {
 }
 
 // The shared table of contents is sticky and highlights the current section only on wide screens.
-const toc = `[&>.toc]:-ml-3 [&>.toc]:grid [&>.toc]:self-start [&>.toc]:gap-0.5 [&>.toc]:text-[14.5px]
-  min-[67.5rem]:[&>.toc]:sticky min-[67.5rem]:[&>.toc]:top-(--anchor-offset)
-  md:max-[67.5rem]:[&>.toc]:grid-cols-4 max-md:[&>.toc]:grid-cols-2`;
-const tocLinks = `[&>.toc_a]:rounded-[9px] [&>.toc_a]:px-3 [&>.toc_a]:min-h-11
-  min-[67.5rem]:[&>.toc_a]:min-h-9 min-[67.5rem]:[&>.toc_a[aria-current]]:bg-accent/11
-  min-[67.5rem]:[&>.toc_a[aria-current]]:text-accent
-  max-[67.5rem]:[&>.toc_a[aria-current]]:text-inherit max-[67.5rem]:[&>.toc_a[aria-current]]:[font-weight:inherit]
-  [&>.toc_a:not([aria-current])]:pointer-fine:hover:bg-fg/7`;
-
 const sectionHeading = `${subheading} -mb-1.5 max-md:-mb-0.5`;
 const laterHeading = `${sectionHeading} mt-5 max-md:mt-2.5`;
 
@@ -892,11 +885,11 @@ export default function BrandPage() {
       >
         <BrandHeader />
         <div
-          className={`${toc} ${tocLinks} mt-18 grid grid-cols-[150px_minmax(0,1fr)] gap-14
-            max-[67.5rem]:grid-cols-1 md:max-[67.5rem]:mt-6
+          className={`mt-18 grid grid-cols-[150px_minmax(0,1fr)] gap-14
+            max-lg:grid-cols-1 md:max-lg:mt-6
             max-md:mt-2 max-md:gap-8`}
         >
-          <TableOfContents headings={headings} current={current} label="On this page" />
+          <TableOfContents headings={headings} current={current} label="On this page" placement="page" />
           <div className="grid gap-22 max-md:gap-8.5">
             <Section
               id="logo"
@@ -955,9 +948,9 @@ export default function BrandPage() {
               text="The web server we write in Rust, for Sokmo and on its own. It is still experimental. Around its logo, keep the height of the t empty. Smallest size: 20 px tall, the icon 16 px."
             >
               <Tiles items={pitu} kind="rows" />
-              <a className="text-link justify-self-start gap-1.75" href="https://pitu.sokmo.io">
-                Visit pitu.sokmo.io <Icon name="arrow" size={16} />
-              </a>
+              <p>
+                <TextLink to="https://pitu.sokmo.io">Visit pitu.sokmo.io</TextLink>
+              </p>
             </Section>
 
             <Section

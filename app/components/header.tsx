@@ -1,175 +1,34 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { Brand, Github, Icon } from "./icons";
-import { repo, roadmap } from "~/seo";
-import { switchTheme } from "~/theme";
+import { repo } from "~/seo";
+import { Button } from "./button";
+import { Brand, Github } from "./icons";
+import { Menu, sections } from "./menu";
+import { ThemeSwitch } from "./theme-switch";
 
-// Two bars that turn into an X. The header shows it closed; the menu's own copy starts closed
-// and turns, so the button seems to morph in place.
-function MenuIcon() {
+/** The bar that stays at the top. A blur behind it costs a phone work on every frame, so only wide pages have one. */
+export function TopBar({
+  ref,
+  lined,
+  children,
+}: {
+  ref?: Ref<HTMLElement>;
+  lined?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <span className="menu-icon" aria-hidden="true">
-      <i />
-      <i />
-    </span>
+    <header
+      ref={ref}
+      className={`sticky top-0 z-4 border-b bg-canvas lg:bg-canvas/86 lg:backdrop-blur-lg ${lined ? "border-line" : "border-transparent data-scrolled:border-line"}`}
+    >
+      {children}
+    </header>
   );
 }
 
-/** Shows the sun in the dark and the moon in the light. CSS decides which, so the first paint is right. */
-export function ThemeSwitch() {
-  return (
-    <button type="button" className="theme-switch" onClick={switchTheme}>
-      <span className="only-dark">
-        <Icon name="sun" size={20} />
-        <span className="sr-only">Switch to light mode</span>
-      </span>
-      <span className="only-light">
-        <Icon name="moon" size={20} />
-        <span className="sr-only">Switch to dark mode</span>
-      </span>
-    </button>
-  );
-}
-
-const CLOSE_MS = 220;
-
-function Sheet({ label, children }: { label: string; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const location = useLocation();
-  useEffect(() => {
-    const dialog = ref.current!;
-    const desktop = matchMedia("(min-width: 901px)");
-    const close = () => dialog.close();
-    close();
-    desktop.addEventListener("change", close);
-    return () => desktop.removeEventListener("change", close);
-  }, [location]);
-
-  // The panel folds back up before the dialog closes.
-  function closeAnimated() {
-    const dialog = ref.current!;
-    if (!dialog.open || dialog.dataset.closing !== undefined) return;
-    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    dialog.dataset.closing = "";
-    window.setTimeout(
-      () => {
-        delete dialog.dataset.closing;
-        dialog.close();
-      },
-      instant ? 0 : CLOSE_MS,
-    );
-  }
-
-  return (
-    <>
-      <button
-        type="button"
-        className="sheet-trigger"
-        aria-label={label}
-        aria-haspopup="dialog"
-        onClick={(event) => {
-          // Safari doesn't focus a tapped button. Give showModal a focus return target.
-          event.currentTarget.focus({ preventScroll: true });
-          const dialog = ref.current!;
-          // Open under the bar's current position, so the bar (and the announcement above it at
-          // the top of the page) stays where it is.
-          const bar = event.currentTarget.closest("header")!.getBoundingClientRect();
-          dialog.style.setProperty("--menu-top", Math.max(0, bar.top) + "px");
-          dialog.showModal();
-        }}
-      >
-        <MenuIcon />
-      </button>
-      <dialog
-        ref={ref}
-        className="menu"
-        aria-label={label}
-        onCancel={(event) => {
-          event.preventDefault();
-          closeAnimated();
-        }}
-        onClick={(event) => {
-          if ((event.target as Element).closest("a")) event.currentTarget.close();
-          else if (event.target === event.currentTarget) closeAnimated();
-        }}
-      >
-        <div className="sheet-body" tabIndex={-1} autoFocus>
-          <div className="sheet-head">
-            <div className="sheet-pad">
-              <Brand />
-              <ThemeSwitch />
-              <button type="button" className="sheet-close" aria-label="Close menu" onClick={closeAnimated}>
-                <MenuIcon />
-              </button>
-            </div>
-          </div>
-          <div className="sheet-panel">
-            <div className="sheet-content sheet-pad">{children}</div>
-            <div className="sheet-actions sheet-pad">
-              <NavLink className="button primary" to="/get-started">
-                Get started
-              </NavLink>
-              <a className="button" href={repo}>
-                <Github /> GitHub
-              </a>
-              <p className="sheet-status">
-                <span aria-hidden="true" /> In development
-              </p>
-            </div>
-          </div>
-        </div>
-      </dialog>
-    </>
-  );
-}
-
-const sections = [
-  ["features", "Features"],
-  ["deploy", "Deploys"],
-  ["security", "Security"],
-  ["faq", "FAQ"],
-];
-
-function MenuGroups({ current }: { current: string }) {
-  const groups: [string, [string, string][]][] = [
-    ["Product", sections.map(([id, title]) => ["/#" + id, title])],
-    [
-      "Resources",
-      [
-        ["/docs", "Documentation"],
-        [roadmap, "Roadmap"],
-        ["/changelog", "Changelog"],
-      ],
-    ],
-  ];
-  return (
-    <nav aria-label="Main menu" className="menu-groups">
-      {groups.map(([title, items]) => (
-        <div key={title} className="menu-group">
-          <h2>{title}</h2>
-          {items.map(([href, label]) =>
-            href.startsWith("/") && !href.includes("#") ? (
-              <NavLink key={href} to={href} className="menu-row">
-                {label}
-                <Icon name="chevron" size={18} />
-              </NavLink>
-            ) : (
-              <a
-                key={href}
-                href={href}
-                className="menu-row"
-                aria-current={href === "/#" + current ? "location" : undefined}
-              >
-                {label}
-                <Icon name={href.startsWith("http") ? "external" : "chevron"} size={18} />
-              </a>
-            ),
-          )}
-        </div>
-      ))}
-    </nav>
-  );
-}
+// A highlight answers at once and leaves slowly.
+const link =
+  "inline-flex min-h-11 items-center transition-colors duration-160 ease-out hover:text-fg hover:duration-0 aria-[current]:text-accent";
 
 export function Header() {
   const header = useRef<HTMLElement>(null);
@@ -178,7 +37,7 @@ export function Header() {
 
   useEffect(() => {
     const bar = header.current!;
-    const update = () => bar.classList.toggle("scrolled", window.scrollY > 0);
+    const update = () => bar.toggleAttribute("data-scrolled", window.scrollY > 0);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -211,34 +70,46 @@ export function Header() {
     };
   }, [pathname]);
 
-  const links = (label: string) => (
-    <nav aria-label={label}>
-      {sections.map(([id, title]) => (
-        <a key={id} href={"/#" + id} aria-current={id === current ? "location" : undefined}>
-          {title}
-        </a>
-      ))}
-      <Link to="/docs">Docs</Link>
-      <NavLink to="/changelog">Changelog</NavLink>
-    </nav>
-  );
-
   return (
-    <header ref={header} className="top">
-      <div className="wrap flex items-center justify-between">
+    <TopBar ref={header}>
+      <div className="wrap relative flex h-(--bar-height) items-center justify-between gap-3 lg:gap-4.5">
         <Brand />
-        {links("Main")}
-        <ThemeSwitch />
-        <a href={repo} className="repo-link header-gh" aria-label="Sokmo on GitHub">
+        {/* In the middle of the page, however wide the logo and the buttons beside it are. */}
+        <nav
+          aria-label="Main"
+          className="absolute left-1/2 flex -translate-x-1/2 items-center gap-[clamp(18px,2.5vw,36px)] text-[15px] font-medium whitespace-nowrap text-fg-muted max-lg:hidden"
+        >
+          {sections.map(([id, title]) => (
+            <a
+              key={id}
+              href={"/#" + id}
+              className={link}
+              aria-current={id === current ? "location" : undefined}
+            >
+              {title}
+            </a>
+          ))}
+          <Link to="/docs" className={link}>
+            Docs
+          </Link>
+          <NavLink to="/changelog" className={link}>
+            Changelog
+          </NavLink>
+        </nav>
+        <ThemeSwitch className="ml-auto" />
+        <a
+          href={repo}
+          className={`${link} -ml-4.5 w-11 justify-center text-fg-muted max-lg:hidden`}
+          aria-label="Sokmo on GitHub"
+        >
           <Github />
         </a>
-        <NavLink className="button primary small" to="/get-started">
+        {/* The page and the menu have this button too, and two alike on one small screen say nothing more. */}
+        <Button primary small to="/get-started" className="max-lg:hidden">
           Get started
-        </NavLink>
-        <Sheet label="Main menu">
-          <MenuGroups current={current} />
-        </Sheet>
+        </Button>
+        <Menu current={current} />
       </div>
-    </header>
+    </TopBar>
   );
 }
