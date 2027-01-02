@@ -7,12 +7,15 @@
   --color-panel: var(--panel);
   --color-raised: var(--raised);
   --color-fg: var(--ink);
+  --color-prose: color-mix(in srgb, var(--ink) 58%, var(--muted));
   --color-fg-muted: var(--muted);
   --color-fg-subtle: var(--quiet);
   --color-line: var(--edge);
   --color-line-strong: var(--line);
   --color-accent: var(--accent);
   --font-mono: var(--mono);
+  /* From here on a guide has its list of guides on the left and its contents on the right. */
+  --breakpoint-docs: 71.3125rem;
 
   /* How the first screen of the front page comes in: the words, the current to the panel, then the panel.
      All of it ends within a second. --wait is set beside the class. */
@@ -895,6 +898,18 @@
   @media (min-width: 620px) and (max-width: 900px) {
     .footer-top {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+@layer components {
+  /* The docs header sets scroll offsets on the root, outside the route's markup. */
+  :root:has(.docs-top) {
+    --bar-height: 64px;
+    --anchor-offset: 88px;
+    @variant max-docs {
+      --bar-height: 58px;
+      --anchor-offset: 122px;
     }
   }
 }

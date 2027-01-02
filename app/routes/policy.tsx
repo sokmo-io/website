@@ -1,17 +1,23 @@
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { BottomSheet, openSheet } from "~/components/docs/dialog";
-import { components } from "~/components/docs/mdx";
-import { SearchButton, SearchProvider, Shortcut } from "~/components/docs/search";
-import { TableOfContents, useCurrentHeading } from "~/components/docs/toc";
+import {
+  ArticleEnd,
+  articleCode,
+  articleLink,
+  lede,
+  mainText,
+  pageTitle,
+  policyComponents,
+} from "~/components/docs/mdx";
+import { SearchButton, SearchProvider } from "~/components/docs/search";
+import { ContentsSidebar, sidebar, useCurrentHeading } from "~/components/docs/toc";
 import { Header } from "~/components/header";
 import { Icon } from "~/components/icons";
 import { Footer } from "~/components/sections";
 import { malay, policies } from "~/policies/library";
 import { breadcrumbs, canonical, pageMeta, repo } from "~/seo";
 import type { Route } from "./+types/policy";
-import "./docs.css";
-import "./policy.css";
 
 const find = (pathname: string) => {
   const path = pathname.replace(/\/$/, "");
@@ -36,40 +42,39 @@ export function meta({ location }: Route.MetaArgs) {
   ];
 }
 
-function InShort({ title = "In short", children }: { title?: string; children: ReactNode }) {
-  return (
-    <div className="in-short">
-      <strong>{title}</strong>
-      {children}
-    </div>
-  );
-}
-
 function Actions() {
   return (
-    <p className="policy-actions">
-      <a className="button primary" href={repo + "/security/advisories/new"}>
+    <p className="my-[1.1em] flex flex-wrap items-center gap-x-5 gap-y-3 text-[14.5px]/normal text-prose">
+      <a className="button primary max-md:w-full" href={repo + "/security/advisories/new"}>
         <Icon name="lock" size={18} />
         Report in private
       </a>
-      <span>Opens a form on GitHub. Only you and the maintainers can read it. You need a GitHub account.</span>
+      <span className="flex-[1_1_240px] text-fg-subtle">
+        Opens a form on GitHub. Only you and the maintainers can read it. You need a GitHub account.
+      </span>
     </p>
   );
 }
 
-function Policies({ label }: { label: string }) {
+function Policies({ label, sheet = false }: { label: string; sheet?: boolean }) {
+  const link = `flex items-center gap-2.75 rounded-[9px] aria-[current]:bg-accent/11 aria-[current]:font-[560]
+    aria-[current]:text-accent not-aria-[current]:pointer-fine:hover:bg-fg/7
+    ${sheet ? "min-h-12 px-3" : "min-h-9.5 px-2.5"}`;
   return (
-    <nav className="paper-list" aria-label={label}>
+    <nav
+      className={`grid content-start gap-0.5 ${sheet ? "text-[16px]" : "text-[14.5px] max-docs:hidden"}`}
+      aria-label={label}
+    >
       {policies.map((one) => (
-        <NavLink key={one.path} to={one.path}>
+        <NavLink className={link} key={one.path} to={one.path}>
           <Icon name={one.icon} size={17} />
           {one.title}
         </NavLink>
       ))}
-      <a href={repo + "/blob/main/LICENSE"}>
+      <a className={link} href={repo + "/blob/main/LICENSE"}>
         <Icon name="book" size={17} />
         Licence
-        <Icon name="external" size={14} />
+        <Icon className="ml-auto text-fg-subtle" name="external" size={14} />
       </a>
     </nav>
   );
@@ -77,78 +82,103 @@ function Policies({ label }: { label: string }) {
 
 const starts = policies.map(({ path, title }) => ({ path, title, section: "Legal" }));
 
-const parts = { ...components, InShort, Actions };
+const parts = { ...policyComponents, Actions };
 
 const day = (date: string, language: string) =>
   new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
 
+function PolicyDetails({ page }: { page: ReturnType<typeof find> }) {
+  const { path, updated } = page;
+  const ms = page === malay;
+  return (
+    <p className="mt-4.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[14.5px]/normal text-fg-subtle">
+      <span>
+        {ms ? "Kemas kini terakhir: " : "Last updated "}
+        <time dateTime={updated}>{day(updated, ms ? "ms" : "en-GB")}</time>
+      </span>
+      {path.startsWith("/privacy") && (
+        <Link
+          className={`${articleLink} max-md:inline-flex max-md:min-h-11 max-md:items-center`}
+          to={ms ? "/privacy" : "/privacy/ms"}
+          lang={ms ? "en" : "ms"}
+          hrefLang={ms ? "en" : "ms"}
+        >
+          {ms ? "Read in English" : "Baca dalam bahasa Melayu"}
+        </Link>
+      )}
+    </p>
+  );
+}
+
 export default function Policy() {
   const page = find(useLocation().pathname);
-  const { title, description, updated, headings, Content, path, file } = page;
+  const { title, description, headings, Content, path, file } = page;
   const current = useCurrentHeading(headings);
   const ms = page === malay;
   const menu = useRef<HTMLDialogElement>(null);
   return (
     <SearchProvider legal={starts}>
       <Header />
-      <div className="docs-wide docs-layout paper">
-        <aside>
-          <SearchButton className="search-field">
-            <span>Search</span>
-            <Shortcut />
-          </SearchButton>
-          <strong>Legal</strong>
+      <div
+        className="wrap grid grid-cols-[190px_minmax(0,680px)_190px] justify-between gap-x-[clamp(36px,5vw,84px)] pt-12 pb-24
+          max-docs:grid-cols-[minmax(0,720px)] max-docs:justify-center max-docs:pt-7 max-docs:pb-18"
+      >
+        <aside
+          className={`${sidebar} max-docs:static max-docs:mb-6.5 max-docs:flex max-docs:max-h-none
+            max-docs:gap-2.5 max-docs:mask-none max-docs:p-0`}
+        >
+          <SearchButton placement="policy">Search</SearchButton>
+          <strong className="block px-2.5 pb-2.5 text-[13.5px] font-[620] text-fg max-docs:hidden">
+            Legal
+          </strong>
           <Policies label="Policies" />
-          <button type="button" className="paper-pick" aria-haspopup="dialog" onClick={() => openSheet(menu)}>
-            <Icon name={page.icon} size={18} />
+          <button
+            type="button"
+            className="flex min-h-12 min-w-0 flex-1 items-center gap-2.75 rounded-xl bg-panel px-3.75 text-[15.5px] inset-ring inset-ring-line docs:hidden"
+            aria-haspopup="dialog"
+            onClick={() => openSheet(menu)}
+          >
+            <Icon className="text-accent" name={page.icon} size={18} />
             <span className="sr-only">Open the list of policies. You are at: </span>
-            <strong>{ms ? "Privacy" : title}</strong>
-            <span aria-hidden="true">
+            <strong className="font-[580]">{ms ? "Privacy" : title}</strong>
+            <span
+              className="ml-auto flex items-center gap-1.75 text-[14px] text-fg-subtle"
+              aria-hidden="true"
+            >
               {policies.length} pages
               <Icon name="down" size={16} />
             </span>
           </button>
         </aside>
-        <main id="main" lang={ms ? "ms" : undefined}>
-          <article key={path} data-page={path.split("/")[1]}>
+        <main id="main" className={mainText} lang={ms ? "ms" : undefined}>
+          <article className={articleCode} key={path} data-page={path.split("/")[1]}>
             <header>
-              <h1>{title}</h1>
-              <p className="lede">{description}</p>
-              <p className="paper-facts">
-                <span>
-                  {ms ? "Kemas kini terakhir: " : "Last updated "}
-                  <time dateTime={updated}>{day(updated, ms ? "ms" : "en-GB")}</time>
-                </span>
-                {path.startsWith("/privacy") && (
-                  <Link to={ms ? "/privacy" : "/privacy/ms"} lang={ms ? "en" : "ms"} hrefLang={ms ? "en" : "ms"}>
-                    {ms ? "Read in English" : "Baca dalam bahasa Melayu"}
-                  </Link>
-                )}
-              </p>
+              <h1 className={pageTitle}>{title}</h1>
+              <p className={lede}>{description}</p>
+              <PolicyDetails page={page} />
             </header>
             <Content components={parts} />
           </article>
-          <footer className="article-end">
-            <p>
-              <span>{ms ? "Ada yang tidak jelas?" : "Something unclear?"}</span>
-              <a href={repo + "/discussions"}>
-                <Icon name="help" size={16} />
-                {ms ? "Tanya kami" : "Ask us"}
-              </a>
-              <a href={"https://github.com/sokmo-io/website/commits/main/app/policies/" + file}>
-                <Icon name="diary" size={16} />
-                {ms ? "Versi lama" : "Older versions"}
-              </a>
-            </p>
-          </footer>
+          <ArticleEnd>
+            <span>{ms ? "Ada yang tidak jelas?" : "Something unclear?"}</span>
+            <a href={repo + "/discussions"}>
+              <Icon name="help" size={16} />
+              {ms ? "Tanya kami" : "Ask us"}
+            </a>
+            <a href={"https://github.com/sokmo-io/website/commits/main/app/policies/" + file}>
+              <Icon name="diary" size={16} />
+              {ms ? "Versi lama" : "Older versions"}
+            </a>
+          </ArticleEnd>
         </main>
-        <div className="docs-side">
-          <strong>{ms ? "Di halaman ini" : "On this page"}</strong>
-          <TableOfContents headings={headings} current={current} label={ms ? "Di halaman ini" : "On this page"} />
-        </div>
+        <ContentsSidebar
+          headings={headings}
+          current={current}
+          label={ms ? "Di halaman ini" : "On this page"}
+        />
       </div>
       <BottomSheet ref={menu} title="Legal">
-        <Policies label="Policies, compact" />
+        <Policies sheet label="Policies, compact" />
       </BottomSheet>
       <Footer />
     </SearchProvider>

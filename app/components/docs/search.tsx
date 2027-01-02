@@ -32,14 +32,36 @@ const Here = createContext<Place>({ open: () => {}, label: "" });
 /** Opens the search, with these words in its field. */
 export const useOpenSearch = () => use(Here).open;
 
+const field = "gap-2.5 rounded-[10px] pr-2 pl-3.25 text-[14.5px]";
+const searchButtons = {
+  header: `${field} ml-auto h-10 w-67.5 max-md:-mr-1.5 max-md:size-11
+    max-md:justify-center max-md:bg-transparent max-md:p-0
+    max-md:inset-ring-0 max-md:text-fg max-md:[&>:not(svg)]:hidden`,
+  hero: `mt-6 h-13.5 w-full gap-3.25 rounded-[13px] pr-3.5 pl-4.5 text-[16px] [&>svg]:text-accent
+    max-md:mt-4.5 max-md:h-13 max-md:[&>kbd]:hidden`,
+  policy: `${field} mb-6 h-10 w-full max-docs:order-1 max-docs:mb-0 max-docs:size-12
+    max-docs:flex-none max-docs:justify-center max-docs:rounded-xl
+    max-docs:p-0 max-docs:[&>:not(svg)]:hidden`,
+};
+
+const keycap = `inline-grid h-6 min-w-6 place-items-center rounded-md bg-raised px-1.5 text-xs/none
+  font-[inherit] font-medium whitespace-nowrap text-fg-muted inset-ring inset-ring-line`;
+
 /** A button that looks like a search field and opens the search. */
-export function SearchButton({ className, children }: { className: string; children: ReactNode }) {
+export function SearchButton({
+  placement,
+  children,
+}: {
+  placement: keyof typeof searchButtons;
+  children: string;
+}) {
   const { open, label } = use(Here);
   const warm = () => void load().catch(() => {});
   return (
     <button
       type="button"
-      className={className}
+      className={`flex items-center bg-panel text-fg-muted inset-ring inset-ring-line-strong
+        pointer-fine:hover:inset-ring-fg-subtle ${searchButtons[placement]}`}
       aria-label={label}
       aria-haspopup="dialog"
       onPointerEnter={warm}
@@ -47,26 +69,55 @@ export function SearchButton({ className, children }: { className: string; child
       onClick={() => open()}
     >
       <Icon name="search" size={18} />
-      {children}
+      <span className="flex-1 truncate text-left">{children}</span>
+      <Shortcut />
     </button>
   );
 }
 
-export function Shortcut() {
+function Shortcut() {
   const [mac, setMac] = useState(true);
   useEffect(() => setMac(/Mac|iP/.test(navigator.platform)), []);
-  return <kbd aria-hidden="true">{mac ? "⌘ K" : "Ctrl K"}</kbd>;
+  return (
+    <kbd className={keycap} aria-hidden="true">
+      {mac ? "⌘ K" : "Ctrl K"}
+    </kbd>
+  );
 }
 
-const guides: Start[] = ["empty-server-to-first-site", "install", "connect-server", "first-deploy", "troubleshooting"].map(
-  (slug) => pages.find((page) => page.slug === slug)!,
-);
+const guides: Start[] = [
+  "empty-server-to-first-site",
+  "install",
+  "connect-server",
+  "first-deploy",
+  "troubleshooting",
+].map((slug) => pages.find((page) => page.slug === slug)!);
 
 export function Marked({ text, query }: { text: string; query: string }) {
-  return mark(text, query).map(([part, found], index) => (found ? <mark key={index}>{part}</mark> : part));
+  return mark(text, query).map(([part, found], index) =>
+    found ? (
+      <mark className="bg-transparent text-accent" key={index}>
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
 }
 
-function Row({ hit, query, chosen, id, onPoint }: { hit: Hit; query: string; chosen: boolean; id: string; onPoint: () => void }) {
+function Row({
+  hit,
+  query,
+  chosen,
+  id,
+  onPoint,
+}: {
+  hit: Hit;
+  query: string;
+  chosen: boolean;
+  id: string;
+  onPoint: () => void;
+}) {
   return (
     <Link
       to={hit.to}
@@ -74,27 +125,66 @@ function Row({ hit, query, chosen, id, onPoint }: { hit: Hit; query: string; cho
       role="option"
       aria-selected={chosen}
       tabIndex={-1}
-      className="hit"
+      className="hit group flex min-h-14 scroll-my-2 items-center gap-3.5 rounded-[10px] px-3 py-2.5
+        aria-selected:bg-accent/11 max-md:aria-selected:not-active:bg-transparent [&_mark]:font-[620]"
       onPointerMove={chosen ? undefined : onPoint}
     >
-      <span className="hit-icon">
+      <span className="grid size-8.5 flex-none place-items-center rounded-[9px] text-fg-muted inset-ring inset-ring-line group-aria-selected:text-accent">
         <Icon name={hit.page ? groupIcon(hit.section) : "hash"} size={17} />
       </span>
-      <span className="hit-text">
-        <span className="hit-title">
-          <strong>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-baseline gap-x-2.5 leading-[1.4]">
+          <strong className="text-[15px] font-[580]">
             <Marked text={hit.title} query={query} />
           </strong>
-          <span>{hit.place}</span>
+          <span className="text-[13px] text-fg-subtle">{hit.place}</span>
         </span>
         {hit.snippet && (
-          <span className="hit-snippet">
+          <span className="mt-px line-clamp-1 text-[13.5px]/normal text-fg-muted max-md:line-clamp-2">
             <Marked text={hit.snippet} query={query} />
           </span>
         )}
       </span>
-      <Icon name="chevron" size={16} />
+      <Icon
+        name="chevron"
+        size={16}
+        className="text-fg-subtle md:opacity-0 md:group-aria-selected:text-accent md:group-aria-selected:opacity-100"
+      />
     </Link>
+  );
+}
+
+function NoResults({ asked }: { asked: string }) {
+  return (
+    <div className="grid justify-items-center gap-1.5 px-5 pt-8.5 pb-9.5 text-center">
+      <Icon name="search" size={24} className="mb-1.5 text-fg-subtle" />
+      <strong>Nothing found for “{asked}”</strong>
+      <p className="text-[14.5px] text-fg-muted">Try fewer or shorter words, or ask the community.</p>
+      <a className="button mt-3 min-h-10.5 px-4.5 text-[14.5px]" href={repo + "/discussions"}>
+        Ask on GitHub
+        <Icon name="external" size={16} />
+      </a>
+    </div>
+  );
+}
+
+function SearchKeys() {
+  return (
+    <p
+      className="flex flex-none gap-5 border-t border-line px-5 py-2.75 text-[13px] text-fg-subtle max-md:hidden *:flex *:items-center *:gap-1.25"
+      aria-hidden="true"
+    >
+      <span>
+        <kbd className={keycap}>↑</kbd>
+        <kbd className={keycap}>↓</kbd> Choose
+      </span>
+      <span>
+        <kbd className={keycap}>↵</kbd> Open
+      </span>
+      <span>
+        <kbd className={keycap}>/</kbd> Search from any page
+      </span>
+    </p>
   );
 }
 
@@ -137,7 +227,10 @@ export function SearchProvider({ legal, children }: { legal?: Start[]; children:
     function onKey(event: KeyboardEvent) {
       const typing = (event.target as Element).closest("input, textarea, select, [contenteditable]");
       const wanted =
-        event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey;
+        event.key.toLowerCase() === "k" &&
+        (event.metaKey || event.ctrlKey) &&
+        !event.shiftKey &&
+        !event.altKey;
       if (!wanted && (event.key !== "/" || typing || event.metaKey || event.ctrlKey || event.altKey)) return;
       // Another dialog is open: leave the keys to it.
       if (document.querySelector("dialog[open]:not(.docs-search)")) return;
@@ -171,18 +264,26 @@ export function SearchProvider({ legal, children }: { legal?: Start[]; children:
       {children}
       <dialog
         ref={dialog}
-        className="docs-search"
+        className="docs-search m-auto mt-[min(11vh,110px)] max-h-none w-[min(680px,100%-32px)] max-w-none
+          overflow-hidden rounded-2xl border-0 bg-raised p-0 text-fg ring ring-line-strong
+          shadow-[0_30px_90px_-20px_#000b] backdrop:bg-black/60
+          max-md:m-0 max-md:h-dvh max-md:w-full max-md:rounded-none
+          max-md:bg-canvas max-md:shadow-none max-md:ring-0"
         aria-label={label}
         onClick={(event) => {
           const target = event.target as Element;
           if (target === event.currentTarget || target.closest("a")) event.currentTarget.close();
         }}
       >
-        <div className="docs-search-box">
-          <div className="docs-search-field" role="search">
-            <Icon name="search" size={19} />
+        <div className="flex max-h-[min(620px,78dvh)] flex-col max-md:h-full max-md:max-h-none">
+          <div
+            className="flex h-15 flex-none items-center gap-3 border-b border-line pr-3 pl-5 max-md:pr-4"
+            role="search"
+          >
+            <Icon name="search" size={19} className="text-accent" />
             <input
               ref={input}
+              className="h-full min-w-0 flex-1 appearance-none bg-transparent text-[17px] outline-none placeholder:text-fg-subtle [&::-webkit-search-cancel-button]:hidden"
               type="search"
               value={query}
               placeholder={label}
@@ -218,13 +319,19 @@ export function SearchProvider({ legal, children }: { legal?: Start[]; children:
                 choose((chosen + step + hits.length) % hits.length);
               }}
             />
-            <button type="button" className="docs-search-close" onClick={() => dialog.current!.close()}>
-              <span>Close</span>
-              <kbd aria-hidden="true">Esc</kbd>
+            <button
+              type="button"
+              className="grid h-11 min-w-11 place-items-center text-[15px] max-md:font-[540] max-md:text-accent max-md:[&>kbd]:hidden"
+              onClick={() => dialog.current!.close()}
+            >
+              <span className="md:hidden">Close</span>
+              <kbd className={keycap} aria-hidden="true">
+                Esc
+              </kbd>
             </button>
           </div>
-          <div className="docs-hits" ref={list}>
-            <p className="docs-hits-note" role="status">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2" ref={list}>
+            <p className="px-3 pt-1.5 pb-2 text-[13px] text-fg-subtle empty:hidden" role="status">
               {!asked
                 ? "Start here"
                 : failed
@@ -247,30 +354,9 @@ export function SearchProvider({ legal, children }: { legal?: Start[]; children:
                 />
               ))}
             </div>
-            {asked && search && !hits.length && (
-              <div className="docs-nothing">
-                <Icon name="search" size={24} />
-                <strong>Nothing found for “{asked}”</strong>
-                <p>Try fewer or shorter words, or ask the community.</p>
-                <a className="button" href={repo + "/discussions"}>
-                  Ask on GitHub
-                  <Icon name="external" size={16} />
-                </a>
-              </div>
-            )}
+            {asked && search && !hits.length && <NoResults asked={asked} />}
           </div>
-          <p className="docs-search-keys" aria-hidden="true">
-            <span>
-              <kbd>↑</kbd>
-              <kbd>↓</kbd> Choose
-            </span>
-            <span>
-              <kbd>↵</kbd> Open
-            </span>
-            <span>
-              <kbd>/</kbd> Search from any page
-            </span>
-          </p>
+          <SearchKeys />
         </div>
       </dialog>
     </Here>
