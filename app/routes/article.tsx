@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { TextLink } from "~/components/text-link";
 import { pages } from "~/docs/library";
-import { ArticleEnd, articleCode, components, lede, pageTitle } from "~/components/docs/mdx";
+import { ArticleEnd, components, lede, pageTitle } from "~/components/docs/mdx";
 import { Icon } from "~/components/icons";
 import { breadcrumbs, canonical, organization, pageMeta, repo } from "~/seo";
 import type { Route } from "./+types/article";
@@ -70,9 +71,7 @@ export default function Article({ params }: Route.ComponentProps) {
     return (
       <>
         <h1 className={pageTitle}>Page not found</h1>
-        <Link className="text-link" to="/docs">
-          All guides
-        </Link>
+        <TextLink to="/docs">All guides</TextLink>
       </>
     );
   const { title, description, section, Content, slug, path } = pages[index];
@@ -81,7 +80,7 @@ export default function Article({ params }: Route.ComponentProps) {
   const report = `${repo}/issues/new?title=${encodeURIComponent(`Docs: ${title}`)}`;
   return (
     <>
-      <article key={slug} className={articleCode}>
+      <article key={slug}>
         <header>
           <p className="mb-3.5 flex items-center gap-1.5 text-[14px] text-prose max-docs:hidden">
             <Link className="font-[520] pointer-fine:hover:text-fg" to="/docs">
@@ -119,13 +118,13 @@ export default function Article({ params }: Route.ComponentProps) {
 
 type Adjacent = { path: string; title: string };
 const pagerLink = `flex min-h-18.5 items-center gap-3.5 rounded-xl border border-line bg-panel px-4 py-3.25
-  text-[13.5px]/[1.45] text-fg-subtle pointer-fine:hover:border-accent/50 pointer-fine:hover:text-fg`;
+  font-medium text-[13.5px]/[1.45] text-fg-subtle pointer-fine:hover:border-accent/50 pointer-fine:hover:text-fg`;
 const pagerTitle = "mt-px block text-[15.5px] font-semibold text-fg";
 
 function Pager({ previous, next }: { previous: Adjacent; next?: Adjacent }) {
   return (
     <nav
-      className="pager mt-2 grid grid-cols-2 gap-3 max-md:grid-cols-1 max-md:gap-2.5"
+      className="mt-2 grid grid-cols-2 gap-3 max-md:grid-cols-1 max-md:gap-2.5"
       aria-label="Adjacent guides"
     >
       <Link to={previous.path} className={pagerLink}>

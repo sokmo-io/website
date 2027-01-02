@@ -1,9 +1,16 @@
 import { Link } from "react-router";
 
-export function Brand() {
+export function Brand({ className = "w-26 lg:w-29.75" }: { className?: string }) {
   return (
-    <Link to="/" className="brand" aria-label="Sokmo home">
-      <svg width="185" height="48" viewBox="0 0 185.37 48" aria-hidden="true" fill="currentColor">
+    <Link to="/" className={`inline-flex min-h-11 items-center ${className}`} aria-label="Sokmo home">
+      <svg
+        className="h-auto w-full"
+        width="185"
+        height="48"
+        viewBox="0 0 185.37 48"
+        aria-hidden="true"
+        fill="currentColor"
+      >
         <g fill="var(--brand)">
           <path d="M11 21A18 18 0 0 1 47 21Z" />
           <path d="M1 27H37A18 18 0 0 1 1 27Z" />
@@ -32,8 +39,7 @@ const paths = {
   close: "m5 5 14 14M19 5 5 19",
   build: "M4 3h16v18H4zM8 8h8M8 12h8M8 16h3",
   database: "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
-  switch:
-    "M4 5h16a3 3 0 0 1 0 6H4a3 3 0 1 1 0-6ZM4 14h16a3 3 0 0 1 0 6H4a3 3 0 1 1 0-6ZM6 8h.1M18 17h.1",
+  switch: "M4 5h16a3 3 0 0 1 0 6H4a3 3 0 1 1 0-6ZM4 14h16a3 3 0 0 1 0 6H4a3 3 0 1 1 0-6ZM6 8h.1M18 17h.1",
   pulse: "M2 12h5l3-8 4 16 3-8h5",
   copy: "M8 8h12v13H8zM4 15V3h11",
   check: "m4 12 5 5L20 6",

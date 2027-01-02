@@ -13,6 +13,9 @@
   --color-line: var(--edge);
   --color-line-strong: var(--line);
   --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-warn: var(--warn);
   --font-mono: var(--mono);
   /* From here on a guide has its list of guides on the left and its contents on the right. */
   --breakpoint-docs: 71.3125rem;
@@ -83,7 +86,7 @@
     --warn: #eebb70;
     --shadow: 0 16px 40px #0003;
     --ease: cubic-bezier(0.23, 1, 0.32, 1);
-    --bar-height: 76px;
+    --bar-height: 66px;
     --anchor-offset: calc(var(--bar-height) + 16px);
     --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -110,19 +113,19 @@
       --shadow: 0 16px 40px #1726350d;
     }
   }
-}
 
-/* Written by hand before the website was styled like the panel (#107). Classes win over this layer. Add nothing. */
-@layer components {
-  /* Things that belong to one theme only. */
-  .only-light {
-    @variant dark {
-      display: none !important;
+  :root {
+    @variant lg {
+      --bar-height: 76px;
     }
   }
-  .only-dark {
-    @variant light {
-      display: none !important;
+  /* The bar of the documentation has other heights. They stand here because the page scrolls by them. */
+  :root:has([data-docs-bar]) {
+    --bar-height: 58px;
+    --anchor-offset: 122px;
+    @variant docs {
+      --bar-height: 64px;
+      --anchor-offset: 88px;
     }
   }
   body {
@@ -131,25 +134,30 @@
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-  :where(main, section, h1, h2, h3, h4, h5, h6)[id] {
-    scroll-margin-top: var(--anchor-offset);
+  html {
+    scrollbar-gutter: stable;
   }
-  :where(h1, h2, h3) {
-    text-wrap: balance;
+  html:has(dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  /* Keep the sticky bar anchored to the viewport while the dialog is open. */
+  body:has(dialog[open]) {
+    overflow: clip;
+  }
+  :where(main, section, h1, h2, h3, h4, h5, h6)[id],
+  main :focus-visible {
+    scroll-margin-top: var(--anchor-offset);
   }
   /* Sections focused by an in-page link get no focus ring; the scroll shows where you are. */
   :where(main, section)[tabindex="-1"]:focus {
     outline: none;
   }
-  code,
-  pre {
-    font-family: var(--mono);
+  :where(h1, h2, h3) {
+    text-wrap: balance;
   }
   code {
     font-size: 0.91em;
-  }
-  :not(pre) > code {
-    overflow-wrap: anywhere;
   }
   svg {
     flex: none;
@@ -164,7 +172,7 @@
   summary {
     cursor: pointer;
   }
-  :is(button, .button, .files a, .next-links a, .pager a, .guides a) {
+  button {
     transition:
       transform 160ms var(--ease),
       opacity 160ms var(--ease);
@@ -173,7 +181,7 @@
     opacity: 0.74;
   }
   @media (prefers-reduced-motion: no-preference) {
-    :is(button, .button, .files a, .next-links a, .pager a, .guides a):active {
+    button:active {
       transform: scale(0.97);
     }
   }
@@ -181,735 +189,23 @@
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
-  main :focus-visible {
-    scroll-margin-top: var(--anchor-offset);
-  }
   ::selection {
     background: #028779;
     color: white;
   }
-  .skip {
-    position: fixed;
-    z-index: 5;
-    top: 12px;
-    left: 12px;
-    padding: 12px 18px;
-    background: var(--raised);
-    transform: translateY(-160%);
-  }
-  .skip:focus {
-    transform: none;
-  }
-  .wrap {
-    width: min(1160px, 89%);
-    margin-inline: auto;
-  }
-  .top {
-    position: sticky;
-    top: 0;
-    z-index: 4;
-    background: var(--bg);
-    border-bottom: 1px solid transparent;
-  }
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    .top {
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-    }
-  }
-  .top.scrolled {
-    border-color: var(--edge);
-  }
-  .top nav [aria-current] {
-    color: var(--accent);
-  }
-  .top .wrap {
-    position: relative;
-    height: var(--bar-height);
-    gap: 18px;
-  }
-  /* In the middle of the page, however wide the logo and the buttons beside it are. */
-  .top .wrap > nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    width: 119px;
-  }
-  .brand svg {
-    width: 100%;
-    height: auto;
-  }
-  nav,
-  .actions,
-  .button,
-  .repo-link,
-  .text-link {
-    display: flex;
-    align-items: center;
-  }
-  nav {
-    gap: clamp(18px, 2.5vw, 36px);
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  nav a,
-  .repo-link,
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .actions {
-    gap: 14px;
-  }
-  .button {
-    display: inline-flex;
-    justify-content: center;
-    gap: 10px;
-    min-height: 50px;
-    padding: 0 23px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--raised);
-    font-weight: 590;
-    box-shadow:
-      inset 0 1px #ffffff08,
-      0 2px 4px #00000009;
-  }
-  .button.primary {
-    background: var(--action);
-    color: var(--on-action);
-    border-color: transparent;
-  }
-  /* A highlight answers at once and leaves slowly. */
-  nav a,
-  .repo-link {
-    transition: color 160ms ease-out;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    nav a:hover,
-    .repo-link:hover {
-      color: var(--ink);
-      transition-duration: 0s;
-    }
-    .code button:hover {
-      color: var(--accent);
-    }
-    .text-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    .button:not(.primary):hover {
-      border-color: var(--quiet);
-    }
-    .button.primary:hover:not(:active) {
-      opacity: 0.9;
-    }
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .button:hover:not(:active) {
-      transform: translateY(-2px);
-    }
-  }
-  .text-link {
-    color: var(--accent);
-    font-weight: 550;
-  }
-  .sheet-trigger,
-  .menu button,
-  .code button {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-  }
-  .sheet-trigger {
-    display: none;
-  }
-  html {
-    scrollbar-gutter: stable;
-  }
-  html:has(dialog[open]) {
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
-  /* Keep the sticky bar anchored to the viewport while the dialog is open. */
-  body:has(dialog[open]) {
-    overflow: clip;
-  }
-  /* Mobile menu: the bar stays put, its menu button turns into an X, and the panel
-     unfolds downward from under the bar; closing folds it back up. */
-  .menu {
-    position: fixed;
-    inset: var(--menu-top, 0px) 0 0 0;
-    width: 100%;
-    max-width: none;
-    height: auto;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    overflow: hidden;
-  }
-  .menu::backdrop {
-    background: transparent;
-  }
-  .sheet-body {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-  .sheet-body:focus {
-    outline: none;
-  }
-  .sheet-pad {
-    width: min(1160px, 89%);
-    margin-inline: auto;
-  }
-  .sheet-head {
-    flex: none;
-    background: var(--bg);
-    border-bottom: 1px solid var(--edge);
-  }
-  .sheet-head .sheet-pad {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: var(--bar-height);
-  }
-  .sheet-close {
-    margin-right: -10px;
-  }
-  .sheet-panel {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--bg);
-    padding-bottom: max(20px, env(safe-area-inset-bottom));
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 340ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  @starting-style {
-    .menu[open] .sheet-panel {
-      clip-path: inset(0 0 100% 0);
-    }
-  }
-  .menu[data-closing] .sheet-panel {
-    clip-path: inset(0 0 100% 0);
-    transition-duration: 220ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
-  }
-  /* Menu icon: two bars that rotate into an X. */
-  .menu-icon {
-    position: relative;
-    display: block;
-    width: 20px;
-    height: 12px;
-  }
-  .menu-icon i {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 1.6px;
-    border-radius: 2px;
-    background: currentColor;
-    transition: transform 280ms var(--ease);
-  }
-  .menu-icon i:first-child {
-    top: 0;
-  }
-  .menu-icon i:last-child {
-    bottom: 0;
-  }
-  .menu[open] .menu-icon i:first-child {
-    transform: translateY(5.2px) rotate(45deg);
-  }
-  .menu[open] .menu-icon i:last-child {
-    transform: translateY(-5.2px) rotate(-45deg);
-  }
-  @starting-style {
-    .menu[open] .menu-icon i {
-      transform: none;
-    }
-  }
-  .menu[data-closing] .menu-icon i {
-    transform: none !important;
-    transition-duration: 200ms;
-  }
-  .sheet-content {
-    flex: 1;
-    padding-top: 8px;
-  }
-  .menu-groups {
-    display: grid;
-    gap: 28px;
-    padding-top: 16px;
-  }
-  .menu-group h2 {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--quiet);
-    margin-bottom: 4px;
-  }
-  .top .menu-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 54px;
-    border-bottom: 1px solid var(--edge);
-    font-size: 18px;
-    font-weight: 560;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-  }
-  .menu-row svg {
-    color: var(--quiet);
-  }
-  .top .menu-row[aria-current] {
-    color: var(--accent);
-  }
-  .menu-row:active {
-    background: var(--panel);
-  }
-  /* Rows settle in one after another as the sheet opens (transform and opacity only). */
-  .menu[open] .menu-row,
-  .menu[open] .sheet-content > nav > * {
-    transition:
-      opacity 220ms var(--ease),
-      transform 220ms var(--ease);
-  }
-  @starting-style {
-    .menu[open] .menu-row,
-    .menu[open] .sheet-content > nav > * {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-  }
-  .menu[data-closing] .menu-row,
-  .menu[data-closing] .sheet-content > nav > * {
-    opacity: 0;
-    transition-duration: 120ms;
-    transition-delay: 0ms;
-  }
-  .menu-group:nth-child(2) .menu-row {
-    transition-delay: 90ms;
-  }
-  .menu-group .menu-row:nth-of-type(2) {
-    transition-delay: 25ms;
-  }
-  .menu-group .menu-row:nth-of-type(3) {
-    transition-delay: 50ms;
-  }
-  .menu-group .menu-row:nth-of-type(4) {
-    transition-delay: 75ms;
-  }
-  .sheet-body nav a:focus-visible {
-    outline-offset: -2px;
-  }
-  .sheet-actions {
-    flex: none;
-    display: grid;
-    gap: 10px;
-    padding-top: 28px;
-  }
-  .top .sheet-actions .button {
-    min-height: 52px;
-  }
-  .sheet-actions [aria-current] {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .sheet-status {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--quiet);
-  }
-  .sheet-status span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--warn);
-  }
-  .code {
-    min-width: 0;
-    position: relative;
-    border: 1px solid var(--edge);
-    background: var(--panel);
-    border-radius: 10px;
-  }
-  .code pre {
-    font-size: 14px;
-    line-height: 1.8;
-    padding: 18px 0 18px 20px;
-    margin-right: 48px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    overflow-wrap: normal;
-  }
-  .code::after {
-    content: "";
-    position: absolute;
-    inset: 1px 48px 1px auto;
-    width: 28px;
-    background: linear-gradient(to right, transparent, var(--panel));
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 150ms var(--ease);
-  }
-  .code:has(pre.more)::after {
-    opacity: 1;
-  }
-  .code code {
-    font-size: inherit;
-  }
-  .code button {
-    position: absolute;
-    right: 3px;
-    top: 6px;
-    color: var(--quiet);
-  }
-  .code [role="status"]:not(:empty) {
-    position: absolute;
-    top: -20px;
-    right: 0;
-    background: var(--raised);
-    color: var(--ink);
-    padding: 4px 10px;
-    border: 1px solid var(--line);
-    font-size: 14px;
-    border-radius: 6px;
-  }
-  /* With a bar that says what the code is. */
-  .code-named {
-    border-radius: 12px;
-    overflow: clip;
-  }
-  .code-name {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 42px;
-    padding-inline: 16px;
-    border-bottom: 1px solid var(--edge);
-    color: var(--quiet);
-    font-size: 13px;
-    font-weight: 540;
-  }
-  .code-named pre {
-    margin-right: 0;
-    padding: 15px 18px;
-    font-size: 13.5px;
-    line-height: 1.75;
-  }
-  .code-named button {
-    top: 0;
-    right: 2px;
-    height: 42px;
-  }
-  .code-named::after {
-    inset: 43px 1px 1px auto;
-  }
-  .code-named [role="status"]:not(:empty) {
-    top: 7px;
-    right: 46px;
-    padding: 3px 9px;
-    font-size: 12.5px;
-  }
-  .footer-brand .brand {
-    color: var(--ink);
-  }
-  @keyframes enter {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-  }
-  .site [role="tabpanel"]:not([inert]),
-  .result span {
-    animation: enter 0.28s var(--ease);
-  }
-  @media (max-width: 900px) {
-    :root {
-      --bar-height: 66px;
-    }
-    /* A blur behind a bar that stays costs a phone work on every frame. */
-    .top {
-      background: var(--bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-    .top .wrap {
-      gap: 12px;
-    }
-    .brand {
-      width: 104px;
-    }
-    .top .wrap > nav {
-      display: none;
-    }
-    .sheet-trigger {
-      display: grid;
-      margin-right: -10px;
-    }
-  }
-  @media (max-width: 540px) {
-    .button {
-      font-size: 16px;
-      gap: 7px;
-      padding-inline: 13px;
-      min-height: 48px;
-    }
-    .actions {
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-    .code pre {
-      font-size: 13px;
-      padding-left: 14px;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
-    *::after {
+    *::after,
+    *::backdrop {
       animation: none !important;
       transition: none !important;
-    }
-    dialog::backdrop {
-      transition: none;
-    }
-  }
-  @media (width < 420px) {
-    .actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .header-gh {
-      display: none;
-    }
-  }
-  /* The page and the menu have this button too, and two alike on one small screen say nothing more. */
-  @media (max-width: 900px) {
-    .top .wrap > .button {
-      display: none;
-    }
-  }
-
-  /* Announcement bar */
-  .announce {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 8px 16px;
-    font-size: 14px;
-    color: var(--muted);
-    border-bottom: 1px solid var(--edge);
-    background: var(--panel);
-    text-align: center;
-  }
-  .announce strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .announce-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--warn);
-    flex: none;
-  }
-  .announce-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--accent);
-    font-weight: 550;
-  }
-  .announce-link svg {
-    transition: transform 0.2s var(--ease);
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .announce:hover .announce-link svg {
-      transform: translateX(3px);
-    }
-  }
-  .button.small {
-    min-height: 44px;
-    padding: 0 16px;
-    font-size: 14px;
-  }
-  .header-gh {
-    width: 44px;
-    justify-content: center;
-    color: var(--muted);
-  }
-  .theme-switch {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    color: var(--muted);
-  }
-  .top .wrap > .theme-switch,
-  .sheet-head .theme-switch {
-    margin-left: auto;
-  }
-  .top .wrap > .header-gh {
-    margin-left: -18px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .theme-switch:hover {
-      color: var(--ink);
-    }
-  }
-  /* Between a phone and a wide window the links need the room of the GitHub icon. */
-  @media (max-width: 1040px) {
-    .header-gh {
-      display: none;
-    }
-  }
-  @media (scripting: none) {
-    .theme-switch {
-      display: none;
-    }
-  }
-
-  /* Footer */
-  .site-footer {
-    border-top: 1px solid var(--edge);
-    padding-block: 64px 32px;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1.5fr repeat(4, 1fr);
-    gap: 40px;
-  }
-  .footer-brand p {
-    margin-top: 12px;
-    max-width: 26ch;
-    line-height: 1.6;
-  }
-  .site-footer nav {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    gap: 2px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-  .site-footer nav h2 {
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
-  .site-footer nav a {
-    min-height: 34px;
-  }
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--edge);
-    font-size: 13px;
-  }
-  .footer-bottom .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .footer-bottom .status span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--warn);
-  }
-  @media (max-width: 900px) {
-    .footer-top {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 16px;
-    }
-    .footer-brand {
-      grid-column: 1 / -1;
-    }
-    .site-footer {
-      padding-top: 48px;
-    }
-  }
-  @media (max-width: 540px) {
-    .footer-bottom {
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 32px;
-    }
-    .site-footer nav a {
-      min-height: 44px;
-    }
-    .announce {
-      font-size: 13px;
-      gap: 2px 8px;
-      flex-wrap: wrap;
-    }
-    .announce-link > span::first-letter {
-      text-transform: uppercase;
-    }
-    .announce-more {
-      display: none;
-    }
-  }
-
-  /* Syntax colours from Shiki (build time, dual theme through CSS variables) */
-  .code pre span[style] {
-    color: var(--shiki-dark);
-  }
-  .code pre span[style] {
-    @variant light {
-      color: var(--shiki-light);
-    }
-  }
-
-  /* Tablets have room for the four link columns beside each other. */
-  @media (min-width: 620px) and (max-width: 900px) {
-    .footer-top {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }
 
-@layer components {
-  /* The docs header sets scroll offsets on the root, outside the route's markup. */
-  :root:has(.docs-top) {
-    --bar-height: 64px;
-    --anchor-offset: 88px;
-    @variant max-docs {
-      --bar-height: 58px;
-      --anchor-offset: 122px;
-    }
-  }
+/* The width of the page, with the same space at both sides. */
+@utility wrap {
+  width: min(1160px, 89%);
+  margin-inline: auto;
 }

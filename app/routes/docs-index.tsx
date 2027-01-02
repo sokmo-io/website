@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { TextLink } from "~/components/text-link";
 import { pageTitle, lede } from "~/components/docs/mdx";
 import { SearchButton } from "~/components/docs/search";
 import { Icon, type IconName } from "~/components/icons";
@@ -71,11 +72,9 @@ function FirstApp() {
       </h2>
       <p className="-mt-2 mb-2 text-fg-muted">
         New to Sokmo?{" "}
-        <Link className="text-link" to="/docs/empty-server-to-first-site">
-          Follow all steps with an example app <Icon className="ml-1" name="arrow" size={16} />
-        </Link>
+        <TextLink to="/docs/empty-server-to-first-site">Follow all steps with an example app</TextLink>
       </p>
-      <ol className="grid grid-cols-4 gap-3.5 max-[77.5625rem]:grid-cols-2 max-md:grid-cols-1 max-md:gap-2.5">
+      <ol className="grid grid-cols-4 gap-3.5 max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-2.5">
         {way.map(([picture, slug, title, text], index) => (
           <li key={slug}>
             <Link

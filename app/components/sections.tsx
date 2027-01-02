@@ -1,23 +1,30 @@
 import { Link } from "react-router";
 import { FromOneServer } from "./diagrams";
 import { Brand, Github, Icon } from "./icons";
-import { Lead, Pill, SectionTitle } from "./section";
+import { Lead, Pill, SectionTitle, StartButtons } from "./section";
+import { Dot, InDevelopment } from "./status";
 import { TextLink } from "./text-link";
 import { repo, roadmap } from "~/seo";
 
 export function Announcement() {
   return (
-    <a className="announce" href={roadmap}>
-      <span className="announce-dot" aria-hidden="true" />
+    <a
+      className="group flex min-h-11 items-center justify-center gap-2.5 border-b border-line bg-panel px-4 py-2 text-center text-[14px] text-fg-muted max-sm:flex-wrap max-sm:gap-x-2 max-sm:gap-y-0.5 max-sm:text-[13px]"
+      href={roadmap}
+    >
+      <Dot />
       <span>
-        <strong>Sokmo</strong> is in development.
-        <span className="announce-more"> The first public release will be 1.0.</span>
+        <strong className="font-semibold text-fg">Sokmo</strong> is in development.
+        <span className="max-sm:hidden"> The first public release will be 1.0.</span>
       </span>
-      <span className="announce-link">
-        <span>
-          <span className="announce-more">Follow the </span>roadmap
-        </span>
-        <Icon name="arrow" size={15} />
+      <span className="inline-flex items-center gap-1 font-[550] text-accent">
+        <span className="sm:hidden">Roadmap</span>
+        <span className="max-sm:hidden">Follow the roadmap</span>
+        <Icon
+          name="arrow"
+          size={15}
+          className="transition-transform duration-200 ease-(--ease) motion-safe:group-hover:translate-x-0.75"
+        />
       </span>
     </a>
   );
@@ -215,15 +222,7 @@ export function CtaBand() {
           <br />
           <span className="text-fg-subtle">Deploys that check themselves.</span>
         </h2>
-        <div className="actions justify-center">
-          <Link className="button primary" to="/get-started">
-            Get started
-          </Link>
-          <a className="button" href={repo}>
-            <Github />
-            View on GitHub
-          </a>
-        </div>
+        <StartButtons />
         <Lead quiet className="mt-7">
           Open source under the{" "}
           <a className={inText} href={repo + "/blob/main/LICENSE"}>
@@ -283,25 +282,30 @@ const columns = [
   },
 ] as const;
 
+const footerLink =
+  "inline-flex min-h-11 items-center transition-colors duration-160 ease-out hover:text-fg hover:duration-0 sm:min-h-8.5";
+
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="border-t border-line pt-12 pb-8 text-[14px] text-fg-muted lg:pt-16">
       <div className="wrap">
-        <div className="footer-top">
-          <div className="footer-brand">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-[1.5fr_repeat(4,1fr)] lg:gap-10">
+          <div className="col-span-full text-fg lg:col-span-1">
             <Brand />
-            <p>The open-source server panel for Laravel apps.</p>
+            <p className="mt-3 max-w-[26ch] leading-[1.6] text-fg-muted">
+              The open-source server panel for Laravel apps.
+            </p>
           </div>
           {columns.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <h2>{col.title}</h2>
+            <nav key={col.title} aria-label={col.title} className="flex flex-col items-start gap-0.5">
+              <h2 className="mb-2 font-semibold text-fg">{col.title}</h2>
               {col.links.map(([label, href]) =>
                 href.startsWith("/") && !href.includes("#") ? (
-                  <Link key={label} to={href}>
+                  <Link key={label} to={href} className={footerLink}>
                     {label}
                   </Link>
                 ) : (
-                  <a key={label} href={href}>
+                  <a key={label} href={href} className={footerLink}>
                     {label}
                   </a>
                 ),
@@ -309,11 +313,9 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="footer-bottom">
+        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-line pt-6 text-[13px] sm:mt-14 sm:flex-row sm:gap-3">
           <span>© 2026 Sokmo. MIT licence.</span>
-          <span className="status">
-            <span aria-hidden="true" /> In development
-          </span>
+          <InDevelopment />
         </div>
       </div>
     </footer>

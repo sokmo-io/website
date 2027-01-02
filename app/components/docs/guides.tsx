@@ -1,5 +1,6 @@
 import { useRef, useState, type RefObject } from "react";
 import { Link, NavLink, useParams } from "react-router";
+import { Button } from "~/components/button";
 import { groups } from "~/docs/library";
 import { createTitleSearch } from "~/docs/search";
 import { repo } from "~/seo";
@@ -21,7 +22,7 @@ export function Guides({ label, sheet = false }: { label: string; sheet?: boolea
   const { slug } = useParams();
   return (
     <nav
-      className={`grid content-start gap-5.5 ${sheet ? "text-[15.5px]" : "text-[14.5px]"}`}
+      className={`grid content-start gap-5.5 font-medium text-fg-muted ${sheet ? "text-[15.5px]" : "text-[14.5px]"}`}
       aria-label={label}
     >
       <Link to="/docs" className={`${link} pl-2.5 font-[560]`} aria-current={slug ? undefined : "page"}>
@@ -54,7 +55,10 @@ function Found({ asked, onSearchText }: { asked: string; onSearchText: () => voi
   const found = findTitles(asked);
   const { slug } = useParams();
   return (
-    <nav className="grid content-start gap-2.5 text-[15.5px]" aria-label="Guides that were found">
+    <nav
+      className="grid content-start gap-2.5 text-[15.5px] font-medium text-fg-muted"
+      aria-label="Guides that were found"
+    >
       <p className="sr-only" role="status">
         {found.length
           ? `${found.length} ${found.length === 1 ? "guide" : "guides"}`
@@ -83,10 +87,10 @@ function Found({ asked, onSearchText }: { asked: string; onSearchText: () => voi
       ))}
       <div className="grid justify-items-start gap-3 px-2.5 pt-2.5 text-fg-muted">
         {!found.length && <p>No guide has this name.</p>}
-        <button type="button" className="button" onClick={onSearchText}>
+        <Button onClick={onSearchText}>
           <Icon name="search" size={16} />
           Search the text of all guides
-        </button>
+        </Button>
       </div>
     </nav>
   );

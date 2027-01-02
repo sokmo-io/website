@@ -1,12 +1,10 @@
-import { Link } from "react-router";
+import { Button } from "~/components/button";
 import { Header } from "~/components/header";
 import { Footer } from "~/components/sections";
+import { TextLink } from "~/components/text-link";
 
 export function meta() {
-  return [
-    { title: "Page not found · Sokmo" },
-    { name: "robots", content: "noindex" },
-  ];
+  return [{ title: "Page not found · Sokmo" }, { name: "robots", content: "noindex" }];
 }
 
 export default function NotFound() {
@@ -15,14 +13,12 @@ export default function NotFound() {
       <Header />
       <main id="main" className="wrap min-h-[60vh] py-32">
         <h1 className="text-4xl font-semibold tracking-tight">Page not found</h1>
-        <p className="mt-4 text-lg text-(--muted)">This page doesn’t exist or has moved.</p>
+        <p className="mt-4 text-lg text-fg-muted">This page doesn’t exist or has moved.</p>
         <div className="flex gap-6 flex-wrap mt-8">
-          <Link className="button primary" to="/">
+          <Button primary to="/">
             Go to the home page
-          </Link>
-          <Link className="text-link" to="/docs">
-            Read the docs
-          </Link>
+          </Button>
+          <TextLink to="/docs">Read the docs</TextLink>
         </div>
       </main>
       <Footer />

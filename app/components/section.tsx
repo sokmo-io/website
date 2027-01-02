@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { repo } from "~/seo";
+import { Button } from "./button";
+import { Github, Icon } from "./icons";
 
 /** The heading of a part of the front page: what it says, then a second, quieter sentence. */
 export function SectionTitle({ children, then }: { children: ReactNode; then: string }) {
@@ -61,5 +64,23 @@ export function Pill({ children }: { children: ReactNode }) {
     <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/14 px-2.5 py-0.75 text-[13px] font-[550] text-accent">
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" /> {children}
     </span>
+  );
+}
+
+/** The two ways to begin, at the top and at the end of the front page. */
+export function StartButtons({ arrow, className = "" }: { arrow?: boolean; className?: string }) {
+  return (
+    <div
+      className={`mx-auto flex flex-wrap justify-center gap-2.25 max-[26.25rem]:flex-col sm:gap-3.5 ${className}`}
+    >
+      <Button primary to="/get-started">
+        Get started
+        {arrow && <Icon name="arrow" size={17} />}
+      </Button>
+      <Button to={repo}>
+        <Github />
+        View on GitHub
+      </Button>
+    </div>
   );
 }

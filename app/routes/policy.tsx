@@ -1,15 +1,8 @@
 import { useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
+import { Button } from "~/components/button";
 import { BottomSheet, openSheet } from "~/components/docs/dialog";
-import {
-  ArticleEnd,
-  articleCode,
-  articleLink,
-  lede,
-  mainText,
-  pageTitle,
-  policyComponents,
-} from "~/components/docs/mdx";
+import { ArticleEnd, articleLink, lede, mainText, pageTitle, policyComponents } from "~/components/docs/mdx";
 import { SearchButton, SearchProvider } from "~/components/docs/search";
 import { ContentsSidebar, sidebar, useCurrentHeading } from "~/components/docs/toc";
 import { Header } from "~/components/header";
@@ -45,10 +38,10 @@ export function meta({ location }: Route.MetaArgs) {
 function Actions() {
   return (
     <p className="my-[1.1em] flex flex-wrap items-center gap-x-5 gap-y-3 text-[14.5px]/normal text-prose">
-      <a className="button primary max-md:w-full" href={repo + "/security/advisories/new"}>
+      <Button primary className="max-md:w-full" to={repo + "/security/advisories/new"}>
         <Icon name="lock" size={18} />
         Report in private
-      </a>
+      </Button>
       <span className="flex-[1_1_240px] text-fg-subtle">
         Opens a form on GitHub. Only you and the maintainers can read it. You need a GitHub account.
       </span>
@@ -62,7 +55,7 @@ function Policies({ label, sheet = false }: { label: string; sheet?: boolean }) 
     ${sheet ? "min-h-12 px-3" : "min-h-9.5 px-2.5"}`;
   return (
     <nav
-      className={`grid content-start gap-0.5 ${sheet ? "text-[16px]" : "text-[14.5px] max-docs:hidden"}`}
+      className={`grid content-start gap-0.5 font-medium text-fg-muted ${sheet ? "text-[16px]" : "text-[14.5px] max-docs:hidden"}`}
       aria-label={label}
     >
       {policies.map((one) => (
@@ -151,7 +144,7 @@ export default function Policy() {
           </button>
         </aside>
         <main id="main" className={mainText} lang={ms ? "ms" : undefined}>
-          <article className={articleCode} key={path} data-page={path.split("/")[1]}>
+          <article key={path} data-page={path.split("/")[1]}>
             <header>
               <h1 className={pageTitle}>{title}</h1>
               <p className={lede}>{description}</p>

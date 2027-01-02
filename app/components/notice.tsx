@@ -20,7 +20,7 @@ export function Notice({
     >
       <Icon
         name={warning ? "warning" : "info"}
-        className={`mt-0.5 ${warning ? "text-(--warn)" : "text-accent"}`}
+        className={`mt-0.5 ${warning ? "text-warn" : "text-accent"}`}
       />
       <p className="text-[15px]/[1.58] text-pretty max-sm:text-[16px] [&>strong]:font-semibold [&>strong]:text-fg">
         {children}
