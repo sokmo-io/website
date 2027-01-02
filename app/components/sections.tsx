@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { OneServer } from "./diagrams";
+import { TwoServers } from "./diagrams";
 import { Brand, Github, Icon } from "./icons";
 import { repo, roadmap } from "~/seo";
 
@@ -87,9 +87,9 @@ export function Steps() {
   return (
     <section id="how" className="wrap how">
       <h2 className="duo">
-        Start with one server. <span>Add more when you need them.</span>
+        Two servers, three steps. <span>One for the panel, one for your apps.</span>
       </h2>
-      <OneServer />
+      <TwoServers />
       <ol className="steps">
         {steps.map((step, i) => (
           <li key={step.title}>
