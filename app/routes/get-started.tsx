@@ -12,7 +12,7 @@ import { TextLink } from "~/components/text-link";
 import { breadcrumbs, pageMeta, repo } from "~/seo";
 
 const description =
-  "Self-host Sokmo: run the panel, connect an Ubuntu server, link a GitHub repository and ship your first Laravel release.";
+  "Install Sokmo on your own Ubuntu server, link a GitHub repository and put your first Laravel app online, step by step.";
 
 export function meta() {
   return pageMeta("/get-started", "Get started · Sokmo", description, [
